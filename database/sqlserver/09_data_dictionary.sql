@@ -3,7 +3,7 @@
 
    These views read the SQL Server catalog (sys.*) and the MS_Description /
    Module extended properties written by 08_comments.sql. The researcher page
-   admin/database.php and the generator bin/generate-ddr.php both read them,
+   "Database" (/admin/database) and scripts/generate-ddr.mjs both read them,
    so the DDR shown in the system, the DDR document and the database itself
    can never disagree.
    ========================================================================== */

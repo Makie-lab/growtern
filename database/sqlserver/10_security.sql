@@ -1,8 +1,8 @@
 /* =============================================================================
    10_security.sql — least privilege for the web application.
 
-   The PHP app connects as the database user careerpath_app (created by
-   bin/install.php with the password in .env), a member of the role below.
+   The web app (Next.js) connects as the database user careerpath_app (created by
+   scripts/db-install.mjs with the password in .env), a member of the role below.
    The role may:
      * EXECUTE the stored procedures and scalar functions     (every write)
      * SELECT from the views and table-valued functions       (every read)

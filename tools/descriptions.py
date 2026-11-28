@@ -15,7 +15,7 @@ COLUMNS = '''
 accounts.account_id|Surrogate key of the account (identity).
 accounts.email|Sign-in e-mail, stored in lower case; unique.
 accounts.display_name|Name shown in the menu bar.
-accounts.password_hash|bcrypt hash from PHP password_hash(); the plain password is never stored.
+accounts.password_hash|bcrypt hash made by the web app; the plain password is never stored.
 accounts.role|respondent or researcher.
 accounts.created_at|When the account was created (UTC).
 accounts.last_login_at|Last successful sign-in (UTC), set by sp_record_login.
@@ -223,7 +223,7 @@ consultation_requests.message|What the user wants to discuss (10-2000 characters
 consultation_requests.status|pending, accepted, declined or completed.
 consultation_requests.created_at|When the request was sent (UTC).
 web_sessions.session_hash|SHA-256 hash of the session cookie; the cookie value itself is never stored.
-web_sessions.session_data|Serialized PHP session (signed-in account id, form token, one-time message).
+web_sessions.session_data|Session contents as JSON (the signed-in account id).
 web_sessions.created_at|When the session started (UTC).
 web_sessions.last_seen_at|Last request of the session (UTC).
 web_sessions.expires_at|The session ends after this time (SESSION_LIFETIME seconds of inactivity, default 2 hours).
@@ -243,7 +243,7 @@ PROCEDURE|sp_build_model|Turns the coded postings into stored weights, Consisten
 PROCEDURE|sp_lock_model|Locks the active model; called automatically at the first submission.
 PROCEDURE|sp_run_bootstrap|Weight stability: 1,000 seeded resamples of the postings, percentile intervals and top-keep rates (Section 3.6.4).
 PROCEDURE|sp_verify_resource|Records the date a learning resource was verified, or retires it.
-PROCEDURE|sp_register_account|Creates an account (e-mail in lower case, bcrypt hash from PHP).
+PROCEDURE|sp_register_account|Creates an account (e-mail in lower case, bcrypt hash from the web app).
 PROCEDURE|sp_record_login|Stamps the last sign-in time.
 PROCEDURE|sp_give_consent|Records the consent boxes and creates the respondent under a random UUID.
 PROCEDURE|sp_assert_editable|Guard: the respondent exists and has not submitted Part IV.
@@ -261,7 +261,7 @@ PROCEDURE|sp_select_validation_profiles|Seeded random selection of the 30 profil
 PROCEDURE|sp_record_expert_rating|Saves one grading row (four ratings) for an assigned profile.
 PROCEDURE|sp_replace_expert|Registers a replacement expert who takes over the same blocks.
 PROCEDURE|sp_purge_study_data|End-of-study deletion of every respondent record (needs a confirmation text).
-PROCEDURE|sp_session_read|Returns the data of a valid, unexpired session (PHP session handler).
+PROCEDURE|sp_session_read|Returns the data of a valid, unexpired session (web-app sign-in).
 PROCEDURE|sp_session_write|Saves a session and extends its lifetime (MERGE on the cookie hash).
 PROCEDURE|sp_session_destroy|Deletes a session at sign-out or when the session id changes.
 PROCEDURE|sp_session_gc|Deletes expired sessions and returns how many were removed.
@@ -297,7 +297,7 @@ TRIGGER|self_ratings.tg_self_ratings_frozen|Self-ratings cannot change after Par
 TRIGGER|course_grades.tg_course_grades_frozen|Course grades cannot change after Part IV is submitted.
 TRIGGER|expert_ratings.tg_expert_ratings_audit|Writes every change of an expert rating to audit_log.
 VIEW|vw_account_session|Signed-in account (no password hash) for the menu and role checks.
-VIEW|vw_account_login|Account lookup for sign-in; the hash is compared in PHP.
+VIEW|vw_account_login|Account lookup for sign-in; the hash is compared in the web app.
 VIEW|vw_respondent_record|The signed-in respondent's own record (consent, Part I, Part II "Others").
 VIEW|vw_proficiency_scale|Table 3.1 scale for the Part III page and profile cards.
 VIEW|vw_survey_items|Part II statements.

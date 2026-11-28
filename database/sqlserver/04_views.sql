@@ -1,8 +1,8 @@
 /* =============================================================================
-   04_views.sql — read-only views used by the PHP pages and the defense (T-SQL)
+   04_views.sql — read-only views used by the web pages and the defense (T-SQL)
    Grouped by the thesis section each one supports. Analysis views include demo
    rows on purpose: demo and real data never coexist, because
-   sp_purge_demo_data must run before data collection, and the PHP pages show a
+   sp_purge_demo_data must run before data collection, and the web pages show a
    DEMO DATA banner while any demo row exists.
    ========================================================================== */
 SET NOCOUNT ON;
@@ -1003,14 +1003,14 @@ SELECT CAST(CASE WHEN EXISTS (SELECT 1 FROM careerpath.respondents WHERE is_demo
 GO
 
 /* ---------------------------------------------------------------------------
-   Views read by the PHP pages. The web-app login (careerpath_app) may only
+   Views read by the web pages. The web-app login (careerpath_app) may only
    SELECT from views and EXECUTE procedures (10_security.sql), so every page
    query below goes through one of these instead of a table.
    ------------------------------------------------------------------------ */
 CREATE VIEW careerpath.vw_account_session AS
 SELECT account_id, email, display_name, role, created_at, last_login_at FROM careerpath.accounts;
 GO
--- Sign-in only: the bcrypt hash is compared in PHP with password_verify().
+-- Sign-in only: the bcrypt hash is compared in the web app (bcryptjs, src/lib/account.ts).
 CREATE VIEW careerpath.vw_account_login AS
 SELECT account_id, email, password_hash, role FROM careerpath.accounts;
 GO

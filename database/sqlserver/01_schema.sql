@@ -630,8 +630,8 @@ CREATE TABLE careerpath.audit_log (
 
 /* -----------------------------------------------------------------------------
    H. WEB SESSIONS
-   Sign-in sessions of the PHP app, kept in the database so the app also works
-   on hosts that run several short-lived copies of it (Vercel, Render). Only a
+   Sign-in sessions of the web app, kept in the database so the app also works
+   on hosts that run several short-lived copies of it (Vercel functions). Only a
    SHA-256 hash of the session cookie is stored, never the cookie itself.
    -------------------------------------------------------------------------- */
 

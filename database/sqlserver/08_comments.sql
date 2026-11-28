@@ -45,7 +45,7 @@ EXEC sys.sp_addextendedproperty N'MS_Description', N'The random selection of the
 EXEC sys.sp_addextendedproperty N'MS_Description', N'Key file linking P01-P30 to the respondent UUID and block. Researchers only.', N'SCHEMA', N'careerpath', N'TABLE', N'validation_profiles';
 EXEC sys.sp_addextendedproperty N'MS_Description', N'Expert e rates blocks e, e+1, e+2 (cyclic), Questionnaire C Section 5.', N'SCHEMA', N'careerpath', N'TABLE', N'expert_block_assignments';
 EXEC sys.sp_addextendedproperty N'MS_Description', N'Blind readiness ratings (Table 3.4) of each assigned profile for the four pathways.', N'SCHEMA', N'careerpath', N'TABLE', N'expert_ratings';
-EXEC sys.sp_addextendedproperty N'MS_Description', N'Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel, Render).', N'SCHEMA', N'careerpath', N'TABLE', N'web_sessions';
+EXEC sys.sp_addextendedproperty N'MS_Description', N'Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel functions).', N'SCHEMA', N'careerpath', N'TABLE', N'web_sessions';
 EXEC sys.sp_addextendedproperty N'MS_Description', N'GrowTern feature outside the study: consultation requests to the listed practitioners. Not linked to answers or scores; not used in the analysis.', N'SCHEMA', N'careerpath', N'TABLE', N'consultation_requests';
 EXEC sys.sp_addextendedproperty N'MS_Description', N'Who-did-what trail written by the stored procedures and triggers (no personal data).', N'SCHEMA', N'careerpath', N'TABLE', N'audit_log';
 EXEC sys.sp_addextendedproperty N'MS_Description', N'L_fw: entry-level anchor from O*NET / SFIA / NICE (2-4), recorded before posting collection.', N'SCHEMA', N'careerpath', N'TABLE', N'competencies', N'COLUMN', N'framework_level';
@@ -215,7 +215,7 @@ EXEC #set_property N'ModuleOrder', N'5', 'TABLE', N'consultation_requests';
 EXEC #set_property N'MS_Description', N'Surrogate key of the account (identity).', 'TABLE', N'accounts', 'COLUMN', N'account_id';
 EXEC #set_property N'MS_Description', N'Sign-in e-mail, stored in lower case; unique.', 'TABLE', N'accounts', 'COLUMN', N'email';
 EXEC #set_property N'MS_Description', N'Name shown in the menu bar.', 'TABLE', N'accounts', 'COLUMN', N'display_name';
-EXEC #set_property N'MS_Description', N'bcrypt hash from PHP password_hash(); the plain password is never stored.', 'TABLE', N'accounts', 'COLUMN', N'password_hash';
+EXEC #set_property N'MS_Description', N'bcrypt hash made by the web app; the plain password is never stored.', 'TABLE', N'accounts', 'COLUMN', N'password_hash';
 EXEC #set_property N'MS_Description', N'respondent or researcher.', 'TABLE', N'accounts', 'COLUMN', N'role';
 EXEC #set_property N'MS_Description', N'When the account was created (UTC).', 'TABLE', N'accounts', 'COLUMN', N'created_at';
 EXEC #set_property N'MS_Description', N'Last successful sign-in (UTC), set by sp_record_login.', 'TABLE', N'accounts', 'COLUMN', N'last_login_at';
@@ -423,7 +423,7 @@ EXEC #set_property N'MS_Description', N'What the user wants to discuss (10-2000 
 EXEC #set_property N'MS_Description', N'pending, accepted, declined or completed.', 'TABLE', N'consultation_requests', 'COLUMN', N'status';
 EXEC #set_property N'MS_Description', N'When the request was sent (UTC).', 'TABLE', N'consultation_requests', 'COLUMN', N'created_at';
 EXEC #set_property N'MS_Description', N'SHA-256 hash of the session cookie; the cookie value itself is never stored.', 'TABLE', N'web_sessions', 'COLUMN', N'session_hash';
-EXEC #set_property N'MS_Description', N'Serialized PHP session (signed-in account id, form token, one-time message).', 'TABLE', N'web_sessions', 'COLUMN', N'session_data';
+EXEC #set_property N'MS_Description', N'Session contents as JSON (the signed-in account id).', 'TABLE', N'web_sessions', 'COLUMN', N'session_data';
 EXEC #set_property N'MS_Description', N'When the session started (UTC).', 'TABLE', N'web_sessions', 'COLUMN', N'created_at';
 EXEC #set_property N'MS_Description', N'Last request of the session (UTC).', 'TABLE', N'web_sessions', 'COLUMN', N'last_seen_at';
 EXEC #set_property N'MS_Description', N'The session ends after this time (SESSION_LIFETIME seconds of inactivity, default 2 hours).', 'TABLE', N'web_sessions', 'COLUMN', N'expires_at';
@@ -440,7 +440,7 @@ EXEC #set_property N'MS_Description', N'Turns the coded postings into stored wei
 EXEC #set_property N'MS_Description', N'Locks the active model; called automatically at the first submission.', 'PROCEDURE', N'sp_lock_model';
 EXEC #set_property N'MS_Description', N'Weight stability: 1,000 seeded resamples of the postings, percentile intervals and top-keep rates (Section 3.6.4).', 'PROCEDURE', N'sp_run_bootstrap';
 EXEC #set_property N'MS_Description', N'Records the date a learning resource was verified, or retires it.', 'PROCEDURE', N'sp_verify_resource';
-EXEC #set_property N'MS_Description', N'Creates an account (e-mail in lower case, bcrypt hash from PHP).', 'PROCEDURE', N'sp_register_account';
+EXEC #set_property N'MS_Description', N'Creates an account (e-mail in lower case, bcrypt hash from the web app).', 'PROCEDURE', N'sp_register_account';
 EXEC #set_property N'MS_Description', N'Stamps the last sign-in time.', 'PROCEDURE', N'sp_record_login';
 EXEC #set_property N'MS_Description', N'Records the consent boxes and creates the respondent under a random UUID.', 'PROCEDURE', N'sp_give_consent';
 EXEC #set_property N'MS_Description', N'Guard: the respondent exists and has not submitted Part IV.', 'PROCEDURE', N'sp_assert_editable';
@@ -458,7 +458,7 @@ EXEC #set_property N'MS_Description', N'Seeded random selection of the 30 profil
 EXEC #set_property N'MS_Description', N'Saves one grading row (four ratings) for an assigned profile.', 'PROCEDURE', N'sp_record_expert_rating';
 EXEC #set_property N'MS_Description', N'Registers a replacement expert who takes over the same blocks.', 'PROCEDURE', N'sp_replace_expert';
 EXEC #set_property N'MS_Description', N'End-of-study deletion of every respondent record (needs a confirmation text).', 'PROCEDURE', N'sp_purge_study_data';
-EXEC #set_property N'MS_Description', N'Returns the data of a valid, unexpired session (PHP session handler).', 'PROCEDURE', N'sp_session_read';
+EXEC #set_property N'MS_Description', N'Returns the data of a valid, unexpired session (web-app sign-in).', 'PROCEDURE', N'sp_session_read';
 EXEC #set_property N'MS_Description', N'Saves a session and extends its lifetime (MERGE on the cookie hash).', 'PROCEDURE', N'sp_session_write';
 EXEC #set_property N'MS_Description', N'Deletes a session at sign-out or when the session id changes.', 'PROCEDURE', N'sp_session_destroy';
 EXEC #set_property N'MS_Description', N'Deletes expired sessions and returns how many were removed.', 'PROCEDURE', N'sp_session_gc';
@@ -490,7 +490,7 @@ EXEC #set_property N'MS_Description', N'Self-ratings cannot change after Part IV
 EXEC #set_property N'MS_Description', N'Course grades cannot change after Part IV is submitted.', 'TABLE', N'course_grades', 'TRIGGER', N'tg_course_grades_frozen';
 EXEC #set_property N'MS_Description', N'Writes every change of an expert rating to audit_log.', 'TABLE', N'expert_ratings', 'TRIGGER', N'tg_expert_ratings_audit';
 EXEC #set_property N'MS_Description', N'Signed-in account (no password hash) for the menu and role checks.', 'VIEW', N'vw_account_session';
-EXEC #set_property N'MS_Description', N'Account lookup for sign-in; the hash is compared in PHP.', 'VIEW', N'vw_account_login';
+EXEC #set_property N'MS_Description', N'Account lookup for sign-in; the hash is compared in the web app.', 'VIEW', N'vw_account_login';
 EXEC #set_property N'MS_Description', N'The signed-in respondent''s own record (consent, Part I, Part II "Others").', 'VIEW', N'vw_respondent_record';
 EXEC #set_property N'MS_Description', N'Table 3.1 scale for the Part III page and profile cards.', 'VIEW', N'vw_proficiency_scale';
 EXEC #set_property N'MS_Description', N'Part II statements.', 'VIEW', N'vw_survey_items';

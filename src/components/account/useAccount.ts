@@ -10,6 +10,19 @@ export interface ClientAccount {
   userType: "student" | "graduate" | null;
 }
 
+// Components that mount together (sidebar, every expert card, …) share one request, so a page
+// reads the session from the database once instead of once per component.
+let shared: { at: number; promise: Promise<{ account?: ClientAccount | null }> } | null = null;
+function loadSession() {
+  if (!shared || Date.now() - shared.at > 2000) {
+    shared = {
+      at: Date.now(),
+      promise: fetch("/api/auth/session").then((res) => (res.ok ? res.json() : { account: null })),
+    };
+  }
+  return shared.promise;
+}
+
 /** Client-side view of the signed-in account. */
 export function useAccount() {
   const [account, setAccount] = useState<ClientAccount | null>(null);
@@ -17,8 +30,7 @@ export function useAccount() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/auth/session")
-      .then((res) => (res.ok ? res.json() : { account: null }))
+    loadSession()
       .then((data) => active && setAccount(data.account ?? null))
       .catch(() => undefined)
       .finally(() => active && setIsLoaded(true));

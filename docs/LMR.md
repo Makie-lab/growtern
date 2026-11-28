@@ -1,19 +1,20 @@
 # Logical Model Report (LMR)
 
-Database `careerpath`, schema `careerpath`, Microsoft SQL (T-SQL): the Azure SQL Database container on the
-presentation Mac, SQL Server 2022 as a fallback, and Azure SQL Database for the online copy. Physical details of every
+Database `careerpath`, schema `careerpath`, Microsoft SQL (T-SQL): SQL Server 2022 on the
+presentation Mac (or the Azure SQL Database container), and Azure SQL Database for the online copy. The web app is
+GrowTern's Next.js UI. Physical details of every
 column and constraint are in the Data Dictionary Report ([DDR.md](DDR.md), `DDR.pdf`). The diagrams and counts below
-are generated from the live database (`php bin/generate-ddr.php`, then `python3 tools/make_erd.py --render`), and the
-same diagrams are shown in the system under *Database → Relationships & ERD*.
+are generated from the live database (`node scripts/generate-ddr.mjs`, then `python3 tools/make_erd.py --render`), and the
+same diagrams are shown in the system under *Research → Database → Relationships & ERD (LMR)*.
 
 | Object | Count |
 |---|---|
-| Tables (third normal form) | 41 |
-| Primary keys | 41 |
-| Foreign keys (relationships) | 53: 49 one-to-many, 3 one-to-one, 1 recursive |
+| Tables (third normal form) | 42 |
+| Primary keys | 42 |
+| Foreign keys (relationships) | 55: 51 one-to-many, 3 one-to-one, 1 recursive |
 | UNIQUE constraints + filtered unique indexes | 16 + 2 |
-| CHECK constraints | 70 |
-| DEFAULT constraints | 42 |
+| CHECK constraints | 74 |
+| DEFAULT constraints | 44 |
 
 ## 1. Entity-relationship diagrams
 
@@ -21,7 +22,7 @@ Crow's-foot notation: `||` exactly one, `|o` zero or one (optional parent), `o|`
 Each line is labelled with the foreign-key column(s) of the child table. In the module diagrams, tables of other
 modules appear as plain boxes.
 
-### 1.1 Overview (all 41 tables)
+### 1.1 Overview (all 42 tables)
 ![Overview ERD](erd/erd_overview.png)
 
 ### 1.2 Reference data (fixed before data collection)
@@ -100,7 +101,14 @@ Primary keys are <u>underlined</u> in the text form as `PK(...)`; foreign keys a
 | validation_profiles | PK(profile_code), selection_id → validation_selections, respondent_uuid → respondents UQ, block_no |
 | expert_block_assignments | PK(expert_code → experts, block_no) |
 | expert_ratings | PK(profile_code → validation_profiles, expert_code → experts, pathway_id → pathways), rating, recorded_at |
+
+**System (web app support, outside the paper's data)**
+
+| Relation | Attributes |
+|---|---|
 | audit_log | PK(log_id), table_name, action, row_key, logged_at |
+| web_sessions | PK(session_hash), session_data, created_at, last_seen_at, expires_at |
+| consultation_requests | PK(request_id), account_id → accounts, expert_ref, pathway_id → pathways, preferred_mode, message, status, created_at |
 
 ## 3. Relationship types used
 
@@ -131,6 +139,9 @@ Primary keys are <u>underlined</u> in the text form as `PK(...)`; foreign keys a
 * `accounts` (e-mail, name, password hash) is separate from every answer table, which use `respondent_uuid` (pseudonymization).
 * Experts never touch the database. Their cards come from `vw_profile_card_*`, which expose only the code, status, grades and ratings.
 * `validation_profiles` is the key file linking P01–P30 to UUIDs; the web app reads only `vw_validation_profile_codes`, which leaves the UUID out.
+* `web_sessions` stores only a SHA-256 hash of each session cookie, so a copy of the table cannot sign anyone in.
+* `consultation_requests` (GrowTern's practitioner directory, outside the study) links to `accounts`, not to
+  `respondents`, and no analysis view or export reads it, so the requests never enter the study's data.
 * `employer_name` is used only by the duplicate rule and is never shown in reports or exports.
 * `sp_withdraw_respondent` and `sp_purge_study_data` implement withdrawal and the end-of-study deletion through cascading FKs.
 * The web app's database user `careerpath_app` cannot read or change any table directly; it may only run the stored
@@ -140,7 +151,7 @@ Primary keys are <u>underlined</u> in the text form as `PK(...)`; foreign keys a
 ## 6. Delete rules
 
 `ON DELETE CASCADE` is used where a child row has no meaning without its parent and must disappear with it: a
-respondent's answers, scores and SUS responses (right to withdraw), the cells and weights of a model, the rows of a
+respondent's answers, scores and SUS responses (right to withdraw), an account's consultation requests, the cells and weights of a model, the rows of a
 bootstrap run. Every other foreign key uses `NO ACTION`, so reference data (pathways, competencies, courses, grades) and
 records that other records depend on (a locked model, an expert with ratings) cannot be deleted by accident.
 

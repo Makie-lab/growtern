@@ -1,6 +1,6 @@
 # Data Dictionary Report (DDR)
 
-Database `careerpath`, schema `careerpath`, Microsoft SQL (T-SQL): SQL Azure 12.0.2000.8. Generated from the live catalog by `bin/generate-ddr.php` on November 27, 2026 (views `careerpath.vw_dd_*`). Do not edit by hand: change the SQL and run the generator again. The same dictionary is shown in the system under *Database → Data dictionary*.
+Database `careerpath`, schema `careerpath`, Microsoft SQL (T-SQL): SQL Azure 12.0.2000.8. Generated from the live catalog by `node scripts/generate-ddr.mjs` on November 28, 2026 (views `careerpath.vw_dd_*`). Do not edit by hand: change the SQL and run the generator again. The same dictionary is shown in the system under *Research → Database → Data dictionary*.
 
 Legend: **PK** primary key, **FK** foreign key, **UQ** unique, **CK** check, **DF** default, **ID** identity (auto-number).
 
@@ -8,19 +8,19 @@ Legend: **PK** primary key, **FK** foreign key, **UQ** unique, **CK** check, **D
 
 | Object | Count |
 |---|---|
-| Tables | 41 |
-| PRIMARY KEY constraints | 41 |
-| FOREIGN KEY constraints | 53 |
+| Tables | 42 |
+| PRIMARY KEY constraints | 42 |
+| FOREIGN KEY constraints | 55 |
 | UNIQUE constraints | 16 |
 | UNIQUE filtered indexes | 2 |
-| DEFAULT constraints | 42 |
-| CHECK constraints | 70 |
-| Stored procedures | 37 |
+| DEFAULT constraints | 44 |
+| CHECK constraints | 74 |
+| Stored procedures | 38 |
 | Functions | 19 |
-| Views | 101 |
+| Views | 102 |
 | Triggers | 7 |
-| Columns with a description | 222 |
-| Columns | 222 |
+| Columns with a description | 230 |
+| Columns | 230 |
 
 ## 2. Tables
 
@@ -66,7 +66,8 @@ Legend: **PK** primary key, **FK** foreign key, **UQ** unique, **CK** check, **D
 | 38 | Phase 3: validation (Questionnaires B and C) | [`validation_profiles`](#validation_profiles) | Key file linking P01-P30 to the respondent UUID and block. Researchers only. | 4 |
 | 39 | Phase 3: validation (Questionnaires B and C) | [`validation_selections`](#validation_selections) | The random selection of the 30 profiles: seed, panel size and number of code draws. | 5 |
 | 40 | System | [`audit_log`](#audit_log) | Who-did-what trail written by the stored procedures and triggers (no personal data). | 5 |
-| 41 | System | [`web_sessions`](#web_sessions) | Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel, Render). | 5 |
+| 41 | System | [`consultation_requests`](#consultation_requests) | GrowTern feature outside the study: consultation requests to the listed practitioners. Not linked to answers or scores; not used in the analysis. | 8 |
+| 42 | System | [`web_sessions`](#web_sessions) | Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel functions). | 5 |
 
 ## 3. Columns and constraints by table
 
@@ -585,7 +586,7 @@ Login details. Stored apart from the answers; no student numbers.
 | `account_id` | int | NOT NULL | PK, ID |  |  | Surrogate key of the account (identity). |
 | `email` | varchar(150) | NOT NULL | UQ, CK |  |  | Sign-in e-mail, stored in lower case; unique. |
 | `display_name` | varchar(80) | NOT NULL |  |  |  | Name shown in the menu bar. |
-| `password_hash` | varchar(255) | NOT NULL |  |  |  | bcrypt hash from PHP password_hash(); the plain password is never stored. |
+| `password_hash` | varchar(255) | NOT NULL |  |  |  | bcrypt hash made by the web app; the plain password is never stored. |
 | `role` | varchar(10) | NOT NULL | CK, DF | `('respondent')` |  | respondent or researcher. |
 | `created_at` | datetime2(0) | NOT NULL | DF | `(sysutcdatetime())` |  | When the account was created (UTC). |
 | `last_login_at` | datetime2(0) | NULL |  |  |  | Last successful sign-in (UTC), set by sp_record_login. |
@@ -906,14 +907,41 @@ Who-did-what trail written by the stored procedures and triggers (no personal da
 | `chk_audit_action` | CHECK | action | `([action]='EXEC' OR [action]='DELETE' OR [action]='UPDATE' OR [action]='INSERT')` |
 | `df_audit_logged` | DEFAULT | logged_at | `(sysutcdatetime())` |
 
+### consultation_requests
+
+GrowTern feature outside the study: consultation requests to the listed practitioners. Not linked to answers or scores; not used in the analysis.
+
+| Column | Data type | Null | Keys | Default | References | Description |
+|---|---|---|---|---|---|---|
+| `request_id` | int | NOT NULL | PK, ID |  |  | Surrogate key (identity). |
+| `account_id` | int | NOT NULL | FK |  | `accounts.account_id` | The account that sent the request (deleted with the account). |
+| `expert_ref` | varchar(40) | NOT NULL | CK |  |  | Id of the listed practitioner (src/data/experts.ts), e.g. sd-paolo-reyes. |
+| `pathway_id` | smallint | NOT NULL | FK |  | `pathways.pathway_id` | Pathway of the practitioner. |
+| `preferred_mode` | varchar(10) | NOT NULL | CK |  |  | Online or In-person. |
+| `message` | nvarchar(2000) | NOT NULL | CK |  |  | What the user wants to discuss (10-2000 characters). |
+| `status` | varchar(10) | NOT NULL | CK, DF | `('pending')` |  | pending, accepted, declined or completed. |
+| `created_at` | datetime2(0) | NOT NULL | DF | `(sysutcdatetime())` |  | When the request was sent (UTC). |
+
+| Constraint | Type | Column(s) | Definition |
+|---|---|---|---|
+| `pk_consultation_requests` | PRIMARY KEY | request_id |  |
+| `fk_cr_account` | FOREIGN KEY | account_id | `REFERENCES accounts (account_id) ON DELETE CASCADE` |
+| `fk_cr_pathway` | FOREIGN KEY | pathway_id | `REFERENCES pathways (pathway_id) ON DELETE NO ACTION` |
+| `chk_cr_expert` | CHECK | expert_ref | `([expert_ref] like '[a-z][a-z]-%' AND NOT [expert_ref] like '% %')` |
+| `chk_cr_message` | CHECK | message | `(len([message])>=(10) AND len([message])<=(2000))` |
+| `chk_cr_mode` | CHECK | preferred_mode | `([preferred_mode]='In-person' OR [preferred_mode]='Online')` |
+| `chk_cr_status` | CHECK | status | `([status]='completed' OR [status]='declined' OR [status]='accepted' OR [status]='pending')` |
+| `df_cr_created` | DEFAULT | created_at | `(sysutcdatetime())` |
+| `df_cr_status` | DEFAULT | status | `('pending')` |
+
 ### web_sessions
 
-Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel, Render).
+Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the database so the app works on hosts with several short-lived copies (Vercel functions).
 
 | Column | Data type | Null | Keys | Default | References | Description |
 |---|---|---|---|---|---|---|
 | `session_hash` | binary(32) | NOT NULL | PK |  |  | SHA-256 hash of the session cookie; the cookie value itself is never stored. |
-| `session_data` | nvarchar(MAX) | NOT NULL | DF | `(N'')` |  | Serialized PHP session (signed-in account id, form token, one-time message). |
+| `session_data` | nvarchar(MAX) | NOT NULL | DF | `(N'')` |  | Session contents as JSON (the signed-in account id). |
 | `created_at` | datetime2(0) | NOT NULL | DF | `(sysutcdatetime())` |  | When the session started (UTC). |
 | `last_seen_at` | datetime2(0) | NOT NULL | DF | `(sysutcdatetime())` |  | Last request of the session (UTC). |
 | `expires_at` | datetime2(0) | NOT NULL |  |  |  | The session ends after this time (SESSION_LIFETIME seconds of inactivity, default 2 hours). |
@@ -930,6 +958,7 @@ Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the 
 
 | Parent (one) | Child (many) | Foreign key | Type | Cardinality | On delete |
 |---|---|---|---|---|---|
+| `accounts` (account_id) | `consultation_requests` | `fk_cr_account` (account_id) | one-to-many | 1 : 0..N | CASCADE |
 | `accounts` (account_id) | `respondents` | `fk_respondents_account` (account_id) | one-to-one | 1 : 0..1 | CASCADE |
 | `assessments` (assessment_id) | `assessment_competency_scores` | `fk_acs_assessment` (assessment_id) | one-to-many | 1 : 0..N | CASCADE |
 | `assessments` (assessment_id) | `assessment_pathway_scores` | `fk_aps_assessment` (assessment_id) | one-to-many | 1 : 0..N | CASCADE |
@@ -966,6 +995,7 @@ Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the 
 | `pathways` (pathway_id) | `assessments` | `fk_assessments_top` (top_pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
 | `pathways` (pathway_id) | `bootstrap_pathway_stability` | `fk_bps_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
 | `pathways` (pathway_id) | `competencies` | `fk_competencies_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
+| `pathways` (pathway_id) | `consultation_requests` | `fk_cr_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
 | `pathways` (pathway_id) | `expert_ratings` | `fk_er_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
 | `pathways` (pathway_id) | `experts` | `fk_experts_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
 | `pathways` (pathway_id) | `job_postings` | `fk_job_postings_pathway` (pathway_id) | one-to-many | 1 : 0..N | NO ACTION |
@@ -988,7 +1018,7 @@ Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the 
 
 | View | What it returns |
 |---|---|
-| `vw_account_login` | Account lookup for sign-in; the hash is compared in PHP. |
+| `vw_account_login` | Account lookup for sign-in; the hash is compared in the web app. |
 | `vw_account_session` | Signed-in account (no password hash) for the menu and role checks. |
 | `vw_accuracy_by_group` | Mean / median rho and top-1 agreement by respondent group (descriptive). |
 | `vw_accuracy_summary` | Ho1 Wilcoxon test (Pratt), median / mean rho, top-1 agreement, pass marks, level of accuracy. |
@@ -1043,6 +1073,7 @@ Sign-in sessions of the web app (hash of the cookie, data, expiry); kept in the 
 | `vw_model_weights` | Weights and required levels of every model with names and rank. |
 | `vw_models` | Weight models and whether any is locked. |
 | `vw_my_assessment` | A respondent's submission with the recommended pathway. |
+| `vw_my_consultation_requests` | A user's consultation requests with the pathway code. |
 | `vw_my_grades` | A respondent's Part IV course results. |
 | `vw_my_self_ratings` | A respondent's Part III self-ratings by competency code. |
 | `vw_my_survey_checks` | Part II statements checked by a respondent. |
@@ -1111,9 +1142,10 @@ Explanations: `docs/STORED_PROCEDURES.md`.
 | `sp_purge_study_data` | STORED PROCEDURE | `@confirm varchar` | End-of-study deletion of every respondent record (needs a confirmation text). |
 | `sp_record_expert_rating` | STORED PROCEDURE | `@profile char, @expert varchar, @sd smallint, @ts smallint, @sa smallint, @da smallint` | Saves one grading row (four ratings) for an assigned profile. |
 | `sp_record_login` | STORED PROCEDURE | `@account_id int` | Stamps the last sign-in time. |
-| `sp_register_account` | STORED PROCEDURE | `@email varchar, @display_name varchar, @password_hash varchar, @role varchar, @p_account_id int OUTPUT, @silent bit` | Creates an account (e-mail in lower case, bcrypt hash from PHP). |
+| `sp_register_account` | STORED PROCEDURE | `@email varchar, @display_name varchar, @password_hash varchar, @role varchar, @p_account_id int OUTPUT, @silent bit` | Creates an account (e-mail in lower case, bcrypt hash from the web app). |
 | `sp_register_expert` | STORED PROCEDURE | `@code varchar, @has_bsit bit, @experience_band varchar, @pathway_code char, @job_title varchar, @has_conflict bit, @consent bit, @confidentiality bit, @replaces varchar` | Registers an expert who passed the Questionnaire B screening. |
 | `sp_replace_expert` | STORED PROCEDURE | `@old varchar, @new varchar, @has_bsit bit, @experience_band varchar, @pathway_code char, @job_title varchar, @has_conflict bit, @consent bit, @confidentiality bit` | Registers a replacement expert who takes over the same blocks. |
+| `sp_request_consultation` | STORED PROCEDURE | `@account_id int, @expert_ref varchar, @pathway_code char, @preferred_mode varchar, @message nvarchar, @p_request_id int OUTPUT, @silent bit` | Saves a consultation request to a listed practitioner (up to five a day per account). |
 | `sp_run_bootstrap` | STORED PROCEDURE | `@model_id int, @resamples int, @seed int, @p_run_id int OUTPUT, @silent bit` | Weight stability: 1,000 seeded resamples of the postings, percentile intervals and top-keep rates (Section 3.6.4). |
 | `sp_save_demographics` | STORED PROCEDURE | `@uuid uniqueidentifier, @status varchar, @grad_month smallint, @grad_year smallint, @job_pathway varchar` | Saves Part I (status, graduation month and year, job pathway for fresh graduates). |
 | `sp_save_grades` | STORED PROCEDURE | `@uuid uniqueidentifier, @grades nvarchar, @confirmed bit` | Saves the 17 Part IV course results (JSON input) and the confirmation box. |
@@ -1123,7 +1155,7 @@ Explanations: `docs/STORED_PROCEDURES.md`.
 | `sp_select_validation_profiles` | STORED PROCEDURE | `@seed int, @panel_size int, @use_demo bit, @p_selection_id int OUTPUT, @silent bit` | Seeded random selection of the 30 profiles, codes P01-P30, and the block plan (Questionnaire C Section 1). |
 | `sp_session_destroy` | STORED PROCEDURE | `@session_id varchar` | Deletes a session at sign-out or when the session id changes. |
 | `sp_session_gc` | STORED PROCEDURE | `—` | Deletes expired sessions and returns how many were removed. |
-| `sp_session_read` | STORED PROCEDURE | `@session_id varchar` | Returns the data of a valid, unexpired session (PHP session handler). |
+| `sp_session_read` | STORED PROCEDURE | `@session_id varchar` | Returns the data of a valid, unexpired session (web-app sign-in). |
 | `sp_session_write` | STORED PROCEDURE | `@session_id varchar, @session_data nvarchar, @lifetime_seconds int` | Saves a session and extends its lifetime (MERGE on the cookie hash). |
 | `sp_set_framework_level` | STORED PROCEDURE | `@code char, @level smallint, @source varchar` | Stores L_fw (2-4) and its source for a competency; refused once the model is locked. |
 | `sp_submit_assessment` | STORED PROCEDURE | `@uuid uniqueidentifier, @p_assessment_id int OUTPUT, @silent bit` | The scoring engine (Section 3.6.6): A, G, C, R, deficits, gaps, S_p for AHP/DR/EW and variants, RF_p, recommendation. |

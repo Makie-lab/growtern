@@ -3,7 +3,7 @@
 
     python3 tools/make_erd.py            # writes docs/erd/*.mmd (Mermaid source)
     python3 tools/make_erd.py --render   # also renders SVG (public/erd) and PNG (docs/erd)
-                                         # with Mermaid CLI: npx -y @mermaid-js/mermaid-cli
+                                         # with Mermaid CLI: npx -y @mermaid-js/mermaid-cli@11
 
 Crow's-foot notation: ||--o{ one to zero-or-many, ||--o| one to zero-or-one,
 |o--o{ optional parent (nullable foreign key).
@@ -76,7 +76,7 @@ if '--render' in sys.argv:
     cfg = out_mmd / 'mermaid-config.json'
     cfg.write_text(json.dumps({'theme': 'neutral', 'er': {'layoutDirection': 'LR', 'minEntityWidth': 90, 'fontSize': 13},
                                'themeVariables': {'fontFamily': 'Helvetica, Arial, sans-serif'}}))
-    mmdc = [sys.argv[sys.argv.index('--mmdc') + 1]] if '--mmdc' in sys.argv else ['npx', '-y', '@mermaid-js/mermaid-cli']
+    mmdc = [sys.argv[sys.argv.index('--mmdc') + 1]] if '--mmdc' in sys.argv else ['npx', '-y', '@mermaid-js/mermaid-cli@11']
     extra = sys.argv[sys.argv.index('--puppeteer') + 1:sys.argv.index('--puppeteer') + 2] if '--puppeteer' in sys.argv else []
     pp = ['-p', extra[0]] if extra else []
     cfg_tb = out_mmd / 'mermaid-config-tb.json'

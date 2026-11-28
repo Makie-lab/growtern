@@ -6,17 +6,17 @@ Docker once and then start the system with a double-click.
 
 **Which Microsoft SQL engine runs on the M2?**
 
-| | Azure SQL Database container (default) | SQL Server 2022 container (fallback) |
+| | SQL Server 2022 container (default) | Azure SQL Database container (option) |
 |---|---|---|
-| Runs on the M2 | Natively (ARM64 build), no emulation | Through Rosetta 2 emulation (x86-64 only) |
+| Runs on the M2 | Through Rosetta 2 emulation (x86-64 image) | Natively (ARM64 build), no emulation |
 | Language | Microsoft T-SQL, same scripts | Microsoft T-SQL, same scripts |
-| Encryption at rest | On automatically (TDE) | Turned on by the installer (TDE, AES-256) |
-| Status | Public preview, free, announced November 2026 | Generally available; Microsoft does not support it under emulation |
-| Same engine as the online copy | Yes (Azure SQL Database free tier) | No (online copy would still be Azure SQL) |
-| Start it | `Start-System.command` | `./setup-mac.sh --sqlserver` |
+| Encryption at rest | Turned on by the installer (TDE, AES-256) | On automatically (TDE) |
+| Status | Generally available; Microsoft does not support it under emulation | Public preview, free, announced November 2026 |
+| On your M2 | **Worked** (your earlier run of the PHP version) | Did not become healthy on your M2 |
+| Start it | `Start-System.command` or `./setup-mac.sh` | `./setup-mac.sh --azure-sql` |
 
-Both pass the same automated tests (see `docs/Verification_Report.pdf`). Use the default unless your panel insists on
-the product named "SQL Server 2022", or the preview gives you trouble.
+Both pass the same automated tests (see `docs/Verification_Report.pdf`). The online copy uses Azure SQL Database
+(cloud), which runs the same T-SQL.
 
 ---
 
@@ -43,20 +43,41 @@ Open Docker Desktop → the gear icon **Settings**:
    Server 2022 fallback; harmless otherwise).
 
 ### A4. Get the project
-Either download the ZIP of the repository from GitHub (green **Code** button → **Download ZIP**) or use the
-`bsit-career-pathway.zip` file you were given. Double-click the ZIP; move the `bsit-career-pathway` folder into
-**Documents**.
+Open **Terminal** (⌘ Space, type Terminal) and run:
+
+```bash
+cd ~/Documents
+git clone --branch thesis-system https://github.com/Makie-lab/growtern.git growtern-thesis
+cd growtern-thesis
+chmod +x *.command *.sh
+xattr -dr com.apple.quarantine .
+```
+
+(If macOS offers to install the "command line developer tools" for `git`, click **Install** and run the commands
+again.) Without git: use the `growtern-thesis-system.zip` file you were given, double-click it, move the
+`growtern-thesis` folder into **Documents**, and run the last three commands inside it.
+
+### A5. Stop the earlier PHP version (if you ran it)
+The PHP version also used port 1433. In Terminal:
+
+```bash
+cd ~/Documents/bsit-career-pathway && docker compose down    # its data stay in Docker; only the containers stop
+docker stop sqlserver 2>/dev/null                            # the container you started yourself earlier, if any
+```
+
+If you skip this, `setup-mac.sh` picks free ports (for example `localhost,1434` and http://localhost:3001) and prints
+them.
 
 ---
 
 ## Part B. Start the system
 
-1. Open the `bsit-career-pathway` folder in Finder.
+1. Open the `growtern-thesis` folder in Finder.
 2. **Right-click** `Start-System.command` → **Open** → **Open** (only the first time; macOS asks because the file came
    from the internet. Afterwards a double-click is enough).
-3. A Terminal window opens and shows six steps. The **first start downloads about 2.5 GB** and installs the database:
-   allow 5 to 15 minutes. Later starts take under a minute.
-4. When it says **Ready**, your browser opens **http://localhost:8080**.
+3. A Terminal window opens and shows six steps. The **first start downloads about 2.5 GB**, builds the web app and
+   installs the database: allow 5 to 15 minutes. Later starts take under a minute.
+4. When it says **Ready**, your browser opens **http://localhost:3000** (GrowTern). Click **Sign in** in the sidebar.
 
 | Who | Sign in with |
 |---|---|
@@ -69,13 +90,13 @@ it private.
 **Stop** the system with `Stop-System.command`; your data stay. **Start** again with `Start-System.command`.
 **Reset** to a fresh demo database with `Reset-Data.command` (asks you to type DELETE).
 
-Terminal alternative (same result): `cd ~/Documents/bsit-career-pathway && ./setup-mac.sh`.
+Terminal alternative (same result): `cd ~/Documents/growtern-thesis && ./setup-mac.sh`.
 
 ---
 
 ## Part C. Show the T-SQL during the defense
 
-The system itself has a **Database** page (sign in as the researcher, menu **Database**) with tabs for the
+The system itself has a **Database** page (sign in as the researcher, sidebar **Research → Database**) with tabs for the
 constraints, relationships and ERD, the data dictionary, the stored procedures with their source code, the views,
 the triggers and the security settings. To also run SQL live:
 
@@ -86,7 +107,7 @@ the triggers and the security settings. To also run SQL live:
 
    | Field | Value |
    |---|---|
-   | Server name | `localhost,1433` |
+   | Server name | `localhost,1433` (or the port Start-System printed) |
    | Authentication type | SQL Login |
    | User name | `sa` |
    | Password | the `SA_PASSWORD` printed by Start-System (or open `.env` with TextEdit) |
@@ -117,7 +138,7 @@ On the Azure SQL Database engine, connect straight to the `careerpath` database;
 ## Part D. Before the defense day
 
 - [ ] Start the system once on the presentation Mac the day before; the first start needs the internet.
-- [ ] Sign in as the researcher and open every menu page once.
+- [ ] Sign in as the researcher and open every **Research** page once; sign in as `demo001@demo.local` and open the result.
 - [ ] Open VS Code and run the statements of Part C.
 - [ ] Keep the Mac plugged in; turn off sleep (System Settings → Lock Screen → "Turn display off" → Never) during the defense.
 - [ ] The defense itself needs no internet after the first start.
@@ -130,12 +151,13 @@ On the Azure SQL Database engine, connect straight to the `careerpath` database;
 |---|---|
 | "Docker Desktop is not installed" | Do Part A2. If Docker is installed but not found, open it once from Applications. |
 | "Docker Desktop did not start" | Open Docker from Applications, accept the terms, wait for **Engine running**, start again. |
-| "Port is already allocated" / 8080 in use | Open `.env` in TextEdit, change `APP_PORT=8080` to `APP_PORT=8090`, start again, open http://localhost:8090. Same for `DB_HOST_PORT`. |
-| The `mssql` container keeps restarting | In Terminal: `docker compose logs --tail 60 mssql`. A memory message → give Docker 4 GB (Part A3). With `--sqlserver`, check that Rosetta is on, and never use the SQL Server **2025** image on a Mac (it crashes under Rosetta). |
+| "Port is already allocated" | `setup-mac.sh` picks a free port by itself; if Docker still reports it, open `.env` in TextEdit, change `APP_PORT=3000` to `APP_PORT=3010` (or `DB_HOST_PORT=1433` to `1440`), start again. To see what holds a port: `lsof -nP -iTCP:1433 -sTCP:LISTEN`. Part A5 stops the PHP version. |
+| The `mssql` container keeps restarting or is "unhealthy" | In Terminal: `docker compose logs --tail 60 mssql`. A memory message → give Docker 4 GB (Part A3). Check that Rosetta is on (Part A3), and never use the SQL Server **2025** image on a Mac (it crashes under Rosetta). With `--azure-sql`, go back to the default: `Reset-Data.command`, then `Start-System.command`. |
 | "The database installer failed" | `docker compose logs installer` shows the SQL error. `Reset-Data.command` then `Start-System.command` reinstalls from scratch. |
-| Slow first start | Normal: Docker downloads the database engine (about 2.2 GB) and builds the PHP image once. |
-| Other phones or laptops must open the app (same Wi-Fi) | In `.env` set `APP_BIND=0.0.0.0`, start again, and give them `http://<your Mac's IP>:8080` (System Settings → Wi-Fi → Details → IP address). |
-| You want SQL Server 2022 instead | `./setup-mac.sh --sqlserver` (adds `COMPOSE_FILE=docker-compose.yml:compose.sqlserver.yml` to `.env`). Run `Reset-Data.command` first if you already have a database. |
+| Slow first start | Normal: Docker downloads the database engine (about 1.7 GB) and builds the Next.js app once. |
+| Other phones or laptops must open the app (same Wi-Fi) | In `.env` set `APP_BIND=0.0.0.0`, start again, and give them `http://<your Mac's IP>:3000` (System Settings → Wi-Fi → Details → IP address). |
+| You want the Azure SQL Database container instead | `./setup-mac.sh --azure-sql` (removes `COMPOSE_FILE=…compose.sqlserver.yml` from `.env`). Run `Reset-Data.command` first if you already have a database. |
+| A page says "The database could not be reached" | The database is still starting or stopped: `docker compose ps`; start again with `Start-System.command`. |
 
 Engine notes: the Azure SQL Database container image is `mcr.microsoft.com/mssql/azure-sql-db-server:latest`
 (Microsoft documents native `linux/arm64`, 2 CPU cores, 4 GB for the runtime, 10 GB disk). SQL Server 2022 is

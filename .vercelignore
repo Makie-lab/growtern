@@ -1,0 +1,9 @@
+# Never upload secrets or local build output to Vercel
+.env
+.env.*
+!.env.example
+.vercel
+node_modules
+.next
+*.zip
+docs/erd/*.png

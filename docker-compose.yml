@@ -6,8 +6,9 @@
 #   Web app:   http://localhost:3000
 #   Database:  localhost,1433  (VS Code "SQL Server (mssql)" extension or DBeaver; user sa, password SA_PASSWORD in .env)
 #
-# Default engine: the Azure SQL Database container (Microsoft SQL, T-SQL), native on ARM64.
-# Alternative: SQL Server 2022 through Rosetta: COMPOSE_FILE=docker-compose.yml:compose.sqlserver.yml in .env
+# Engine: this file alone runs the Azure SQL Database container (Microsoft SQL, T-SQL, native ARM64).
+# SQL Server 2022 (Rosetta on a Mac): COMPOSE_FILE=docker-compose.yml:compose.sqlserver.yml in .env;
+# setup-mac.sh writes that line by default (./setup-mac.sh --azure-sql leaves it out).
 name: growtern
 
 services:

@@ -67,7 +67,7 @@ gs = r'''/**
  * For a pilot test or instrument review only (docs/GFORM_ALIGNMENT.md, option B): the results and Part V
  * exist only in the system.
  */
-var SYSTEM_URL = 'https://YOUR-SYSTEM-ADDRESS';   // e.g. the Render address, or http://<Mac IP>:8080 on the same Wi-Fi
+var SYSTEM_URL = 'https://YOUR-SYSTEM-ADDRESS';   // e.g. the Vercel address, or http://<Mac IP>:3000 on the same Wi-Fi
 var D = __DATA__;
 
 function buildFormA() {

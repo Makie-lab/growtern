@@ -20,15 +20,14 @@ After applying parts A and B, every requirement in the paper maps 1:1 to the sys
 ## Global term replacements
 
 Search the whole manuscript (Ctrl/⌘+F) for these words and apply the replacements. They cover lapse P1 everywhere
-the old architecture is named, not only in 3.1 and 3.5.
+the old architecture is named, not only in 3.1 and 3.5. "Next.js front end" stays: the system's pages are Next.js.
 
 | Find | Replace with |
 |---|---|
-| Next.js front end / Next.js user interfaces | PHP web application / PHP user interfaces |
 | serverless scoring engine | stored-procedure scoring engine |
 | Supabase PostgreSQL database / Supabase | Microsoft SQL database (Azure SQL Database) |
 | PostgreSQL | Microsoft SQL (T-SQL) |
-| Vercel (if named as the host) | Keep "Vercel" only for the web application; the database is Azure SQL Database |
+| Vercel (if named as the host) | Keep "Vercel" for the web application only; the database is Azure SQL Database |
 
 ---
 
@@ -38,18 +37,17 @@ the old architecture is named, not only in 3.1 and 3.5.
 
 | Replace | With |
 |---|---|
-| "The Next.js front end shows the consent screens, Questionnaire A, the results, and the learning resources." | "The PHP web application shows the consent screens, Questionnaire A, the results, and the learning resources." |
 | "The scoring engine reads …" (first words of the sentence) | "The scoring engine, a set of stored procedures in the Microsoft SQL database, reads …" (rest of the sentence unchanged) |
 | "The Supabase PostgreSQL database stores the data in encrypted form." | "The Microsoft SQL database (Azure SQL Database) stores the data in encrypted form, with Transparent Data Encryption at rest and TLS in transit." |
 
-The sentence "these are computed once by the researchers" stays: the researchers compute the weights and
+The sentence about the Next.js front end stays unchanged. The sentence "these are computed once by the researchers" stays: the researchers compute the weights and
 Consistency Ratios once by running the procedure `sp_build_model` before data collection (lapse P19, part E).
 
 **A2. Chapter 3, Section 3.5, Phase 1, Step 6** — lapse P1 (High)
 
 | Replace | With |
 |---|---|
-| "The Supabase PostgreSQL database, the serverless scoring engine, and the Next.js user interfaces are built and deployed." | "The Microsoft SQL database, the stored-procedure scoring engine, and the PHP user interfaces are built and deployed." |
+| "The Supabase PostgreSQL database, the serverless scoring engine, and the Next.js user interfaces are built and deployed." | "The Microsoft SQL database, the stored-procedure scoring engine, and the Next.js user interfaces are built and deployed." |
 
 **A3. Appendix F (Questionnaire C), Section 6, sample profile P03 table** — lapse P2 (High, calculation error)
 
@@ -97,7 +95,7 @@ recommended pathway or the top-1 agreement is decided when scores tie.
 **B1. Database design (new subsection 3.7 and new Appendix G)** — lapse P4 (High; graded by the rubric)
 
 1. Add to Chapter 3 a short subsection **3.7 Database Design**: "The system stores its data in a Microsoft SQL
-   database of 41 tables in third normal form, linked by 53 foreign keys and protected by primary-key, unique,
+   database of 42 tables in third normal form, linked by 55 foreign keys and protected by primary-key, unique,
    default, and check constraints that enforce the rules of this chapter. All writes go through stored procedures and
    all reads through views; the web application's database account may only execute the procedures and read the
    views. The Logical Model Report, the Data Dictionary Report, and the explanation of each stored procedure are in

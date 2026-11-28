@@ -1,9 +1,9 @@
 /* =============================================================================
    05_procedures.sql — stored procedures (EXEC ...) — T-SQL
-   Every write the PHP app makes goes through one of these procedures, so the
-   rules of Chapter 3 are enforced inside the database, not only in PHP.
+   Every write the web app makes goes through one of these procedures, so the
+   rules of Chapter 3 are enforced inside the database, not only in the web app.
    Procedures that create a record also return its key as a one-row result
-   set (column p_<name>), so PHP reads it the same way as on PostgreSQL.
+   set (column p_<name>), so the web app reads every result the same way.
    Full explanations: docs/STORED_PROCEDURES.md
    ========================================================================== */
 SET NOCOUNT ON;
@@ -349,7 +349,7 @@ GO
    PHASE 2 — respondents (Questionnaire A)
    ========================================================================== */
 
--- SP 11. Create an account (password is hashed by PHP with password_hash()).
+-- SP 11. Create an account (password is hashed by the web app with bcrypt).
 CREATE PROCEDURE careerpath.sp_register_account
     @email VARCHAR(150), @display_name VARCHAR(80), @password_hash VARCHAR(255), @role VARCHAR(10) = 'respondent',
     @p_account_id INT = NULL OUTPUT, @silent BIT = 0
@@ -814,7 +814,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------------
-   Web sessions (PHP session handler in src/bootstrap.php). The app passes the
+   Web sessions (src/lib/account.ts). The app passes the
    session cookie; only its SHA-256 hash is stored or compared.
    ------------------------------------------------------------------------ */
 

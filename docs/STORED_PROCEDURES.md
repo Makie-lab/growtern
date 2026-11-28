@@ -1,20 +1,20 @@
 # Stored Procedures, Functions, Views and Triggers — Explanation
 
 Microsoft SQL (T-SQL), schema `careerpath`, scripts in `database/sqlserver/`. The same scripts run on the Azure SQL
-Database container (the default on a Mac M2), SQL Server 2022, and Azure SQL Database in the cloud.
+Database container, SQL Server 2022 (the default on a Mac M2), and Azure SQL Database in the cloud (the online copy).
 
-* **Stored procedure** (`EXEC careerpath.sp_name ...`): performs an action and writes data. Every write the PHP app
+* **Stored procedure** (`EXEC careerpath.sp_name ...`): performs an action and writes data. Every write the web app
   makes goes through a procedure, so the rules of Chapter 3 hold even if someone works in a SQL client.
 * **Function** (`SELECT careerpath.fn_name(...)`): computes and returns a value (scalar function) or a table (inline
   table-valued function). Functions never write data.
-* **View**: a stored SELECT. Every page of the PHP app reads from views.
+* **View**: a stored SELECT. Every page of the web app reads from views.
 * **Trigger**: a rule that runs automatically after INSERT/UPDATE/DELETE on a table.
 
 **How the parts work together.** The web app signs in as `careerpath_app`, a member of `careerpath_app_role`
 (`10_security.sql`). That role may only EXECUTE the procedures and SELECT the views; it has no right to read or change
 any table. The procedures and views still reach the tables through *ownership chaining* (they have the same owner as
 the tables and use no dynamic SQL), so a bug or an injection attempt in a page cannot bypass the rules written in the
-procedures. `tests/permission_check.php` proves it.
+procedures. `tests/permission-check.mjs` proves it.
 
 **Common pattern of every procedure.**
 
@@ -27,12 +27,14 @@ BEGIN
     IF <rule is broken> THROW 500xx, 'Message shown to the user.', 1;   -- validation first
     ... INSERT / UPDATE / MERGE ...
     EXEC careerpath.sp_audit 'table', 'INSERT', @key;                   -- audit trail
-    IF @silent = 0 SELECT @p_new_id AS p_new_id;                        -- key returned to PHP
+    IF @silent = 0 SELECT @p_new_id AS p_new_id;                        -- key returned to the web app
 END;
 ```
 
-The PHP helper `call('sp_name', [...])` in `src/bootstrap.php` runs `EXEC careerpath.sp_name ?, ?, ...` with bound
-parameters, so user input never becomes part of the SQL text, and shows the THROW message on the page.
+The helper `call('sp_name', [...])` in `src/lib/sql.ts` (Next.js server code, package `mssql`) runs
+`EXEC careerpath.sp_name @p0, @p1, ...` with bound parameters, so user input never becomes part of the SQL text. A
+THROW with a number of 50000 or more (or a constraint violation, errors 547, 2601, 2627) is shown to the user as the
+page's error message; any other error is logged on the server and the user sees a generic message.
 
 **Show any of them during the defense** (VS Code mssql extension, DBeaver, or the system's *Database → Stored
 procedures* tab, which shows the same source):
@@ -117,7 +119,8 @@ the list is fixed.
 
 ### sp_register_account / sp_record_login
 `sp_register_account(email, display_name, password_hash, role, OUTPUT account_id)` lower-cases the e-mail, rejects duplicates and inserts
-the account. The password is hashed in PHP with `password_hash()` (bcrypt); the database never sees the plain password.
+the account. The password is hashed by the web app with bcrypt (`bcryptjs`, cost 10, in `src/lib/account.ts`); the database never
+sees the plain password.
 `sp_record_login` stamps the last sign-in.
 
 ### sp_give_consent
@@ -201,13 +204,21 @@ defense; `sp_purge_demo_data` removes all of it before real data collection.
 ---
 
 ### Web sessions: sp_session_read, sp_session_write, sp_session_destroy, sp_session_gc
-The PHP session handler (`DbSessionHandler` in `src/bootstrap.php`) keeps sign-in sessions in the table `web_sessions`
-instead of files, so the app works on hosts that run several short-lived copies of it (Vercel, Render). Each procedure
+`src/lib/account.ts` keeps sign-in sessions in the table `web_sessions`, so the app works on hosts that run several
+short-lived copies of it (Vercel functions). The cookie `growtern_session` holds 32 random bytes. Each procedure
 receives the session cookie and stores or compares only `HASHBYTES('SHA2_256', cookie)`, so a copy of the table
 cannot be used to take over a session. `sp_session_write` upserts with `MERGE … WITH (HOLDLOCK)` and extends
-`expires_at` by `SESSION_LIFETIME` seconds (default 2 hours, CHECK 1 minute to 7 days); `sp_session_read` ignores
-expired rows; `sp_session_gc` deletes them (run on about 1 request in 100). PHP's strict mode refuses session ids that
-the server did not create. `sp_purge_study_data` also clears the table.
+`expires_at` by the given lifetime (the app uses 7 days; CHECK 1 minute to 7 days); `sp_session_read` ignores
+expired rows; `sp_session_gc` deletes them (run on about 1 sign-out in 10). A cookie the server did not create finds no
+row, so it signs nobody in. `sp_purge_study_data` also clears the table.
+
+### sp_request_consultation (outside the study)
+`sp_request_consultation(account_id, expert_ref, pathway_code, preferred_mode, message, OUTPUT request_id)` stores a
+consultation request from the Experts page (GrowTern feature kept; the practitioners are sample profiles and are not
+part of the study's data). It checks the pathway code and the account, allows at most five requests per account in 24
+hours (THROW 50043), inserts the row and writes an audit entry. The table's CHECK constraints limit the mode to
+Online or In-person and the message to 10-2000 characters. The dashboard reads the user's own requests from
+`vw_my_consultation_requests`. Deleting the account deletes its requests (ON DELETE CASCADE).
 
 ---
 
@@ -276,9 +287,9 @@ so the numbers you see will differ.
 | Object | What it does |
 |---|---|
 | `careerpath_app_role` (`10_security.sql`) | GRANT EXECUTE and VIEW DEFINITION on schema `careerpath`; GRANT SELECT on every view and table-valued function; DENY INSERT, UPDATE, DELETE on the schema. |
-| `careerpath_app` (created by `bin/install.php`) | The web app's database user; member of the role. A contained user on the Azure SQL engine, a login + user on SQL Server 2022. |
+| `careerpath_app` (created by `scripts/db-install.mjs`) | The web app's database user; member of the role. A contained user on the Azure SQL engine, a login + user on SQL Server 2022. |
 | Transparent Data Encryption | On the Azure SQL engine: on by default (service-managed). On SQL Server 2022: the installer creates a database master key and the certificate `careerpath_tde_cert` in `master`, backs the certificate up with `TDE_BACKUP_PASSWORD`, creates an AES-256 database encryption key and runs `ALTER DATABASE … SET ENCRYPTION ON`. |
-| TLS | The app connects with `Encrypt=yes` (ODBC Driver 18 refuses an unencrypted connection). An administrator sees `encrypt_option = TRUE` in `sys.dm_exec_connections`. |
+| TLS | The app connects with `encrypt: true` (`DB_ENCRYPT=yes`, the default in `src/lib/sql.ts`); online it also checks the server certificate (`DB_TRUST_CERT=no`). An administrator sees `encrypt_option = TRUE` in `sys.dm_exec_connections`. |
 
 ## H. Parameters of every procedure and function (generated from the catalog)
 
@@ -302,6 +313,7 @@ so the numbers you see will differ.
 | `sp_register_account` | stored procedure | `@email varchar, @display_name varchar, @password_hash varchar, @role varchar, @p_account_id int OUTPUT, @silent bit` |
 | `sp_register_expert` | stored procedure | `@code varchar, @has_bsit bit, @experience_band varchar, @pathway_code char, @job_title varchar, @has_conflict bit, @consent bit, @confidentiality bit, @replaces varchar` |
 | `sp_replace_expert` | stored procedure | `@old varchar, @new varchar, @has_bsit bit, @experience_band varchar, @pathway_code char, @job_title varchar, @has_conflict bit, @consent bit, @confidentiality bit` |
+| `sp_request_consultation` | stored procedure | `@account_id int, @expert_ref varchar, @pathway_code char, @preferred_mode varchar, @message nvarchar, @p_request_id int OUTPUT, @silent bit` |
 | `sp_run_bootstrap` | stored procedure | `@model_id int, @resamples int, @seed int, @p_run_id int OUTPUT, @silent bit` |
 | `sp_save_demographics` | stored procedure | `@uuid uniqueidentifier, @status varchar, @grad_month smallint, @grad_year smallint, @job_pathway varchar` |
 | `sp_save_grades` | stored procedure | `@uuid uniqueidentifier, @grades nvarchar, @confirmed bit` |
@@ -340,4 +352,3 @@ so the numbers you see will differ.
 | `fn_block_sizes` | inline table-valued function | `@panel_size int` |
 | `fn_competency_scores` | inline table-valued function | `@uuid uniqueidentifier, @variant varchar, @grade_weight float` |
 | `fn_numbers` | inline table-valued function | `@n int` |
-

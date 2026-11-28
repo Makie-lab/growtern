@@ -11,6 +11,7 @@ erDiagram
     coders
     competencies
     competency_level_descriptions
+    consultation_requests
     course_competency_map
     course_grades
     courses
@@ -40,6 +41,7 @@ erDiagram
     validation_profiles
     validation_selections
     web_sessions
+    accounts ||--o{ consultation_requests : ""
     accounts ||--o| respondents : ""
     assessments ||--o{ assessment_competency_scores : ""
     assessments ||--o{ assessment_pathway_scores : ""
@@ -76,6 +78,7 @@ erDiagram
     pathways ||--o{ assessments : ""
     pathways ||--o{ bootstrap_pathway_stability : ""
     pathways ||--o{ competencies : ""
+    pathways ||--o{ consultation_requests : ""
     pathways ||--o{ expert_ratings : ""
     pathways ||--o{ experts : ""
     pathways ||--o{ job_postings : ""
