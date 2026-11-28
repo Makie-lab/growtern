@@ -1,0 +1,100 @@
+erDiagram
+    accounts {
+        int account_id PK
+        varchar email UK
+        varchar display_name
+        varchar password_hash
+        varchar role
+        datetime2 created_at
+        datetime2 last_login_at
+    }
+    assessment_competency_scores {
+        int assessment_id PK, FK
+        smallint competency_id PK, FK
+        decimal a_score
+        decimal g_score
+        decimal c_score
+        smallint required_level
+        decimal deficit
+        decimal weighted_gap
+    }
+    assessment_pathway_scores {
+        int assessment_id PK, FK
+        smallint pathway_id PK, FK
+        varchar method PK
+        decimal match_score
+        decimal requirement_fit
+    }
+    assessments {
+        int assessment_id PK
+        uniqueidentifier respondent_uuid FK, UK
+        int model_id FK
+        datetime2 submitted_at
+        datetime2 results_viewed_at
+        bit is_straightline
+        smallint top_pathway_id FK
+    }
+    competencies
+    course_grades {
+        uniqueidentifier respondent_uuid PK, FK
+        smallint course_id PK, FK
+        varchar grade_status
+        decimal pup_grade FK
+    }
+    courses
+    grade_conversion
+    model_versions
+    pathways
+    proficiency_scale
+    respondent_survey_checks {
+        uniqueidentifier respondent_uuid PK, FK
+        varchar item_code PK, FK
+    }
+    respondents {
+        uniqueidentifier respondent_uuid PK
+        int account_id FK, UK
+        bit consent_eligible
+        bit consent_participate
+        bit consent_expert_review
+        datetime2 consented_at
+        varchar respondent_status
+        smallint grad_month
+        smallint grad_year
+        varchar current_job_pathway
+        datetime2 part2_completed_at
+        varchar other_challenge
+        varchar other_strategy
+        bit grades_confirmed
+        bit is_demo
+    }
+    self_ratings {
+        uniqueidentifier respondent_uuid PK, FK
+        smallint competency_id PK, FK
+        smallint rating FK
+    }
+    survey_items
+    sus_items
+    sus_responses {
+        uniqueidentifier respondent_uuid PK, FK
+        smallint item_no PK, FK
+        smallint response
+        datetime2 answered_at
+    }
+    accounts ||--o| respondents : "account_id"
+    assessments ||--o{ assessment_competency_scores : "assessment_id"
+    assessments ||--o{ assessment_pathway_scores : "assessment_id"
+    competencies ||--o{ assessment_competency_scores : "competency_id"
+    competencies ||--o{ self_ratings : "competency_id"
+    courses ||--o{ course_grades : "course_id"
+    grade_conversion |o--o{ course_grades : "pup_grade"
+    model_versions ||--o{ assessments : "model_id"
+    pathways ||--o{ assessment_pathway_scores : "pathway_id"
+    pathways ||--o{ assessments : "top_pathway_id"
+    proficiency_scale ||--o{ self_ratings : "rating"
+    respondents ||--o| assessments : "respondent_uuid"
+    respondents ||--o{ course_grades : "respondent_uuid"
+    respondents ||--o{ respondent_survey_checks : "respondent_uuid"
+    respondents ||--o{ self_ratings : "respondent_uuid"
+    respondents ||--o{ sus_responses : "respondent_uuid"
+    survey_items ||--o{ respondent_survey_checks : "item_code"
+    sus_items ||--o{ sus_responses : "item_no"

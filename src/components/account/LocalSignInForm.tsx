@@ -4,11 +4,12 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Info, Loader2, LogIn } from "lucide-react";
 
-/** Placeholder sign-in: name + email, no password. Replace with real auth later. */
+/** Sign-in and sign-up with e-mail and password (accounts stored in Microsoft SQL, bcrypt hashes). */
 export default function LocalSignInForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const params = useSearchParams();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,7 +24,7 @@ export default function LocalSignInForm({ mode }: { mode: "sign-in" | "sign-up" 
     const res = await fetch("/api/auth/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email }),
+      body: JSON.stringify({ mode, name, email, password }),
     });
     if (res.ok) {
       window.location.href = redirectTo;
@@ -41,12 +42,17 @@ export default function LocalSignInForm({ mode }: { mode: "sign-in" | "sign-up" 
       {mode === "sign-up" && (
         <label className="block">
           <span className="text-xs font-semibold opacity-60">Full name</span>
-          <input className={`${input} mt-1`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Juan Dela Cruz" maxLength={80} autoComplete="name" />
+          <input className={`${input} mt-1`} required value={name} onChange={(e) => setName(e.target.value)} placeholder="Juan Dela Cruz" maxLength={80} autoComplete="name" />
         </label>
       )}
       <label className="block">
         <span className="text-xs font-semibold opacity-60">Email</span>
         <input className={`${input} mt-1`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" />
+      </label>
+      <label className="block">
+        <span className="text-xs font-semibold opacity-60">Password{mode === "sign-up" ? " (at least 8 characters)" : ""}</span>
+        <input className={`${input} mt-1`} type="password" required minLength={mode === "sign-up" ? 8 : 1} value={password}
+          onChange={(e) => setPassword(e.target.value)} autoComplete={mode === "sign-up" ? "new-password" : "current-password"} />
       </label>
       {error && <p className="text-xs text-red-500">{error}</p>}
       <button type="submit" disabled={loading} className="btn-primary w-full text-sm py-2.5 inline-flex items-center justify-center gap-2">
@@ -62,7 +68,7 @@ export default function LocalSignInForm({ mode }: { mode: "sign-in" | "sign-up" 
       </p>
       <p className="text-[10px] opacity-50 flex gap-1.5 leading-relaxed border-t border-[var(--hairline)] pt-3">
         <Info size={12} className="flex-shrink-0 mt-0.5" />
-        Placeholder sign-in for local use: no password, data stays on this computer.
+        Your account details are stored apart from your answers. You are not asked for your student number.
       </p>
     </form>
   );

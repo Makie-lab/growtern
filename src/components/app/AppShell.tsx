@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   BookOpen,
   ClipboardCheck,
+  FlaskConical,
   Home,
   LogIn,
   LogOut,
@@ -28,6 +29,18 @@ const NAV = [
   { href: "/career-path", label: "Career Path", Icon: Target },
   { href: "/experts", label: "Experts", Icon: Users },
   { href: "/dashboard", label: "My Account", Icon: UserRound },
+];
+
+/** Researcher pages (Phases 1 and 3 of the study, analysis, and the database documentation). */
+const RESEARCH = [
+  { href: "/admin", label: "Research dashboard" },
+  { href: "/admin/postings", label: "Job postings" },
+  { href: "/admin/model", label: "Weights (AHP)" },
+  { href: "/admin/resources", label: "Resources" },
+  { href: "/admin/respondents", label: "Respondents" },
+  { href: "/admin/validation", label: "Validation" },
+  { href: "/admin/analysis", label: "Analysis" },
+  { href: "/admin/database", label: "Database" },
 ];
 
 const THEMES: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
@@ -95,7 +108,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <p className="text-[10px] opacity-45 mt-1 ml-[34px]">Career assessment · Philippines</p>
         </div>
 
-        <nav aria-label="App" className="flex-1 px-3 space-y-1">
+        <nav aria-label="App" className="flex-1 px-3 space-y-1 overflow-y-auto no-scrollbar">
           {NAV.map(({ href, label, Icon }) => {
             const active = isActive(pathname, href);
             return (
@@ -109,6 +122,22 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             );
           })}
+          {account?.role === "researcher" && (
+            <div className="pt-4 mt-4 border-t border-[var(--hairline)] space-y-1">
+              <p className="px-3 text-[10px] font-semibold uppercase tracking-wider opacity-45 flex items-center gap-1.5">
+                <FlaskConical size={12} /> Research
+              </p>
+              {RESEARCH.map(({ href, label }) => {
+                const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+                return (
+                  <Link key={href} href={href} aria-current={active ? "page" : undefined}
+                    className={`app-nav-link text-[13px] py-1.5 ${active ? "app-nav-link--active" : ""}`}>
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
           <div className="pt-4 mt-4 border-t border-[var(--hairline)]">
             <Link href="/explore" className="app-nav-link">
               <BookOpen size={18} strokeWidth={2} /> Free resources
@@ -165,6 +194,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile top bar */}
       <header className="app-topbar lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14">
         <Brand />
+        {account?.role === "researcher" && (
+          <Link href="/admin" className="chip text-[11px] ml-auto mr-2">Research</Link>
+        )}
         {isLoaded &&
           (account ? (
             <Link href="/dashboard" aria-label="My account" className="w-8 h-8 rounded-full accent-bg accent-text flex items-center justify-center text-[11px] font-bold">

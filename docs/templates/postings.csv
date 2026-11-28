@@ -1,0 +1,3 @@
+posting_ref,pathway,portal,title,title_keyword,entry_rule,employer,city,access_date,posting_date,saved_file,is_bpo
+SD-001,SD,JobStreet,Junior Web Developer,web developer,fresh_graduate,Example Corp,Quezon City,2026-08-03,2026-08-01,postings/SD-001.pdf,no
+TS-001,TS,Indeed,IT Support Associate,IT support,max_2_years,Example BPO Inc.,Pasig City,2026-08-04,,postings/TS-001.png,yes

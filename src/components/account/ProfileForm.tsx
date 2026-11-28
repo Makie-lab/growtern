@@ -1,100 +1,91 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, Briefcase, GraduationCap, Loader2 } from "lucide-react";
-import { getUserPreferences, setUserPreferences } from "@/data/userTypes";
-import type { AccountUserType } from "@/lib/db";
+import { BookOpen, GraduationCap, Loader2, UserX } from "lucide-react";
+import { setUserPreferences } from "@/data/userTypes";
 
-const TYPES: { value: AccountUserType; label: string; Icon: typeof BookOpen }[] = [
-  { value: "student", label: "Student", Icon: BookOpen },
-  { value: "graduate", label: "Graduate", Icon: GraduationCap },
-  { value: "employee", label: "Employee", Icon: Briefcase },
-];
-
+/**
+ * Personal account card. The respondent status comes from Part I of the questionnaire (BSIT Graduating
+ * Student or BSIT Fresh Graduate), so it is shown here, not edited. No other personal details are
+ * collected (Appendix D, "Data collected").
+ */
 export default function ProfileForm({
   email,
-  initial,
-  isNewAccount,
+  status,
+  consentedAt,
+  expertReview,
+  canWithdraw,
 }: {
-  email: string | null;
-  isNewAccount: boolean;
-  initial: { userType: AccountUserType; schoolOrCompany: string; city: string };
+  email: string;
+  status: "graduating" | "fresh_graduate" | null;
+  consentedAt: string | null;
+  expertReview: boolean;
+  canWithdraw: boolean;
 }) {
-  const [form, setForm] = useState(initial);
-  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // New account: adopt the path picked in the onboarding modal before sign-up.
+  // Keep the explore page's personalisation in line with Part I.
   useEffect(() => {
-    if (!isNewAccount) return;
-    const local = getUserPreferences()?.userType;
-    if (!local || local === "guest" || local === initial.userType) return;
-    setForm((f) => ({ ...f, userType: local }));
-    fetch("/api/profile", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userType: local }),
-    }).catch(() => undefined);
-  }, [isNewAccount, initial.userType]);
+    if (status) setUserPreferences({ userType: status === "graduating" ? "student" : "graduate", createdAt: new Date().toISOString() });
+  }, [status]);
 
-  async function save(e: React.FormEvent) {
+  async function withdraw(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("saving");
-    const res = await fetch("/api/profile", {
-      method: "PUT",
+    setBusy(true);
+    setError(null);
+    const res = await fetch("/api/questionnaire", {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({ step: "withdraw", data: { confirm } }),
     });
-    if (res.ok) {
-      // Keep the home page personalisation in sync with the account.
-      setUserPreferences({ userType: form.userType, createdAt: new Date().toISOString() });
-      setStatus("saved");
-    } else {
-      setStatus("error");
-    }
+    const body = await res.json().catch(() => ({}));
+    setBusy(false);
+    if (!res.ok) return setError(body.error ?? "Could not withdraw.");
+    window.location.href = "/dashboard";
   }
 
-  const input = "w-full text-sm px-3 py-2 rounded-xl border border-[var(--hairline-strong)] bg-transparent focus:outline-none focus:border-[var(--accent)]";
+  const types = [
+    { value: "graduating", label: "BSIT Graduating Student", Icon: BookOpen },
+    { value: "fresh_graduate", label: "BSIT Fresh Graduate", Icon: GraduationCap },
+  ] as const;
 
   return (
-    <section className="glass-card p-5">
-      <div className="flex items-center justify-between mb-1">
-        <h2 className="font-semibold">Personal profile</h2>
+    <section className="glass-card p-5 space-y-4" id="withdraw">
+      <div>
+        <h2 className="font-semibold mb-1">Profile</h2>
+        <p className="text-xs opacity-55 break-all">{email}</p>
       </div>
-      <p className="text-[11px] opacity-50 mb-4 truncate">{email}</p>
-
-      <form onSubmit={save} className="space-y-4">
-        <fieldset>
-          <legend className="text-[10px] font-semibold uppercase tracking-wider opacity-40 mb-2">I am a</legend>
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--tint)]">
-            {TYPES.map(({ value, label, Icon }) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setForm((f) => ({ ...f, userType: value }))}
-                className={`flex flex-col items-center gap-1 py-2 rounded-lg text-[11px] transition-all ${
-                  form.userType === value ? "bg-[var(--background)] shadow-sm font-semibold" : "opacity-50 hover:opacity-80"
-                }`}
-              >
-                <Icon size={14} /> {label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <label className="block">
-          <span className="text-[10px] font-semibold uppercase tracking-wider opacity-40">School / company</span>
-          <input className={`${input} mt-1`} value={form.schoolOrCompany} maxLength={120} onChange={(e) => setForm((f) => ({ ...f, schoolOrCompany: e.target.value }))} />
-        </label>
-        <label className="block">
-          <span className="text-[10px] font-semibold uppercase tracking-wider opacity-40">City</span>
-          <input className={`${input} mt-1`} value={form.city} maxLength={120} placeholder="e.g. Quezon City" onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} />
-        </label>
-        <button type="submit" disabled={status === "saving"} className="btn-primary w-full text-sm py-2 inline-flex items-center justify-center gap-2">
-          {status === "saving" && <Loader2 size={14} className="animate-spin" />}
-          {status === "saved" ? "Saved" : "Save profile"}
-        </button>
-        {status === "error" && <p className="text-[11px] text-red-500">Could not save. Please try again.</p>}
-      </form>
-
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-2">Respondent status (Part I)</p>
+        <div className="grid grid-cols-1 gap-2">
+          {types.map(({ value, label, Icon }) => (
+            <div key={value} className={`test-option ${status === value ? "test-option--picked" : "opacity-50"}`}>
+              <Icon size={16} className="flex-shrink-0 mt-0.5" /> <span className="text-xs">{label}</span>
+            </div>
+          ))}
+        </div>
+        {!status && <p className="text-[11px] opacity-55 mt-2">Set when you answer Part I of the questionnaire.</p>}
+      </div>
+      {consentedAt && (
+        <p className="text-[11px] opacity-60">
+          Consent given {new Date(consentedAt).toLocaleDateString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium" })} · expert review{" "}
+          {expertReview ? "allowed" : "not allowed"}.
+        </p>
+      )}
+      {canWithdraw && (
+        <form onSubmit={withdraw} className="border-t border-[var(--hairline)] pt-4 space-y-2">
+          <p className="text-xs font-semibold flex items-center gap-1.5"><UserX size={14} /> Withdraw from the study</p>
+          <p className="text-[11px] opacity-60">Removes all your answers and results (RA 10173). Your account stays. Type WITHDRAW to confirm.</p>
+          <input className="w-full text-sm px-3 py-2 rounded-xl border border-[var(--hairline-strong)] bg-transparent" value={confirm}
+            onChange={(e) => setConfirm(e.target.value)} placeholder="WITHDRAW" aria-label="Type WITHDRAW to confirm" />
+          {error && <p className="text-xs text-red-500">{error}</p>}
+          <button className="btn-secondary text-xs" disabled={busy || confirm !== "WITHDRAW"}>
+            {busy && <Loader2 size={14} className="animate-spin" />} Remove my responses
+          </button>
+        </form>
+      )}
     </section>
   );
 }

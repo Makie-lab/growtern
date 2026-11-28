@@ -1,0 +1,73 @@
+# GrowTern career pathway system: Microsoft SQL database + Next.js web app.
+#
+#   Mac (Apple Silicon M1/M2/M3/M4): double-click Start-System.command, or run ./setup-mac.sh
+#   Any computer with Docker:        cp .env.example .env  (set the passwords), then: docker compose up -d --build
+#
+#   Web app:   http://localhost:3000
+#   Database:  localhost,1433  (VS Code "SQL Server (mssql)" extension or DBeaver; user sa, password SA_PASSWORD in .env)
+#
+# Default engine: the Azure SQL Database container (Microsoft SQL, T-SQL), native on ARM64.
+# Alternative: SQL Server 2022 through Rosetta: COMPOSE_FILE=docker-compose.yml:compose.sqlserver.yml in .env
+name: growtern
+
+services:
+  mssql:
+    image: ${MSSQL_IMAGE:-mcr.microsoft.com/mssql/azure-sql-db-server:latest}
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?Create .env first (./setup-mac.sh or copy .env.example)}
+    mem_limit: ${MSSQL_MEMORY:-2g}
+    cpus: 2
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-1433}:1433"     # reachable only from this computer
+    volumes:
+      - mssqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -l 5 -t 5 -Q 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 20s
+    restart: unless-stopped
+
+  # One-time job: database, encryption at rest, tables/procedures/views (only when missing),
+  # and the least-privilege web-app user. The only service that receives SA_PASSWORD.
+  installer:
+    build: .
+    image: growtern-app:local
+    depends_on:
+      mssql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mssql
+      DB_NAME: careerpath
+      DB_ADMIN_USER: sa
+      DB_ADMIN_PASSWORD: ${SA_PASSWORD}
+      DB_USER: careerpath_app
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Create .env first}
+      DB_ENCRYPT: "yes"
+      DB_TRUST_CERT: "yes"          # local container: self-signed certificate
+      TDE_BACKUP_PASSWORD: ${TDE_BACKUP_PASSWORD:-}
+      INSTALL_DEMO: ${INSTALL_DEMO:-yes}
+    command: ["node", "scripts/db-install.mjs", "--if-missing"]
+    restart: "no"
+
+  app:
+    image: growtern-app:local
+    depends_on:
+      installer:
+        condition: service_completed_successfully
+    environment:
+      DB_HOST: mssql
+      DB_NAME: careerpath
+      DB_USER: careerpath_app       # EXECUTE procedures + SELECT views only
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+      DB_ENCRYPT: "yes"
+      DB_TRUST_CERT: "yes"
+      INSECURE_COOKIES: "1"         # plain http://localhost; online hosts use https
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  mssqldata:

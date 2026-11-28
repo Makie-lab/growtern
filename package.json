@@ -10,8 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "clsx": "2.1.1",
     "lucide-react": "1.24.0",
+    "mssql": "^11.0.3",
     "next": "16.2.10",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -19,6 +21,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.10",
+    "@types/mssql": "^9.1.11",
     "@types/node": "20.17.57",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",

@@ -1,0 +1,74 @@
+erDiagram
+    competencies {
+        smallint competency_id PK
+        char code UK
+        smallint pathway_id FK, UK
+        smallint seq UK
+        varchar name
+        smallint framework_level
+        varchar framework_source
+    }
+    competency_level_descriptions {
+        smallint competency_id PK, FK
+        smallint level PK, FK
+        varchar description
+    }
+    course_competency_map {
+        smallint course_id PK, FK
+        smallint competency_id PK, FK
+    }
+    courses {
+        smallint course_id PK
+        smallint course_no UK
+        varchar course_code
+        varchar title
+        bit is_elective
+    }
+    grade_conversion {
+        decimal pup_grade PK
+        decimal converted_score
+        varchar description
+    }
+    pathways {
+        smallint pathway_id PK
+        char code UK
+        varchar name UK
+        varchar description
+        smallint display_order UK
+        smallint min_postings
+        smallint target_postings
+    }
+    proficiency_scale {
+        smallint level PK
+        varchar meaning
+        varchar sfia_level
+        varchar posting_phrases
+    }
+    random_index {
+        smallint n PK
+        decimal ri
+    }
+    saaty_scale {
+        smallint saaty_value PK
+        decimal ratio_min UK
+        decimal ratio_max
+        varchar meaning
+    }
+    survey_items {
+        varchar item_code PK
+        varchar item_type UK
+        smallint seq UK
+        varchar statement
+        varchar short_form
+        varchar source
+    }
+    sus_items {
+        smallint item_no PK
+        varchar statement
+        bit is_sus
+    }
+    competencies ||--o{ competency_level_descriptions : "competency_id"
+    competencies ||--o{ course_competency_map : "competency_id"
+    courses ||--o{ course_competency_map : "course_id"
+    pathways ||--o{ competencies : "pathway_id"
+    proficiency_scale ||--o{ competency_level_descriptions : "level"

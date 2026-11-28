@@ -1,0 +1,139 @@
+erDiagram
+    bootstrap_pathway_stability {
+        int run_id PK, FK
+        smallint pathway_id PK, FK
+        smallint top_competency_id FK
+        decimal top_keep_pct
+    }
+    bootstrap_profile_stability {
+        int run_id PK, FK
+        uniqueidentifier respondent_uuid PK, FK
+        decimal keep_pct
+    }
+    bootstrap_runs {
+        int run_id PK
+        int model_id FK
+        int resamples
+        int seed
+        datetime2 run_at
+    }
+    bootstrap_weights {
+        int run_id PK, FK
+        smallint competency_id PK, FK
+        decimal ci_low
+        decimal ci_high
+    }
+    coders {
+        smallint coder_id PK
+        varchar name UK
+        varchar coder_role
+    }
+    competencies
+    job_portals {
+        smallint portal_id PK
+        varchar name UK
+    }
+    job_postings {
+        int posting_id PK
+        varchar posting_ref UK
+        smallint pathway_id FK
+        smallint portal_id FK
+        varchar title
+        varchar title_keyword
+        varchar entry_rule
+        varchar employer_name
+        varchar city
+        varchar country
+        date access_date
+        date posting_date
+        varchar saved_file
+        bit is_bpo
+        bit is_sample
+        varchar status
+        varchar exclusion_reason
+        datetime2 created_at
+    }
+    learning_resources {
+        int resource_id PK
+        smallint competency_id FK, UK
+        varchar title
+        varchar provider
+        varchar url UK
+        varchar resource_type
+        bit is_free
+        date checked_on
+        bit is_active
+    }
+    model_matrix_cells {
+        int model_id PK, FK
+        smallint row_competency PK, FK
+        smallint col_competency PK, FK
+        decimal ratio
+        decimal saaty_value
+    }
+    model_pathway_stats {
+        int model_id PK, FK
+        smallint pathway_id PK, FK
+        smallint n_postings
+        decimal lambda_max
+        decimal consistency_index
+        decimal consistency_ratio
+        bit is_consistent
+    }
+    model_versions {
+        int model_id PK
+        datetime2 created_at
+        varchar notes
+        bit uses_sample_data
+        bit is_active
+        datetime2 locked_at
+    }
+    model_weights {
+        int model_id PK, FK
+        smallint competency_id PK, FK
+        int f_score
+        int n_listing
+        decimal share
+        decimal ahp_weight
+        decimal dr_weight
+        decimal ew_weight
+        smallint l_post
+        smallint l_fw
+        smallint required_level
+    }
+    pathways
+    posting_codes {
+        int posting_id PK, FK
+        smallint competency_id PK, FK
+        smallint coder_id PK, FK
+        smallint code
+        varchar stated_phrase
+        smallint stated_level
+    }
+    posting_extra_skills {
+        int posting_id PK, FK
+        varchar skill_name PK
+    }
+    respondents
+    bootstrap_runs ||--o{ bootstrap_pathway_stability : "run_id"
+    bootstrap_runs ||--o{ bootstrap_profile_stability : "run_id"
+    bootstrap_runs ||--o{ bootstrap_weights : "run_id"
+    coders ||--o{ posting_codes : "coder_id"
+    competencies ||--o{ bootstrap_pathway_stability : "top_competency_id"
+    competencies ||--o{ bootstrap_weights : "competency_id"
+    competencies ||--o{ learning_resources : "competency_id"
+    competencies ||--o{ model_matrix_cells : "col_competency"
+    competencies ||--o{ model_matrix_cells : "row_competency"
+    competencies ||--o{ model_weights : "competency_id"
+    competencies ||--o{ posting_codes : "competency_id"
+    job_portals ||--o{ job_postings : "portal_id"
+    job_postings ||--o{ posting_codes : "posting_id"
+    job_postings ||--o{ posting_extra_skills : "posting_id"
+    model_versions ||--o{ bootstrap_runs : "model_id"
+    model_versions ||--o{ model_matrix_cells : "model_id"
+    model_versions ||--o{ model_pathway_stats : "model_id"
+    model_versions ||--o{ model_weights : "model_id"
+    pathways ||--o{ bootstrap_pathway_stability : "pathway_id"
+    pathways ||--o{ job_postings : "pathway_id"
+    pathways ||--o{ model_pathway_stats : "pathway_id"
+    respondents ||--o{ bootstrap_profile_stability : "respondent_uuid"

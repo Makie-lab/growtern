@@ -1,0 +1,95 @@
+erDiagram
+    accounts
+    assessment_competency_scores
+    assessment_pathway_scores
+    assessments
+    audit_log
+    bootstrap_pathway_stability
+    bootstrap_profile_stability
+    bootstrap_runs
+    bootstrap_weights
+    coders
+    competencies
+    competency_level_descriptions
+    course_competency_map
+    course_grades
+    courses
+    expert_block_assignments
+    expert_ratings
+    experts
+    grade_conversion
+    job_portals
+    job_postings
+    learning_resources
+    model_matrix_cells
+    model_pathway_stats
+    model_versions
+    model_weights
+    pathways
+    posting_codes
+    posting_extra_skills
+    proficiency_scale
+    random_index
+    respondent_survey_checks
+    respondents
+    saaty_scale
+    self_ratings
+    survey_items
+    sus_items
+    sus_responses
+    validation_profiles
+    validation_selections
+    web_sessions
+    accounts ||--o| respondents : ""
+    assessments ||--o{ assessment_competency_scores : ""
+    assessments ||--o{ assessment_pathway_scores : ""
+    bootstrap_runs ||--o{ bootstrap_pathway_stability : ""
+    bootstrap_runs ||--o{ bootstrap_profile_stability : ""
+    bootstrap_runs ||--o{ bootstrap_weights : ""
+    coders ||--o{ posting_codes : ""
+    competencies ||--o{ assessment_competency_scores : ""
+    competencies ||--o{ bootstrap_pathway_stability : ""
+    competencies ||--o{ bootstrap_weights : ""
+    competencies ||--o{ competency_level_descriptions : ""
+    competencies ||--o{ course_competency_map : ""
+    competencies ||--o{ learning_resources : ""
+    competencies ||--o{ model_matrix_cells : ""
+    competencies ||--o{ model_matrix_cells : ""
+    competencies ||--o{ model_weights : ""
+    competencies ||--o{ posting_codes : ""
+    competencies ||--o{ self_ratings : ""
+    courses ||--o{ course_competency_map : ""
+    courses ||--o{ course_grades : ""
+    experts ||--o{ expert_block_assignments : ""
+    experts ||--o{ expert_ratings : ""
+    experts |o--o{ experts : ""
+    grade_conversion |o--o{ course_grades : ""
+    job_portals ||--o{ job_postings : ""
+    job_postings ||--o{ posting_codes : ""
+    job_postings ||--o{ posting_extra_skills : ""
+    model_versions ||--o{ assessments : ""
+    model_versions ||--o{ bootstrap_runs : ""
+    model_versions ||--o{ model_matrix_cells : ""
+    model_versions ||--o{ model_pathway_stats : ""
+    model_versions ||--o{ model_weights : ""
+    pathways ||--o{ assessment_pathway_scores : ""
+    pathways ||--o{ assessments : ""
+    pathways ||--o{ bootstrap_pathway_stability : ""
+    pathways ||--o{ competencies : ""
+    pathways ||--o{ expert_ratings : ""
+    pathways ||--o{ experts : ""
+    pathways ||--o{ job_postings : ""
+    pathways ||--o{ model_pathway_stats : ""
+    proficiency_scale ||--o{ competency_level_descriptions : ""
+    proficiency_scale ||--o{ self_ratings : ""
+    respondents ||--o| assessments : ""
+    respondents ||--o{ bootstrap_profile_stability : ""
+    respondents ||--o{ course_grades : ""
+    respondents ||--o{ respondent_survey_checks : ""
+    respondents ||--o{ self_ratings : ""
+    respondents ||--o{ sus_responses : ""
+    respondents ||--o| validation_profiles : ""
+    survey_items ||--o{ respondent_survey_checks : ""
+    sus_items ||--o{ sus_responses : ""
+    validation_profiles ||--o{ expert_ratings : ""
+    validation_selections ||--o{ validation_profiles : ""

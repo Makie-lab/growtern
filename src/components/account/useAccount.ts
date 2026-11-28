@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 export interface ClientAccount {
   email: string;
   name: string | null;
-  userType: "student" | "graduate" | "employee";
+  role: "respondent" | "researcher";
+  /** From Part I: BSIT Graduating Student = student, BSIT Fresh Graduate = graduate. */
+  userType: "student" | "graduate" | null;
 }
 
-/** Client-side view of the placeholder session. */
+/** Client-side view of the signed-in account. */
 export function useAccount() {
   const [account, setAccount] = useState<ClientAccount | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);

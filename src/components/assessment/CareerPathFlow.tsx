@@ -3,9 +3,9 @@
 import { memo, useMemo } from "react";
 import ReactFlow, { Background, BackgroundVariant, Controls, Handle, Position, type Edge, type Node, type NodeProps } from "reactflow";
 import "reactflow/dist/style.css";
-import type { PathwayResult } from "@/lib/scoring";
+import { pathwayByCode, type PathwayCode } from "@/data/assessment/pathways";
 
-type Kind = "pathway" | "competency" | "career";
+type Kind = "pathway" | "competency";
 
 interface FlowData {
   kind: Kind;
@@ -13,6 +13,13 @@ interface FlowData {
   subtitle: string;
   color: string;
   highlight: boolean;
+}
+
+export interface FlowPathway {
+  code: PathwayCode;
+  subtitle: string;
+  highlight: boolean;
+  competencies: { code: string; name: string; weight: number; subtitle: string; highlight?: boolean }[];
 }
 
 function FlowNodeComponent({ data }: NodeProps<FlowData>) {
@@ -29,102 +36,66 @@ function FlowNodeComponent({ data }: NodeProps<FlowData>) {
       }}
     >
       {data.kind !== "pathway" && <Handle type="target" position={Position.Top} style={{ background: data.color, width: 6, height: 6 }} />}
-      <p style={{ margin: 0, fontSize: data.kind === "competency" ? 11 : 13, fontWeight: 700, color: data.color, lineHeight: 1.25 }}>
-        {data.title}
-      </p>
+      <p style={{ margin: 0, fontSize: data.kind === "competency" ? 11 : 13, fontWeight: 700, color: data.color, lineHeight: 1.25 }}>{data.title}</p>
       <p style={{ margin: "4px 0 0", fontSize: 10, opacity: 0.7, lineHeight: 1.2 }}>{data.subtitle}</p>
-      {data.kind !== "career" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6 }} />}
+      {data.kind === "pathway" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6 }} />}
     </div>
   );
 }
 
 const NODE_TYPES = { flow: memo(FlowNodeComponent) };
 
-const COLORS: Record<string, string> = {
-  "data-analytics": "#7c3aed",
-  "software-development": "#2563eb",
-  networking: "#0891b2",
-  cybersecurity: "#dc2626",
-};
-
-/** AHP hierarchy: pathway → weighted competencies → careers, with the identified path highlighted. */
-export default function CareerPathFlow({ results, primaryCareerId }: { results: PathwayResult[]; primaryCareerId: string }) {
+/**
+ * AHP hierarchy: each pathway → its competencies, edge thickness = AHP weight. Either pass the
+ * respondent's results (ranking + scores) or a ready list of pathways (career-path page).
+ */
+export default function CareerPathFlow({
+  ranking,
+  scores,
+  pathways,
+}: {
+  ranking?: { code: PathwayCode; pathway_id: number; match_score: number; readiness_rank: number }[];
+  scores?: { pathway_id: number; code: string; name: string; ahp_weight: number; c_score: number; required_level: number }[];
+  pathways?: FlowPathway[];
+}) {
   const { nodes, edges } = useMemo(() => {
+    const list: FlowPathway[] =
+      pathways ??
+      (ranking ?? []).map((r, i) => ({
+        code: r.code,
+        subtitle: `Rank ${Number(r.readiness_rank)} · match ${r.match_score.toFixed(2)}`,
+        highlight: i === 0,
+        competencies: (scores ?? [])
+          .filter((s) => s.pathway_id === r.pathway_id)
+          .map((s) => ({ code: s.code, name: s.name, weight: s.ahp_weight, subtitle: `w ${(s.ahp_weight * 100).toFixed(0)}% · you ${s.c_score.toFixed(1)}/${s.required_level}`, highlight: s.c_score >= s.required_level })),
+      }));
     const nodes: Node<FlowData>[] = [];
     const edges: Edge[] = [];
-    const COMP_GAP = 170;
-    const COLUMN = COMP_GAP * 5 + 80;
-
-    results.forEach((r, col) => {
-      const color = COLORS[r.pathway] ?? "#1e3a5f";
-      const x0 = col * COLUMN;
-      const centre = x0 + (COMP_GAP * 4) / 2;
-      const isPrimaryPathway = r.careers.some((c) => c.id === primaryCareerId);
-      const pathwayId = `p-${r.pathway}`;
-
-      nodes.push({
-        id: pathwayId,
-        type: "flow",
-        position: { x: centre - 95 + 75, y: 0 },
-        data: { kind: "pathway", title: r.name, subtitle: `AHP score ${r.ahpScore} · ${r.level}`, color, highlight: isPrimaryPathway },
-      });
-
-      r.competencies.forEach((c, i) => {
-        const id = `c-${c.id}`;
-        nodes.push({
-          id,
-          type: "flow",
-          position: { x: x0 + i * COMP_GAP, y: 140 },
-          data: { kind: "competency", title: c.name, subtitle: `w ${(c.weight * 100).toFixed(0)}% · score ${c.score}`, color, highlight: false },
-        });
+    const GAP = 170;
+    let x = 0;
+    list.forEach((p) => {
+      const color = pathwayByCode[p.code].color;
+      const width = GAP * Math.max(1, p.competencies.length);
+      const pid = `p-${p.code}`;
+      nodes.push({ id: pid, type: "flow", position: { x: x + width / 2 - 95 - 10, y: 0 }, data: { kind: "pathway", title: pathwayByCode[p.code].name, subtitle: p.subtitle, color, highlight: p.highlight } });
+      p.competencies.forEach((c, i) => {
+        const id = `c-${c.code}`;
+        nodes.push({ id, type: "flow", position: { x: x + i * GAP, y: 150 }, data: { kind: "competency", title: c.name, subtitle: c.subtitle, color, highlight: Boolean(c.highlight) && p.highlight } });
         edges.push({
-          id: `${pathwayId}-${id}`,
-          source: pathwayId,
-          target: id,
-          label: `${(c.weight * 100).toFixed(0)}%`,
-          labelStyle: { fontSize: 9 },
-          style: { stroke: color, strokeWidth: 1 + c.weight * 8, opacity: 0.6 },
+          id: `${pid}-${id}`, source: pid, target: id, animated: p.highlight,
+          label: `${(c.weight * 100).toFixed(0)}%`, labelStyle: { fontSize: 9 },
+          style: { stroke: color, strokeWidth: 1 + c.weight * 8, opacity: p.highlight ? 0.85 : 0.45 },
         });
       });
-
-      const careerGap = (COMP_GAP * 4) / Math.max(1, r.careers.length - 1);
-      r.careers.forEach((career, i) => {
-        const id = `k-${career.id}`;
-        const primary = career.id === primaryCareerId;
-        nodes.push({
-          id,
-          type: "flow",
-          position: { x: x0 + i * careerGap - 20, y: 300 },
-          data: { kind: "career", title: career.title, subtitle: `AHP fit ${career.fit}`, color, highlight: primary },
-        });
-        r.competencies.forEach((c) => {
-          edges.push({
-            id: `c-${c.id}-${id}`,
-            source: `c-${c.id}`,
-            target: id,
-            animated: primary,
-            style: { stroke: color, strokeWidth: primary ? 2 : 1, opacity: primary ? 0.8 : 0.15 },
-          });
-        });
-      });
+      x += width + 80;
     });
-
     return { nodes, edges };
-  }, [results, primaryCareerId]);
+  }, [ranking, scores, pathways]);
 
   return (
-    <div className="h-[420px] rounded-2xl overflow-hidden border border-[var(--hairline)]">
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={NODE_TYPES}
-        fitView
-        fitViewOptions={{ padding: 0.15 }}
-        nodesDraggable={false}
-        nodesConnectable={false}
-        proOptions={{ hideAttribution: true }}
-        minZoom={0.2}
-      >
+    <div className="h-[360px] rounded-2xl overflow-hidden border border-[var(--hairline)]">
+      <ReactFlow nodes={nodes} edges={edges} nodeTypes={NODE_TYPES} fitView fitViewOptions={{ padding: 0.15 }}
+        nodesDraggable={false} nodesConnectable={false} proOptions={{ hideAttribution: true }} minZoom={0.15}>
         <Background variant={BackgroundVariant.Dots} gap={18} size={1} />
         <Controls showInteractive={false} />
       </ReactFlow>

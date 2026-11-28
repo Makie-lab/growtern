@@ -1,34 +1,33 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import AssessmentRunner from "@/components/assessment/AssessmentRunner";
+import PageHeader from "@/components/PageHeader";
+import QuestionnaireRunner from "@/components/assessment/QuestionnaireRunner";
 import { requireAccount } from "@/lib/account";
-import { getQuestions, toPublic } from "@/data/assessment";
-import { isPathwayId, pathways as allPathways } from "@/data/assessment/pathways";
+import { getAnswers, getCatalog, getProgress } from "@/lib/questionnaire";
 
-export default async function TakeAssessmentPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ pathways?: string; shuffle?: string }>;
-}) {
-  const { pathways: raw = "", shuffle } = await searchParams;
-  const requested = new Set(raw.split(",").filter(isPathwayId));
-  const selected = allPathways.filter((p) => requested.has(p.id));
-  if (selected.length === 0) redirect("/assessment");
+export const metadata: Metadata = { title: "Questionnaire — GrowTern" };
+export const dynamic = "force-dynamic";
 
-  const query = `pathways=${selected.map((p) => p.id).join(",")}${shuffle === "1" ? "&shuffle=1" : ""}`;
-  await requireAccount(`/assessment/take?${query}`);
-
-  // Answer keys stay on the server — the client only receives prompts and options.
-  const questions = toPublic(getQuestions(selected.map((p) => p.id)));
-  const competencyNames = Object.fromEntries(
-    selected.flatMap((p) => p.competencies.map((c) => [c.id, c.name]))
-  );
+export default async function TakePage() {
+  const account = await requireAccount("/assessment/take");
+  if (account.role === "researcher") redirect("/admin");
+  const uuid = account.respondent?.respondent_uuid;
+  const [catalog, progress, answers] = await Promise.all([
+    getCatalog(),
+    uuid ? getProgress(uuid) : null,
+    uuid ? getAnswers(uuid) : null,
+  ]);
+  if (progress?.submitted && progress.assessment_id) redirect(`/assessment/result/${progress.assessment_id}`);
 
   return (
-    <AssessmentRunner
-      pathways={selected.map((p) => ({ id: p.id, name: p.name, color: p.color, icon: p.icon }))}
-      questions={questions}
-      competencyNames={competencyNames}
-      shuffle={shuffle === "1"}
-    />
+    <div>
+      <PageHeader
+        eyebrow="Questionnaire A"
+        title="Career pathway"
+        accent="questionnaire"
+        description="Answer each part in order. Your answers are saved when you continue, so you can stop and come back later."
+      />
+      <QuestionnaireRunner catalog={catalog} consented={Boolean(uuid)} progress={progress} answers={answers} />
+    </div>
   );
 }

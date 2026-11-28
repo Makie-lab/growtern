@@ -2,6 +2,10 @@ node_modules
 .next
 .env
 .env.local
+.env.online
+.vercel
 *.tsbuildinfo
 !.env.example
 .data
+*.zip
+.DS_Store

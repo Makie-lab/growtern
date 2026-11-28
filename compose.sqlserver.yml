@@ -1,0 +1,15 @@
+# Override: Microsoft SQL Server 2022 instead of the Azure SQL Database container.
+# SQL Server is published for x86-64 only; on an Apple Silicon Mac, Docker Desktop runs it
+# through Rosetta 2 ("Use Rosetta for x86_64/amd64 emulation on Apple Silicon" must be on).
+# Microsoft does not support SQL Server under emulation; use it if you must show SQL Server
+# Agent-era tooling or if the Azure SQL Database container preview gives you trouble.
+# Do not use the 2025 image on a Mac: it crashes under Rosetta (mssql-docker issue #942).
+#   In .env:  COMPOSE_FILE=docker-compose.yml:compose.sqlserver.yml
+services:
+  mssql:
+    image: ${SQLSERVER_IMAGE:-mcr.microsoft.com/mssql/server:2022-latest}
+    platform: linux/amd64
+    environment:
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    mem_limit: ${MSSQL_MEMORY:-3g}

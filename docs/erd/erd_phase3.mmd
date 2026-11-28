@@ -1,0 +1,47 @@
+erDiagram
+    expert_block_assignments {
+        varchar expert_code PK, FK
+        smallint block_no PK
+    }
+    expert_ratings {
+        char profile_code PK, FK
+        varchar expert_code PK, FK
+        smallint pathway_id PK, FK
+        smallint rating
+        datetime2 recorded_at
+    }
+    experts {
+        varchar expert_code PK
+        bit has_bsit
+        varchar experience_band
+        smallint pathway_id FK
+        varchar job_title
+        bit has_conflict
+        bit consent_signed
+        bit confidentiality_signed
+        varchar status
+        varchar replaces_expert FK
+    }
+    pathways
+    respondents
+    validation_profiles {
+        char profile_code PK
+        int selection_id FK
+        uniqueidentifier respondent_uuid FK, UK
+        smallint block_no
+    }
+    validation_selections {
+        int selection_id PK
+        int seed
+        smallint panel_size
+        smallint code_draws
+        datetime2 selected_at
+    }
+    experts ||--o{ expert_block_assignments : "expert_code"
+    experts ||--o{ expert_ratings : "expert_code"
+    experts |o--o{ experts : "replaces_expert"
+    pathways ||--o{ expert_ratings : "pathway_id"
+    pathways ||--o{ experts : "pathway_id"
+    respondents ||--o| validation_profiles : "respondent_uuid"
+    validation_profiles ||--o{ expert_ratings : "profile_code"
+    validation_selections ||--o{ validation_profiles : "selection_id"

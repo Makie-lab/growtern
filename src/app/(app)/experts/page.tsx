@@ -7,7 +7,7 @@ import { expertsFor } from "@/data/experts";
 
 export const metadata: Metadata = {
   title: "Experts in the Philippines — GrowTern",
-  description: "Two Philippines-based experts for each pathway: Data Analytics, Software Development, Networking and Cybersecurity.",
+  description: "Two Philippines-based practitioners for each pathway: Software Development, Technical Support, Systems Analysis and Data.",
 };
 
 export default function ExpertsPage() {
@@ -17,7 +17,7 @@ export default function ExpertsPage() {
         eyebrow="Expert guidance"
         title="Experts in the"
         accent="Philippines"
-        description="Two practitioners per pathway, based across the Philippines. Send a consultation request from your personal account."
+        description="Two practitioners per pathway, based across the Philippines. Send a consultation request from your personal account. These are sample profiles, and consultations are a GrowTern feature outside the study: they are not linked to your answers or results."
       />
       <div className="space-y-12">
         {pathways.map((p) => (
