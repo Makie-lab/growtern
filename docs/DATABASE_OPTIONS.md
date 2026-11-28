@@ -15,7 +15,7 @@ written in Microsoft T-SQL, so options 1 and 2 run it unchanged; option 3 would 
 
 | Criterion | 1. Local (Docker on the Mac) | 2. Azure SQL Database (hosted MS SQL) | 3. Supabase (hosted PostgreSQL) |
 |---|---|---|---|
-| Fits the rubric's T-SQL procedures, views, constraints | Yes, this repository | Yes, same scripts (tested on the same engine locally) | Needs a PL/pgSQL version; the old one (tag `dual-engine-postgresql` in the PHP repository) lacks the later fixes |
+| Fits the rubric's T-SQL procedures, views, constraints | Yes, this repository | Yes, same scripts (tested on the same engine locally) | Needs a PL/pgSQL rewrite of every procedure and view |
 | Works during the defense without internet | **Yes** | No | No |
 | Respondents can answer from their own phones and homes | No (only on the same Wi-Fi, `APP_BIND=0.0.0.0`) | **Yes** (with the Next.js app on Vercel) | **Yes** (with the app online) |
 | Cost | Free | Free: 100,000 vCore-seconds, 32 GB data and 32 GB backup per database per month, up to 10 databases per subscription | Free: 2 projects, 500 MB database each |

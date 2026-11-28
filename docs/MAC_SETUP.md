@@ -57,12 +57,13 @@ xattr -dr com.apple.quarantine .
 again.) Without git: use the `growtern-thesis-system.zip` file you were given, double-click it, move the
 `growtern-thesis` folder into **Documents**, and run the last three commands inside it.
 
-### A5. Stop the earlier PHP version (if you ran it)
-The PHP version also used port 1433. In Terminal:
+### A5. Remove the earlier PHP version (if you ran it)
+The PHP version is no longer used, and it holds port 1433. In Terminal:
 
 ```bash
-cd ~/Documents/bsit-career-pathway && docker compose down    # its data stay in Docker; only the containers stop
-docker stop sqlserver 2>/dev/null                            # the container you started yourself earlier, if any
+cd ~/Documents/bsit-career-pathway && docker compose down -v   # stops it and deletes its database
+cd ~/Documents && rm -rf bsit-career-pathway                    # deletes the folder
+docker stop sqlserver 2>/dev/null; docker rm sqlserver 2>/dev/null   # the container you started yourself earlier, if any
 ```
 
 If you skip this, `setup-mac.sh` picks free ports (for example `localhost,1434` and http://localhost:3001) and prints
@@ -151,7 +152,7 @@ On the Azure SQL Database engine, connect straight to the `careerpath` database;
 |---|---|
 | "Docker Desktop is not installed" | Do Part A2. If Docker is installed but not found, open it once from Applications. |
 | "Docker Desktop did not start" | Open Docker from Applications, accept the terms, wait for **Engine running**, start again. |
-| "Port is already allocated" | `setup-mac.sh` picks a free port by itself; if Docker still reports it, open `.env` in TextEdit, change `APP_PORT=3000` to `APP_PORT=3010` (or `DB_HOST_PORT=1433` to `1440`), start again. To see what holds a port: `lsof -nP -iTCP:1433 -sTCP:LISTEN`. Part A5 stops the PHP version. |
+| "Port is already allocated" | `setup-mac.sh` picks a free port by itself; if Docker still reports it, open `.env` in TextEdit, change `APP_PORT=3000` to `APP_PORT=3010` (or `DB_HOST_PORT=1433` to `1440`), start again. To see what holds a port: `lsof -nP -iTCP:1433 -sTCP:LISTEN`. Part A5 removes the PHP version. |
 | The `mssql` container keeps restarting or is "unhealthy" | In Terminal: `docker compose logs --tail 60 mssql`. A memory message → give Docker 4 GB (Part A3). Check that Rosetta is on (Part A3), and never use the SQL Server **2025** image on a Mac (it crashes under Rosetta). With `--azure-sql`, go back to the default: `Reset-Data.command`, then `Start-System.command`. |
 | "The database installer failed" | `docker compose logs installer` shows the SQL error. `Reset-Data.command` then `Start-System.command` reinstalls from scratch. |
 | Slow first start | Normal: Docker downloads the database engine (about 1.7 GB) and builds the Next.js app once. |
