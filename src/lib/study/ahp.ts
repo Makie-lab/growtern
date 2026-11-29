@@ -226,9 +226,10 @@ export interface BootstrapResult {
   intervals: [number, number][];
   /**
    * Share of resamples that keep the same top-weighted competency as all postings together.
-   * Tie rule (proposed in Phase 3; the paper has none), following the 1/t top-1 credit of
-   * Appendix F: weights are compared at 6 decimals; a resample whose top weight is shared by
-   * t competencies earns k/t, where k of them are top-weighted with all postings.
+   * Tie rule (the paper has none; same as the top-1 credit proposed in Phase 2, B7): weights
+   * are compared at 6 decimals; when s competencies share the top weight with all postings and
+   * t share it in a resample, the resample earns (competencies in both groups) / (s × t), the
+   * chance that the two tops agree if each tie were broken at random.
    */
   sameTopShare: number;
   /** Weights of every resample (kept for the profile-level stability check). */
@@ -252,7 +253,7 @@ export function bootstrapWeights(codes: number[][], m: number, resamples = 1000,
     const w = postingAhp(draw, m).weights;
     samples.push(w);
     const t = topSet(w);
-    sameTop += t.filter((i) => top.has(i)).length / t.length;
+    sameTop += t.filter((i) => top.has(i)).length / (top.size * t.length);
   }
   const intervals = Array.from({ length: m }, (_, i) => {
     const sorted = samples.map((w) => w[i]).sort((a, b) => a - b);

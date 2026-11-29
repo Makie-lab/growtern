@@ -131,8 +131,10 @@ for (const p of pathways) {
     }),
   });
 
+  const rounded = ahp.weights.map((w) => Math.round(w * 1e6));
+  const topTies = rounded.filter((w) => w === Math.max(...rounded)).length;
   report.push(
-    `${p.id}: ${matrixRows.length} postings${matrixRows.length < 30 ? " (fewer than the 30 the paper asks for)" : ""}; CR = ${ahp.cr.toFixed(3)}${ahp.cr > CR_LIMIT ? " (above 0.10: kept and reported)" : ""}; top-weight stability ${(boot.sameTopShare * 100).toFixed(1)}%`,
+    `${p.id}: ${matrixRows.length} postings${matrixRows.length < 30 ? " (fewer than the 30 the paper asks for)" : ""}; CR = ${ahp.cr.toFixed(3)}${ahp.cr > CR_LIMIT ? " (above 0.10: kept and reported)" : ""}; top-weight stability ${(boot.sameTopShare * 100).toFixed(1)}%${topTies > 1 ? ` (the top weight is shared by ${topTies} competencies, so at most ${(100 / topTies).toFixed(1)}%)` : ""}`,
   );
   for (const c of built.at(-1)!.competencies) {
     report.push(
