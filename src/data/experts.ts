@@ -1,4 +1,22 @@
-import type { PathwayId } from "./assessment/pathways";
+/**
+ * Practitioner directory of the Experts page (outside the study; hidden while STUDY_MODE=on).
+ * Its four groups are the website's original pathway groups, not the study's four pathways.
+ */
+export type PathwayId = "data-analytics" | "software-development" | "networking" | "cybersecurity";
+
+export interface ExpertPathway {
+  id: PathwayId;
+  name: string;
+  color: string;
+  icon: "BarChart3" | "Code2" | "Network" | "ShieldCheck";
+}
+
+export const expertPathways: ExpertPathway[] = [
+  { id: "data-analytics", name: "Data Analytics", color: "#7c3aed", icon: "BarChart3" },
+  { id: "software-development", name: "Software Development", color: "#2563eb", icon: "Code2" },
+  { id: "networking", name: "Networking", color: "#0891b2", icon: "Network" },
+  { id: "cybersecurity", name: "Cybersecurity", color: "#dc2626", icon: "ShieldCheck" },
+];
 
 export interface Expert {
   id: string;

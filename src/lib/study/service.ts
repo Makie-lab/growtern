@@ -59,6 +59,14 @@ export interface RespondentState {
 const answersContext = (id: string) => `growtern:answers:${id}`;
 const resultsContext = (id: string) => `growtern:results:${id}`;
 
+/** Decrypt one stored response (researcher tools: export and profile cards). */
+export function decryptResponse(row: repo.ResponseRow): { answers: Answers; results: StoredResults | null } {
+  return {
+    answers: decryptJson<Answers>(row.answersEnc, answersContext(row.respondentId)),
+    results: row.resultsEnc ? decryptJson<StoredResults>(row.resultsEnc, resultsContext(row.respondentId)) : null,
+  };
+}
+
 export async function loadState(db: SqlExecutor, accountId: string): Promise<RespondentState | null> {
   const respondentId = await repo.findRespondentId(db, accountId);
   if (!respondentId) return null;

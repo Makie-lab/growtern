@@ -6,7 +6,8 @@ import { useAccount } from "@/components/account/useAccount";
 import { Award, Briefcase, CheckCircle2, Languages, Loader2, Mail, MapPin, Video } from "lucide-react";
 import type { Expert } from "@/data/experts";
 
-export default function ExpertCard({ expert, attemptId, color }: { expert: Expert; attemptId?: string; color: string }) {
+/** A practitioner card (outside the study). A request never carries questionnaire answers or results. */
+export default function ExpertCard({ expert, color }: { expert: Expert; color: string }) {
   const { isSignedIn } = useAccount();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -24,7 +25,7 @@ export default function ExpertCard({ expert, attemptId, color }: { expert: Exper
       const res = await fetch("/api/experts/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expertId: expert.id, message, preferredMode: mode, attemptId }),
+        body: JSON.stringify({ expertId: expert.id, message, preferredMode: mode }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Request failed");

@@ -172,14 +172,19 @@ export async function resetPassword(db: SqlClient, email: string, newPassword: s
   });
 }
 
-/** Delete the account and everything linked to it, after the password is confirmed. */
-export async function deleteAccount(db: SqlClient, accountId: string, password: unknown) {
+/**
+ * Delete the account and everything linked to it, after the password is confirmed.
+ * With `keepResponses` (withdrawal closed because data analysis has started), the answers
+ * stay in the study data but lose their only link to the person: the account, its sessions
+ * and the UUID link are deleted.
+ */
+export async function deleteAccount(db: SqlClient, accountId: string, password: unknown, options: { keepResponses?: boolean } = {}) {
   const account = await repo.findAccount(db, accountId);
   if (!account) throw new AuthError("Account not found.", 404);
   if (typeof password !== "string" || !(await verifyPassword(password, account.passwordHash))) {
     throw new AuthError("Your password is incorrect.", 401);
   }
-  await db.transaction((tx) => repo.deleteAccountAndAnswers(tx, accountId));
+  await db.transaction((tx) => (options.keepResponses ? repo.deleteAccountOnly(tx, accountId) : repo.deleteAccountAndAnswers(tx, accountId)));
 }
 
 export async function confirmPassword(db: SqlExecutor, accountId: string, password: unknown) {

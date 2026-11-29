@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Must match SESSION_COOKIE in src/lib/account.ts (kept here so the proxy stays dependency-free).
+// Must match SESSION_COOKIE in src/lib/auth/session.ts (kept here so the proxy stays dependency-free).
 const SESSION_COOKIE = "growtern_session";
 
-/** Pages that need a (placeholder) personal account. API routes check auth themselves. */
+/**
+ * Convenience redirect to sign-in for pages that need an account. It only looks for the
+ * cookie; every page and API route checks the session against the database itself.
+ */
 export function proxy(req: NextRequest) {
   if (!req.cookies.get(SESSION_COOKIE)?.value) {
     const url = new URL("/sign-in", req.url);
@@ -14,5 +17,11 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/assessment/take/:path*", "/assessment/result/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/assessment/take/:path*",
+    "/assessment/result/:path*",
+    "/assessment/usability/:path*",
+    "/reports/:path*",
+  ],
 };

@@ -26,7 +26,7 @@ const NAV = [
   { href: "/", label: "Home", Icon: Home },
   { href: "/assessment", label: "Assessment", Icon: ClipboardCheck },
   { href: "/career-path", label: "Career Path", Icon: Target },
-  { href: "/experts", label: "Experts", Icon: Users },
+  { href: "/experts", label: "Experts", Icon: Users, experts: true },
   { href: "/dashboard", label: "My Account", Icon: UserRound },
 ];
 
@@ -64,9 +64,13 @@ function Brand() {
   );
 }
 
-/** Feature-focused app layout: sidebar on desktop, top bar + bottom tabs on mobile. */
-export default function AppShell({ children }: { children: React.ReactNode }) {
+/**
+ * Feature-focused app layout: sidebar on desktop, top bar + bottom tabs on mobile.
+ * `studyMode` (STUDY_MODE=on) hides the Experts link during the study.
+ */
+export default function AppShell({ children, studyMode }: { children: React.ReactNode; studyMode: boolean }) {
   const pathname = usePathname();
+  const nav = NAV.filter((n) => !(studyMode && n.experts));
   const { account, isLoaded } = useAccount();
   const [theme, setTheme] = useState<ThemeMode>("system");
 
@@ -96,7 +100,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav aria-label="App" className="flex-1 px-3 space-y-1">
-          {NAV.map(({ href, label, Icon }) => {
+          {nav.map(({ href, label, Icon }) => {
             const active = isActive(pathname, href);
             return (
               <Link
@@ -182,8 +186,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile bottom tabs */}
-      <nav aria-label="App" className="app-bottombar lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-5">
-        {NAV.map(({ href, label, Icon }) => {
+      <nav aria-label="App" className={`app-bottombar lg:hidden fixed bottom-0 inset-x-0 z-40 grid ${nav.length === 5 ? "grid-cols-5" : "grid-cols-4"}`}>
+        {nav.map(({ href, label, Icon }) => {
           const active = isActive(pathname, href);
           return (
             <Link

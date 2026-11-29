@@ -53,7 +53,8 @@ export interface StudyModel {
   pathways: ModelPathway[];
 }
 
-function validate(model: StudyModel): StudyModel {
+/** Checks that a model lists the 22 competencies in order, with weights adding up to 1 and levels 2 to 4. */
+export function validateModel(model: StudyModel): StudyModel {
   if (model.kind !== "provisional" && model.kind !== "final") throw new Error("model.json: kind must be provisional or final");
   for (const p of pathways) {
     const mp = model.pathways.find((x) => x.id === p.id);
@@ -74,7 +75,7 @@ function validate(model: StudyModel): StudyModel {
   return model;
 }
 
-export const studyModel: StudyModel = validate(modelFile as StudyModel);
+export const studyModel: StudyModel = validateModel(modelFile as StudyModel);
 
 /** SHA-256 of the model, stored with every response so a changed model is detected (Phase 2, B9). */
 export const modelChecksum: string = createHash("sha256").update(JSON.stringify(studyModel)).digest("hex");

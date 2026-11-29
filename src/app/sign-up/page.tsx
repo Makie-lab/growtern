@@ -1,15 +1,12 @@
 import { Suspense } from "react";
 import AuthShell from "@/components/account/AuthShell";
-import LocalSignInForm from "@/components/account/LocalSignInForm";
+import AccountForm from "@/components/account/AccountForm";
 
 export default function SignUpPage() {
   return (
-    <AuthShell
-      title="Create your personal account"
-      subtitle="Save assessment results, track your career path and contact experts."
-    >
+    <AuthShell title="Create your account" subtitle="Take Questionnaire A, see your readiness ranking, and keep your results in one place.">
       <Suspense>
-        <LocalSignInForm mode="sign-up" />
+        <AccountForm mode="sign-up" />
       </Suspense>
     </AuthShell>
   );

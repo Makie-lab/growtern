@@ -9,6 +9,9 @@
 export const CONSENT_VERSION = "appendix-d-2026-11";
 export const PILOT_CONSENT_VERSION = "pilot-2026-11";
 
+/** The research team's contact named in the consent statement (Contact section). */
+export const RESEARCH_CONTACT = { name: "Kendall Xavier R. Solis", email: "kendall.x.r.solis@gmail.com" };
+
 export const STUDY_TITLE =
   "Web-Based Career Pathway Recommendation for BSIT Graduating Students and Fresh Graduates of PUP Quezon City Using AHP-Weighted Competency Matching";
 

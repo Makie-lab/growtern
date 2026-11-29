@@ -13,7 +13,9 @@ const footerLinks = [
   { label: "Search", href: "/explore#search" },
 ];
 
-export default function Footer() {
+/** `studyMode` (STUDY_MODE=on) hides the Experts link during the study. */
+export default function Footer({ studyMode = true }: { studyMode?: boolean }) {
+  const links = studyMode ? footerLinks.filter((l) => l.href !== "/experts") : footerLinks;
   return (
     <footer className="py-12 sm:py-16 px-5 sm:px-8 lg:px-[1in] relative overflow-hidden">
       {/* Tern flock decoration - bottom */}
@@ -38,7 +40,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="flex items-center gap-4 sm:gap-6 lg:gap-8 flex-wrap">
-            {footerLinks.map((link) => (
+            {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}

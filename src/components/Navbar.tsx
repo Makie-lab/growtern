@@ -78,7 +78,9 @@ function applyTheme(mode: ThemeMode) {
   }
 }
 
-export default function Navbar() {
+/** `studyMode` (STUDY_MODE=on) hides the Experts link during the study. */
+export default function Navbar({ studyMode = true }: { studyMode?: boolean }) {
+  const items = studyMode ? navItems.filter((n) => n.id !== "experts") : navItems;
   const [activeId, setActiveId] = useState<string>("home");
   const [showPanel, setShowPanel] = useState(false);
   const [userType, setUserType] = useState<UserType>("guest");
@@ -119,15 +121,6 @@ export default function Navbar() {
       applyTheme(savedTheme);
     }
   }, []);
-
-  // Signed-in users: the account profile is the source of truth for the path.
-  useEffect(() => {
-    const type = account?.userType;
-    if (!type) return;
-    setUserType(type);
-    const prefs = getUserPreferences();
-    if (prefs?.userType !== type) setUserPreferences({ userType: type, createdAt: new Date().toISOString() });
-  }, [account?.userType]);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -176,16 +169,10 @@ export default function Navbar() {
     [isHome]
   );
 
-  const handleChangeType = async (type: UserType) => {
+  // The path only personalizes this website in this browser; it is not stored in the account.
+  const handleChangeType = (type: UserType) => {
     setUserType(type);
     setUserPreferences({ userType: type, createdAt: new Date().toISOString() });
-    if (isSignedIn && type !== "guest") {
-      await fetch("/api/profile", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userType: type }),
-      }).catch(() => undefined);
-    }
     setShowPanel(false);
     window.location.reload();
   };
@@ -207,7 +194,7 @@ export default function Navbar() {
   return (
     <nav aria-label="Primary" className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
       <ul className="nav-pill flex items-center gap-1 px-3 py-2">
-        {navItems.map(({ id, label, Icon, customIcon, href }) => {
+        {items.map(({ id, label, Icon, customIcon, href }) => {
           if (href) {
             const routeActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (

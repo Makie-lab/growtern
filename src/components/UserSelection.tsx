@@ -31,7 +31,7 @@ export default function UserSelection() {
     setUserPreferences({ userType: type, createdAt: new Date().toISOString() });
     setStep("done");
     setVisible(false);
-    // Continue to create a personal account; the chosen path is saved to it on the dashboard.
+    // The chosen path personalizes this website in this browser only; it is not stored in the account.
     window.location.href = "/sign-up?redirect_url=%2F";
   };
 

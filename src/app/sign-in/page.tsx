@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import AuthShell from "@/components/account/AuthShell";
-import LocalSignInForm from "@/components/account/LocalSignInForm";
+import AccountForm from "@/components/account/AccountForm";
 
 export default function SignInPage() {
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to your personal GrowTern account.">
+    <AuthShell title="Welcome back" subtitle="Sign in to your GrowTern account.">
       <Suspense>
-        <LocalSignInForm mode="sign-in" />
+        <AccountForm mode="sign-in" />
       </Suspense>
     </AuthShell>
   );

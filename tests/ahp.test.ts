@@ -117,6 +117,21 @@ test("Cohen's kappa and linearly weighted kappa", () => {
   assert.ok(lw >= k.kappa);
 });
 
+test("bootstrap stability gives k/t credit when t competencies share the top weight", () => {
+  // Every posting lists every competency the same way: all weights tie, and all are top.
+  const tied = Array.from({ length: 30 }, () => [2, 2, 2, 2, 2]);
+  assert.equal(bootstrapWeights(tied, 5, 100, 1).sameTopShare, 1);
+  // A clear leader stays on top in every resample.
+  const leader = Array.from({ length: 30 }, () => [2, 0, 0, 0, 0]);
+  assert.equal(bootstrapWeights(leader, 5, 100, 1).sameTopShare, 1);
+  // Credit is a share between 0 and 1 and does not depend on the order of the competencies.
+  const mixed = Array.from({ length: 30 }, (_, i) => [2, i % 2 ? 2 : 1, i % 3 ? 0 : 2, 1, 0]);
+  const reordered = mixed.map((r) => [r[4], r[3], r[2], r[1], r[0]]);
+  const a = bootstrapWeights(mixed, 5, 300, 9).sameTopShare;
+  assert.ok(a >= 0 && a <= 1);
+  assert.equal(a, bootstrapWeights(reordered, 5, 300, 9).sameTopShare);
+});
+
 test("bootstrap is repeatable from its seed", () => {
   const codes = Array.from({ length: 30 }, (_, i) => [2, i % 2 ? 1 : 2, i % 3 ? 0 : 2, i % 5 ? 1 : 0, 0]);
   const a = bootstrapWeights(codes, 5, 200, 42);

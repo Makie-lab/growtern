@@ -1,6 +1,10 @@
 import AppShell from "@/components/app/AppShell";
+import { studyMode } from "@/lib/study/settings";
 
-/** Feature app: home hub, assessment, career path, experts and account. */
+// STUDY_MODE is read when a page is requested, not when the app is built.
+export const dynamic = "force-dynamic";
+
+/** Feature app: home hub, Questionnaire A, career path, account (and experts when STUDY_MODE=off). */
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>;
+  return <AppShell studyMode={studyMode()}>{children}</AppShell>;
 }

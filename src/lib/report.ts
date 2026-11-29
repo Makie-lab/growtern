@@ -1,38 +1,72 @@
 /**
- * Printable competency report. PLACEHOLDER for file storage: the HTML is built
- * on request from the saved result instead of being uploaded anywhere.
+ * Printable results report (Phase 2, items C3 and E3). Built on request from the stored
+ * results of the signed-in owner; it carries no name or e-mail, and the page runs no scripts.
  */
 import { escapeHtml } from "@/lib/email";
-import type { AssessmentResult } from "@/lib/scoring";
+import { competencyByCode, pathwayById } from "@/data/study/pathways";
+import { resourcesFor } from "@/data/study/resources";
+import { STUDY_TITLE } from "@/data/study/consent";
+import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
+import type { RespondentResult } from "@/lib/study/scoring";
+import { PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
 
-export function renderReport(name: string, createdAt: string, result: AssessmentResult): string {
-  const pathways = result.pathways
+export function renderReport(result: RespondentResult, submittedAt: Date | null): string {
+  const e = escapeHtml;
+  const recommended = new Set(result.recommended);
+
+  const ranking = result.pathways
+    .map(
+      (p) =>
+        `<tr><td>${e(fmtRank(p.rank))}${p.tied ? " (tied)" : ""}</td><td>${e(pathwayById[p.pathway].name)}${recommended.has(p.pathway) ? " <strong>(recommended)</strong>" : ""}</td><td class="n">${fmtS(p.S)}</td><td class="n">${fmtRF(p.RF)}</td></tr>`,
+    )
+    .join("");
+
+  const details = result.pathways
     .map((p) => {
-      const comps = p.competencies
+      const gaps = p.topGaps.length
+        ? `<ol>${p.topGaps
+            .map((g) => {
+              const resources = resourcesFor(g.code)
+                .map((r) => `<li>${e(r.title)} (${e(r.provider)}): ${e(r.url)}</li>`)
+                .join("");
+              return `<li><strong>${e(g.code)} ${e(competencyByCode[g.code].name)}</strong>: your level ${fmtLevel(g.C)}, required ${g.required}, deficit ${fmtLevel(g.deficit)}, weighted gap ${g.weightedGap.toFixed(3)}<ul>${resources}</ul></li>`;
+            })
+            .join("")}</ol>`
+        : "<p>You meet or exceed the required level in every competency of this pathway.</p>";
+      const rows = p.competencies
         .map(
           (c) =>
-            `<tr><td>${escapeHtml(c.name)}</td><td>${(c.weight * 100).toFixed(1)}%</td><td>${c.correct}/${c.total}</td><td>${c.score}</td><td>${c.contribution}</td></tr>`
+            `<tr><td>${e(c.code)} ${e(competencyByCode[c.code].name)}</td><td class="n">${c.A}</td><td class="n">${c.G === null ? "–" : fmtLevel(c.G)}</td><td class="n">${fmtLevel(c.C)}</td><td class="n">${fmtWeight(c.weight)}</td><td class="n">${c.required}</td><td class="n">${c.meetsRequired ? "met" : fmtLevel(c.deficit)}</td></tr>`,
         )
         .join("");
-      const careers = p.careers.map((c) => `<li>${escapeHtml(c.title)} — ${c.fit}</li>`).join("");
-      return `
-        <h2>${escapeHtml(p.name)} — ${p.ahpScore}/100 (${p.level})</h2>
-        <p>Raw: ${p.correct}/${p.total} correct · AHP consistency ratio ${p.consistencyRatio.toFixed(3)}</p>
-        <table><tr><th>Competency</th><th>AHP weight</th><th>Correct</th><th>Score</th><th>Weighted</th></tr>${comps}</table>
-        <h3>Career fit</h3><ul>${careers}</ul>`;
+      return `<section><h2>${e(pathwayById[p.pathway].name)}: rank ${e(fmtRank(p.rank))}</h2>
+<p>Match score S<sub>p</sub> ${fmtS(p.S)} of 5 · Requirement fit RF<sub>p</sub> ${fmtRF(p.RF)}</p>
+<h3>Largest competency gaps and free resources</h3>${gaps}
+<table><thead><tr><th>Competency</th><th>A</th><th>G</th><th>C</th><th>Weight</th><th>Required</th><th>Deficit</th></tr></thead><tbody>${rows}</tbody></table></section>`;
     })
     .join("");
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
-<title>GrowTern Competency Report — ${escapeHtml(name)}</title>
-<style>body{font-family:Inter,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#0a0a0a}
-h1,h2{color:#1e3a5f}table{border-collapse:collapse;width:100%}td,th{border:1px solid #e5e7eb;padding:6px 10px;text-align:left}</style>
-</head><body>
-<h1>GrowTern Competency Report</h1>
-<p><strong>${escapeHtml(name)}</strong> · ${escapeHtml(new Date(createdAt).toLocaleString("en-PH", { timeZone: "Asia/Manila" }))}</p>
-<p>Identified career path: <strong>${escapeHtml(result.careerPath.primary.title)}</strong> (fit ${result.careerPath.primary.fit}, ${result.careerPath.confidence} confidence)</p>
-<p>Overall AHP score: ${result.overallScore}/100</p>
-${pathways}
-<p style="opacity:.6;font-size:12px">Scores use the Analytic Hierarchy Process: competency weights come from Saaty pairwise comparison matrices (CR &lt; 0.10).</p>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>GrowTern readiness report</title>
+<style>
+body{font-family:Inter,Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 16px;color:#0a0a0a;line-height:1.45}
+h1,h2{color:#1e3a5f}h1{font-size:24px;margin-bottom:4px}h2{font-size:18px;margin-top:28px}h3{font-size:14px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}td,th{border:1px solid #e5e7eb;padding:5px 8px;text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;background:#f5f7fa;border-left:3px solid #1e3a5f;padding:8px 12px}.warn{border-left-color:#d97706;background:#fffbeb}
+.muted{font-size:11px;color:#555}section{break-inside:avoid-page}
+@media print{body{margin:0}a{color:inherit}}
+</style></head><body>
+<h1>GrowTern readiness report</h1>
+<p class="muted">${e(STUDY_TITLE)}</p>
+${submittedAt ? `<p class="muted">Submitted ${e(fmtDateTime(submittedAt))} (Philippine time)</p>` : ""}
+<p class="note">${e(SNAPSHOT_NOTE)}</p>
+${result.modelKind === "provisional" ? `<p class="note warn">${e(PROVISIONAL_NOTE)}</p>` : ""}
+<h2>Readiness ranking</h2>
+<table><thead><tr><th>Rank</th><th>Pathway</th><th>Match score S<sub>p</sub></th><th>Requirement fit RF<sub>p</sub></th></tr></thead><tbody>${ranking}</tbody></table>
+${details}
+<p class="muted">A = self-rating (Part III); G = grade score from the mapped Part IV courses; C = composite score, (A + G) / 2, or A when no mapped course has a final grade.
+S<sub>p</sub> = Σ weight × C. RF<sub>p</sub> = 100% × Σ weight × min(C / required, 1). Deficit = max(0, required − C). Model ${e(result.modelVersion)}.</p>
+<p class="muted">To save this report, use your browser's Print command (Ctrl+P, or Cmd+P on a Mac) and choose "Save as PDF".</p>
 </body></html>`;
 }

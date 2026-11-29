@@ -205,6 +205,18 @@ function suite(name: string, make: () => Promise<{ db: SqlClient; cleanup: () =>
       assert.equal(await auth.accountForToken(db, a.token, now), null);
     });
 
+    test("after analysis starts, deleting the account keeps the answers but removes every link to the person", async () => {
+      const a = await newAccount(db, "noel@test.local", "noel-password-1");
+      await completeParts(db, a.account.accountId);
+      await study.submit(db, a.account.accountId, ctx(), now);
+      const respondentId = (await repo.findRespondentId(db, a.account.accountId))!;
+      await auth.deleteAccount(db, a.account.accountId, "noel-password-1", { keepResponses: true });
+      assert.equal(await repo.findAccount(db, a.account.accountId), null);
+      assert.equal(await auth.accountForToken(db, a.token, now), null);
+      assert.ok(await repo.findResponse(db, respondentId), "the answers stay in the study data");
+      assert.ok(!(await repo.listLinks(db)).some((l) => l.respondentId === respondentId), "no link to an account is left");
+    });
+
     test("pilot data can be deleted without touching main-phase data", async () => {
       const p = await newAccount(db, "nia@test.local");
       await completeParts(db, p.account.accountId, ctx({ phase: "pilot" }));

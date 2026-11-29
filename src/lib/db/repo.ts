@@ -90,6 +90,11 @@ export async function updateAccountPassword(db: SqlExecutor, accountId: string, 
   );
 }
 
+/** Delete an account but keep its answers, now unlinked. Sessions, link and requests cascade. */
+export async function deleteAccountOnly(db: SqlExecutor, accountId: string) {
+  return db.execute("DELETE FROM growtern.accounts WHERE account_id = @accountId", { accountId });
+}
+
 /** Delete an account with its answers (call inside a transaction). Sessions, link and requests cascade. */
 export async function deleteAccountAndAnswers(db: SqlExecutor, accountId: string) {
   const respondentId = await findRespondentId(db, accountId);

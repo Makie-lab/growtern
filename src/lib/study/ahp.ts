@@ -224,7 +224,12 @@ export interface BootstrapResult {
   seed: number;
   /** 2.5th and 97.5th percentiles of each weight. */
   intervals: [number, number][];
-  /** Share of resamples whose top-weighted competency is the same as with all postings. */
+  /**
+   * Share of resamples that keep the same top-weighted competency as all postings together.
+   * Tie rule (proposed in Phase 3; the paper has none), following the 1/t top-1 credit of
+   * Appendix F: weights are compared at 6 decimals; a resample whose top weight is shared by
+   * t competencies earns k/t, where k of them are top-weighted with all postings.
+   */
   sameTopShare: number;
   /** Weights of every resample (kept for the profile-level stability check). */
   samples: number[][];
@@ -234,15 +239,20 @@ export interface BootstrapResult {
 export function bootstrapWeights(codes: number[][], m: number, resamples = 1000, seed = 20261129): BootstrapResult {
   const rand = seededRandom(seed);
   const n = codes.length;
-  const full = postingAhp(codes, m).weights;
-  const top = full.indexOf(Math.max(...full));
+  const topSet = (w: number[]) => {
+    const r = w.map((x) => Math.round(x * 1e6));
+    const max = Math.max(...r);
+    return r.flatMap((x, i) => (x === max ? [i] : []));
+  };
+  const top = new Set(topSet(postingAhp(codes, m).weights));
   const samples: number[][] = [];
   let sameTop = 0;
   for (let b = 0; b < resamples; b++) {
     const draw = Array.from({ length: n }, () => codes[Math.floor(rand() * n)]);
     const w = postingAhp(draw, m).weights;
     samples.push(w);
-    if (w.indexOf(Math.max(...w)) === top) sameTop++;
+    const t = topSet(w);
+    sameTop += t.filter((i) => top.has(i)).length / t.length;
   }
   const intervals = Array.from({ length: m }, (_, i) => {
     const sorted = samples.map((w) => w[i]).sort((a, b) => a - b);

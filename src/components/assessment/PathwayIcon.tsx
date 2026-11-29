@@ -1,9 +1,10 @@
-import { BarChart3, Code2, Network, ShieldCheck, type LucideProps } from "lucide-react";
-import type { Pathway } from "@/data/assessment/pathways";
+import { Code2, Database, Headset, Workflow, type LucideProps } from "lucide-react";
+import type { PathwayIcon as PathwayIconName } from "@/data/study/pathways";
 
-const icons = { BarChart3, Code2, Network, ShieldCheck };
+const icons = { Code2, Headset, Workflow, Database };
 
-export default function PathwayIcon({ icon, ...props }: { icon: Pathway["icon"] } & LucideProps) {
+/** Icon of one of the study's four pathways (SD, TS, SA, DA). */
+export default function PathwayIcon({ icon, ...props }: { icon: PathwayIconName } & LucideProps) {
   const Icon = icons[icon];
   return <Icon {...props} />;
 }
