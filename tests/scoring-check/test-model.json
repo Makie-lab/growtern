@@ -1,0 +1,487 @@
+{
+  "version": "test-model-1",
+  "kind": "final",
+  "createdAt": "2026-11-29T00:00:00.000Z",
+  "description": "Synthetic model with unequal weights and required levels, used only by the scoring tests.",
+  "bootstrap": null,
+  "pathways": [
+    {
+      "id": "SD",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 6,
+      "ci": 0,
+      "cr": 0,
+      "sameTopShare": null,
+      "competencies": [
+        {
+          "code": "SD1",
+          "weight": 0.3,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SD2",
+          "weight": 0.25,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SD3",
+          "weight": 0.15,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SD4",
+          "weight": 0.12,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SD5",
+          "weight": 0.1,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SD6",
+          "weight": 0.08,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        }
+      ]
+    },
+    {
+      "id": "TS",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 6,
+      "ci": 0,
+      "cr": 0,
+      "sameTopShare": null,
+      "competencies": [
+        {
+          "code": "TS1",
+          "weight": 0.25,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "TS2",
+          "weight": 0.2,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "TS3",
+          "weight": 0.2,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "TS4",
+          "weight": 0.15,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "TS5",
+          "weight": 0.12,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 4,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "TS6",
+          "weight": 0.08,
+          "directRatingWeight": 0.16666666666666666,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        }
+      ]
+    },
+    {
+      "id": "SA",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 5,
+      "ci": 0,
+      "cr": 0,
+      "sameTopShare": null,
+      "competencies": [
+        {
+          "code": "SA1",
+          "weight": 0.3,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SA2",
+          "weight": 0.25,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SA3",
+          "weight": 0.2,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SA4",
+          "weight": 0.15,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "SA5",
+          "weight": 0.1,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        }
+      ]
+    },
+    {
+      "id": "DA",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 5,
+      "ci": 0,
+      "cr": 0,
+      "sameTopShare": null,
+      "competencies": [
+        {
+          "code": "DA1",
+          "weight": 0.35,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "DA2",
+          "weight": 0.25,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "DA3",
+          "weight": 0.15,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "DA4",
+          "weight": 0.15,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        },
+        {
+          "code": "DA5",
+          "weight": 0.1,
+          "directRatingWeight": 0.2,
+          "equalWeight": 0.2,
+          "requiredLevel": 2,
+          "F": null,
+          "listings": null,
+          "Lpost": null,
+          "Lfw": null,
+          "weightInterval": null
+        }
+      ]
+    }
+  ]
+}

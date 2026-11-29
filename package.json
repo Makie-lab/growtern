@@ -7,24 +7,31 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --tsconfig tsconfig.json --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "clsx": "2.1.1",
     "lucide-react": "1.24.0",
+    "mssql": "^12.8.3",
     "next": "16.2.10",
+    "pg": "^8.23.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "reactflow": "^11.11.4"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@tailwindcss/postcss": "4.1.10",
+    "@types/mssql": "^12.3.2",
     "@types/node": "20.17.57",
+    "@types/pg": "^8.23.1",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
     "eslint": "9.29.0",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "4.1.10",
+    "tsx": "^4.23.15",
     "typescript": "5.8.3"
   }
 }

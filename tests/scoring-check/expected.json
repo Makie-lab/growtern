@@ -1,0 +1,9421 @@
+{
+ "test": {
+  "T01": {
+   "composites": {
+    "SD1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD6": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS6": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 1.0,
+     "RF": 36.666666666666664,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.6
+      },
+      {
+       "code": "SD2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.5
+      },
+      {
+       "code": "SD3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3
+      },
+      {
+       "code": "SD4",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.12
+      },
+      {
+       "code": "SD5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SD6",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.08
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 1.0,
+     "RF": 33.666666666666664,
+     "topGaps": [
+      "TS1",
+      "TS2",
+      "TS3"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.5
+      },
+      {
+       "code": "TS2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "TS4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3
+      },
+      {
+       "code": "TS5",
+       "C": 1,
+       "deficit": 3,
+       "weightedGap": 0.36
+      },
+      {
+       "code": "TS6",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.08
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 1.0,
+     "RF": 35.833333333333336,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.6
+      },
+      {
+       "code": "SA2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.5
+      },
+      {
+       "code": "SA3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "SA4",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 1.0,
+     "RF": 37.49999999999999,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.7
+      },
+      {
+       "code": "DA2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.5
+      },
+      {
+       "code": "DA3",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "DA4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3
+      },
+      {
+       "code": "DA5",
+       "C": 1,
+       "deficit": 1,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T02": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD6": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS3": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "TS4": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "TS6": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA4": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA5": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T03": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 3.0,
+     "RF": 97.0,
+     "topGaps": [
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 1,
+       "weightedGap": 0.12
+      },
+      {
+       "code": "TS6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T04": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 3.5,
+     "C": 4.25
+    },
+    "SD2": {
+     "A": 4,
+     "G": 3.3333333333333335,
+     "C": 3.666666666666667
+    },
+    "SD3": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "TS1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA2": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "SA3": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.7766666666666664,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 4.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.666666666666667,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.5075000000000003,
+     "RF": 83.24999999999999,
+     "topGaps": [
+      "TS4",
+      "TS1",
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.1875
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 1,
+       "weightedGap": 0.12
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.375,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.5999999999999996,
+     "RF": 95.0,
+     "topGaps": [
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    }
+   ]
+  },
+  "T05": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "SD2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "DA4": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA5": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.98,
+     "RF": 93.33333333333333,
+     "topGaps": [
+      "SD2",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.86,
+     "RF": 84.0,
+     "topGaps": [
+      "TS5",
+      "TS1",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 2,
+       "weightedGap": 0.24
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.875,
+     "RF": 87.5,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.275,
+     "RF": 80.0,
+     "topGaps": [
+      "DA1",
+      "DA3",
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.175
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "DA3",
+       "C": 1.0,
+       "deficit": 1.0,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "DA4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "DA5",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T06": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD2": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS1": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS2": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA2": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 4.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.5
+    },
+    {
+     "pathway": "TS",
+     "S": 4.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.5
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.0,
+     "RF": 74.99999999999999,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.35
+      },
+      {
+       "code": "DA2",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "DA3",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T07": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.5,
+     "C": 2.75
+    },
+    "SD2": {
+     "A": 2,
+     "G": 1.6666666666666667,
+     "C": 1.8333333333333335
+    },
+    "SD3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "SA2": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "SA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "DA5": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.2983333333333333,
+     "RF": 81.94444444444444,
+     "topGaps": [
+      "SD2",
+      "SD5",
+      "SD1"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "SD2",
+       "C": 1.8333333333333335,
+       "deficit": 1.1666666666666665,
+       "weightedGap": 0.29166666666666663
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.4000000000000004,
+     "RF": 80.66666666666666,
+     "topGaps": [
+      "TS5",
+      "TS3",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 2,
+       "weightedGap": 0.24
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.2375,
+     "RF": 79.58333333333333,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.22499999999999998
+      },
+      {
+       "code": "SA2",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.1875
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.5875000000000004,
+     "RF": 86.25,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.175
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "DA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.11249999999999999
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T08": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA4": {
+     "A": 1,
+     "G": 5.0,
+     "C": 3.0
+    },
+    "DA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "TS",
+     "S": 3.0,
+     "RF": 97.0,
+     "topGaps": [
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 1,
+       "weightedGap": 0.12
+      },
+      {
+       "code": "TS6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 3.4,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T09": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA5": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.39,
+     "RF": 85.0,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD5"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.3,
+     "RF": 77.33333333333333,
+     "topGaps": [
+      "TS5",
+      "TS3",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 2,
+       "weightedGap": 0.24
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.375,
+     "RF": 84.16666666666667,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.5,
+     "RF": 87.5,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.175
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "DA3",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "DA5",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T10": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 5.0,
+     "C": 3.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 5,
+     "G": 4.5,
+     "C": 4.75
+    },
+    "SA2": {
+     "A": 5,
+     "G": 4.5,
+     "C": 4.75
+    },
+    "SA3": {
+     "A": 4,
+     "G": 5.0,
+     "C": 4.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA5": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.12,
+     "RF": 73.33333333333333,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.3
+      },
+      {
+       "code": "SD2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "SD3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SD6",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.0,
+     "RF": 67.33333333333333,
+     "topGaps": [
+      "TS1",
+      "TS5",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "TS2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "TS4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 2,
+       "weightedGap": 0.24
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.5
+    },
+    {
+     "pathway": "SA",
+     "S": 4.6125,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.75,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 4.75,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.0,
+     "RF": 74.99999999999999,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.35
+      },
+      {
+       "code": "DA2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.5
+    }
+   ]
+  },
+  "T11": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": 2.5,
+     "C": 3.25
+    },
+    "SD2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "TS1": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA2": {
+     "A": 1,
+     "G": 4.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "DA2": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "DA4": {
+     "A": 1,
+     "G": 1.5,
+     "C": 1.25
+    },
+    "DA5": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.445,
+     "RF": 95.83333333333333,
+     "topGaps": [
+      "SD2"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SD3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 3.265,
+     "RF": 91.66666666666666,
+     "topGaps": [
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "TS2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.025,
+     "RF": 92.5,
+     "topGaps": [
+      "SA2",
+      "SA5"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "DA",
+     "S": 3.0625,
+     "RF": 91.25,
+     "topGaps": [
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 1.25,
+       "deficit": 1.75,
+       "weightedGap": 0.2625
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    }
+   ]
+  },
+  "T12": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.25,
+     "C": 2.625
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.3333333333333335,
+     "C": 3.166666666666667
+    },
+    "SD3": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "TS2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 3,
+     "G": 3.5,
+     "C": 3.25
+    },
+    "TS5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SA2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": 1.5,
+     "C": 2.25
+    },
+    "DA2": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "DA3": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "DA4": {
+     "A": 1,
+     "G": 2.5,
+     "C": 1.75
+    },
+    "DA5": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.066666666666667,
+     "RF": 92.91666666666666,
+     "topGaps": [
+      "SD1",
+      "SD5"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.625,
+       "deficit": 0.375,
+       "weightedGap": 0.11249999999999999
+      },
+      {
+       "code": "SD2",
+       "C": 3.166666666666667,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.4775,
+     "RF": 77.66666666666667,
+     "topGaps": [
+      "TS3",
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "TS4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 1,
+       "deficit": 3,
+       "weightedGap": 0.36
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.3499999999999996,
+     "RF": 83.33333333333333,
+     "topGaps": [
+      "SA1",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.3
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.4375000000000004,
+     "RF": 85.0,
+     "topGaps": [
+      "DA1",
+      "DA4"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.26249999999999996
+      },
+      {
+       "code": "DA2",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 2.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.1875
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    }
+   ]
+  },
+  "T13": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": 2.6666666666666665,
+     "C": 3.333333333333333
+    },
+    "SD2": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS1": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "TS2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 5,
+     "G": 4.0,
+     "C": 4.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 1,
+     "G": 2.0,
+     "C": 1.5
+    },
+    "DA3": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "DA5": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.165,
+     "RF": 94.16666666666667,
+     "topGaps": [
+      "SD5",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.333333333333333,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SD6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.94,
+     "RF": 83.33333333333333,
+     "topGaps": [
+      "TS3",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "TS4",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.8499999999999996,
+     "RF": 93.33333333333333,
+     "topGaps": [
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.3,
+     "RF": 81.66666666666667,
+     "topGaps": [
+      "DA2",
+      "DA1"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.175
+      },
+      {
+       "code": "DA2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.375
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T14": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 2.75,
+     "C": 3.875
+    },
+    "SD2": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD3": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD6": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS1": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA2": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "DA3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA4": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.5075,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.875,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.65,
+     "RF": 81.66666666666667,
+     "topGaps": [
+      "TS2",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "TS2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.30000000000000004
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.9000000000000004,
+     "RF": 88.33333333333333,
+     "topGaps": [
+      "SA5",
+      "SA1"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.15
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.4,
+     "RF": 75.83333333333333,
+     "topGaps": [
+      "DA2",
+      "DA1"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.35
+      },
+      {
+       "code": "DA2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.375
+      },
+      {
+       "code": "DA3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T15": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 2.3333333333333335,
+     "C": 2.166666666666667
+    },
+    "SD2": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "SD3": {
+     "A": 4,
+     "G": 1.5,
+     "C": 2.75
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD6": {
+     "A": 1,
+     "G": 2.0,
+     "C": 1.5
+    },
+    "TS1": {
+     "A": 1,
+     "G": 4.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": 2.5,
+     "C": 3.25
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "SA2": {
+     "A": 3,
+     "G": 1.5,
+     "C": 2.25
+    },
+    "SA3": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "DA2": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "DA3": {
+     "A": 5,
+     "G": 4.0,
+     "C": 4.5
+    },
+    "DA4": {
+     "A": 2,
+     "G": 4.5,
+     "C": 3.25
+    },
+    "DA5": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.0225,
+     "RF": 73.41666666666666,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD5"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.166666666666667,
+       "deficit": 0.833333333333333,
+       "weightedGap": 0.2499999999999999
+      },
+      {
+       "code": "SD2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "SD3",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.0375
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SD6",
+       "C": 1.5,
+       "deficit": 0.5,
+       "weightedGap": 0.04
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.7525,
+     "RF": 82.5,
+     "topGaps": [
+      "TS2",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.125
+      },
+      {
+       "code": "TS2",
+       "C": 1.0,
+       "deficit": 2.0,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.1875,
+     "RF": 74.58333333333333,
+     "topGaps": [
+      "SA1",
+      "SA5",
+      "SA2"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.375
+      },
+      {
+       "code": "SA2",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.1875
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 3.0374999999999996,
+     "RF": 89.58333333333334,
+     "topGaps": [
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.3125
+      },
+      {
+       "code": "DA3",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T16": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": 3.75,
+     "C": 3.375
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "TS1": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS2": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA1": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "SA2": {
+     "A": 4,
+     "G": 1.5,
+     "C": 2.75
+    },
+    "SA3": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "SA4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "DA5": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0275,
+     "RF": 92.5,
+     "topGaps": [
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.375,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.22499999999999998
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.515,
+     "RF": 76.5,
+     "topGaps": [
+      "TS1",
+      "TS5",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "TS2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.075
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 2,
+       "weightedGap": 0.24
+      },
+      {
+       "code": "TS6",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0125,
+     "RF": 87.91666666666667,
+     "topGaps": [
+      "SA3",
+      "SA5",
+      "SA2"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.0625
+      },
+      {
+       "code": "SA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.025,
+     "RF": 68.33333333333333,
+     "topGaps": [
+      "DA1",
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 1.0,
+       "deficit": 2.0,
+       "weightedGap": 0.7
+      },
+      {
+       "code": "DA2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  }
+ },
+ "provisional": {
+  "T01": {
+   "composites": {
+    "SD1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD6": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS6": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA2": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA4": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 0.9999999999999999,
+     "RF": 33.333333333333336,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD6",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 0.9999999999999999,
+     "RF": 33.333333333333336,
+     "topGaps": [
+      "TS1",
+      "TS2",
+      "TS3"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS6",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 1.0,
+     "RF": 33.33333333333333,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "SA2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "SA3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "SA4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 1.0,
+     "RF": 33.33333333333333,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA3"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA2",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA4",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T02": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD6": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS3": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "TS4": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "TS5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "TS6": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "SA4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA2": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA4": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    },
+    "DA5": {
+     "A": 5,
+     "G": 5.0,
+     "C": 5.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 4.999999999999999,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 4.999999999999999,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 5.0,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 5.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T03": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "TS",
+     "S": 3.0,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0000000000000004,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    },
+    {
+     "pathway": "DA",
+     "S": 3.0000000000000004,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.5
+    }
+   ]
+  },
+  "T04": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 3.5,
+     "C": 4.25
+    },
+    "SD2": {
+     "A": 4,
+     "G": 3.3333333333333335,
+     "C": 3.666666666666667
+    },
+    "SD3": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "TS1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA2": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "SA3": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.6527777777777777,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 4.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.666666666666667,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.4583333333333335,
+     "RF": 81.94444444444444,
+     "topGaps": [
+      "TS4",
+      "TS6",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.20833333333333331
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.3,
+     "RF": 93.33333333333333,
+     "topGaps": [
+      "SA4"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.4,
+     "RF": 80.0,
+     "topGaps": [
+      "DA3",
+      "DA4",
+      "DA5"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T05": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "SD2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA1": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "DA4": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "DA5": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.083333333333333,
+     "RF": 91.66666666666667,
+     "topGaps": [
+      "SD2",
+      "SD3",
+      "SD6"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.9166666666666665,
+     "RF": 86.1111111111111,
+     "topGaps": [
+      "TS5",
+      "TS1",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0999999999999996,
+     "RF": 89.99999999999999,
+     "topGaps": [
+      "SA1",
+      "SA2",
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.2,
+     "RF": 73.33333333333334,
+     "topGaps": [
+      "DA3",
+      "DA1",
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA3",
+       "C": 1.0,
+       "deficit": 2.0,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA5",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T06": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD2": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS1": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS2": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA2": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA2": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.9999999999999996,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.5
+    },
+    {
+     "pathway": "TS",
+     "S": 3.9999999999999996,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.5
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0000000000000004,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.0,
+     "RF": 66.66666666666666,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA3"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA2",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T07": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.5,
+     "C": 2.75
+    },
+    "SD2": {
+     "A": 2,
+     "G": 1.6666666666666667,
+     "C": 1.8333333333333335
+    },
+    "SD3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "SA2": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "SA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.5,
+     "C": 2.25
+    },
+    "DA5": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.2638888888888884,
+     "RF": 75.46296296296295,
+     "topGaps": [
+      "SD2",
+      "SD4",
+      "SD5"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.041666666666666664
+      },
+      {
+       "code": "SD2",
+       "C": 1.8333333333333335,
+       "deficit": 1.1666666666666665,
+       "weightedGap": 0.19444444444444442
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.333333333333333,
+     "RF": 77.77777777777779,
+     "topGaps": [
+      "TS3",
+      "TS5",
+      "TS6"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.1999999999999997,
+     "RF": 73.33333333333334,
+     "topGaps": [
+      "SA4",
+      "SA5",
+      "SA1"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.15000000000000002
+      },
+      {
+       "code": "SA2",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.15000000000000002
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.6500000000000004,
+     "RF": 88.33333333333336,
+     "topGaps": [
+      "DA4",
+      "DA1",
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.15000000000000002
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T08": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD6": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "TS5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SA4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA4": {
+     "A": 1,
+     "G": 5.0,
+     "C": 3.0
+    },
+    "DA5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "TS",
+     "S": 3.0,
+     "RF": 99.99999999999999,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0000000000000004,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 3.6000000000000005,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T09": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA3": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA4": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "DA5": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.333333333333333,
+     "RF": 77.77777777777777,
+     "topGaps": [
+      "SD4",
+      "SD5",
+      "SD1"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.2499999999999996,
+     "RF": 75.0,
+     "topGaps": [
+      "TS3",
+      "TS5",
+      "TS6"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.3,
+     "RF": 76.66666666666666,
+     "topGaps": [
+      "SA4",
+      "SA5",
+      "SA1"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.5,
+     "RF": 83.33333333333334,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA3"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA5",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T10": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 2,
+     "G": 5.0,
+     "C": 3.5
+    },
+    "TS1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 5,
+     "G": 4.5,
+     "C": 4.75
+    },
+    "SA2": {
+     "A": 5,
+     "G": 4.5,
+     "C": 4.75
+    },
+    "SA3": {
+     "A": 4,
+     "G": 5.0,
+     "C": 4.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA2": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA5": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.25,
+     "RF": 72.22222222222221,
+     "topGaps": [
+      "SD1",
+      "SD2",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD6",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 1.9999999999999998,
+     "RF": 66.66666666666667,
+     "topGaps": [
+      "TS1",
+      "TS2",
+      "TS3"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 3.5
+    },
+    {
+     "pathway": "SA",
+     "S": 4.6000000000000005,
+     "RF": 100.0,
+     "topGaps": [],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.75,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 4.75,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.0,
+     "RF": 66.66666666666666,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA3"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA4",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 3.5
+    }
+   ]
+  },
+  "T11": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": 2.5,
+     "C": 3.25
+    },
+    "SD2": {
+     "A": 2,
+     "G": 3.0,
+     "C": 2.5
+    },
+    "SD3": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "TS1": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA2": {
+     "A": 1,
+     "G": 4.0,
+     "C": 2.5
+    },
+    "SA3": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "DA2": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "DA3": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "DA4": {
+     "A": 1,
+     "G": 1.5,
+     "C": 1.25
+    },
+    "DA5": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.708333333333333,
+     "RF": 97.22222222222221,
+     "topGaps": [
+      "SD2"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 3.25,
+     "RF": 88.88888888888889,
+     "topGaps": [
+      "TS1",
+      "TS6"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.8,
+     "RF": 83.33333333333333,
+     "topGaps": [
+      "SA4",
+      "SA5",
+      "SA2"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.75,
+     "RF": 81.66666666666667,
+     "topGaps": [
+      "DA4",
+      "DA5"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 1.25,
+       "deficit": 1.75,
+       "weightedGap": 0.35000000000000003
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T12": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 3.25,
+     "C": 2.625
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.3333333333333335,
+     "C": 3.166666666666667
+    },
+    "SD3": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS1": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "TS2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 3,
+     "G": 3.5,
+     "C": 3.25
+    },
+    "TS5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SA2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "DA1": {
+     "A": 3,
+     "G": 1.5,
+     "C": 2.25
+    },
+    "DA2": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "DA3": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "DA4": {
+     "A": 1,
+     "G": 2.5,
+     "C": 1.75
+    },
+    "DA5": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.0902777777777777,
+     "RF": 89.58333333333333,
+     "topGaps": [
+      "SD5",
+      "SD6",
+      "SD1"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.625,
+       "deficit": 0.375,
+       "weightedGap": 0.0625
+      },
+      {
+       "code": "SD2",
+       "C": 3.166666666666667,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD6",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.541666666666667,
+     "RF": 77.77777777777777,
+     "topGaps": [
+      "TS3",
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.4,
+     "RF": 80.0,
+     "topGaps": [
+      "SA1",
+      "SA3",
+      "SA4"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.35,
+     "RF": 76.66666666666667,
+     "topGaps": [
+      "DA4",
+      "DA5",
+      "DA1"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.15000000000000002
+      },
+      {
+       "code": "DA2",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA4",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "DA5",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T13": {
+   "composites": {
+    "SD1": {
+     "A": 4,
+     "G": 2.6666666666666665,
+     "C": 3.333333333333333
+    },
+    "SD2": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "SD4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD6": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS1": {
+     "A": 5,
+     "G": 3.0,
+     "C": 4.0
+    },
+    "TS2": {
+     "A": 4,
+     "G": 1.0,
+     "C": 2.5
+    },
+    "TS3": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "TS4": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 5,
+     "G": 4.0,
+     "C": 4.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 4.0,
+     "C": 4.0
+    },
+    "SA3": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "DA1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "DA2": {
+     "A": 1,
+     "G": 2.0,
+     "C": 1.5
+    },
+    "DA3": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "DA5": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.138888888888889,
+     "RF": 91.66666666666666,
+     "topGaps": [
+      "SD5",
+      "SD3"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.333333333333333,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "SD4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD6",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.9166666666666665,
+     "RF": 80.55555555555556,
+     "topGaps": [
+      "TS3",
+      "TS6",
+      "TS2"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS2",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS4",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.9000000000000004,
+     "RF": 93.33333333333333,
+     "topGaps": [
+      "SA3"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 4.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.4000000000000004,
+     "RF": 80.0,
+     "topGaps": [
+      "DA2",
+      "DA3",
+      "DA1"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "DA2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.30000000000000004
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T14": {
+   "composites": {
+    "SD1": {
+     "A": 5,
+     "G": 2.75,
+     "C": 3.875
+    },
+    "SD2": {
+     "A": 4,
+     "G": 3.0,
+     "C": 3.5
+    },
+    "SD3": {
+     "A": 5,
+     "G": 1.0,
+     "C": 3.0
+    },
+    "SD4": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "SD5": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SD6": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "TS1": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "TS2": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA1": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "SA2": {
+     "A": 4,
+     "G": 2.0,
+     "C": 3.0
+    },
+    "SA3": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA2": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "DA3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "DA4": {
+     "A": 3,
+     "G": 4.0,
+     "C": 3.5
+    },
+    "DA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 3.3958333333333335,
+     "RF": 94.44444444444444,
+     "topGaps": [
+      "SD6"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.875,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD4",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.9166666666666665,
+     "RF": 86.1111111111111,
+     "topGaps": [
+      "TS2",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.8000000000000007,
+     "RF": 83.33333333333333,
+     "topGaps": [
+      "SA5",
+      "SA1"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.1
+      },
+      {
+       "code": "SA2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.6,
+     "RF": 76.66666666666666,
+     "topGaps": [
+      "DA2",
+      "DA1",
+      "DA5"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA2",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.30000000000000004
+      },
+      {
+       "code": "DA3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  },
+  "T15": {
+   "composites": {
+    "SD1": {
+     "A": 2,
+     "G": 2.3333333333333335,
+     "C": 2.166666666666667
+    },
+    "SD2": {
+     "A": 1,
+     "G": 3.0,
+     "C": 2.0
+    },
+    "SD3": {
+     "A": 4,
+     "G": 1.5,
+     "C": 2.75
+    },
+    "SD4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SD5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "SD6": {
+     "A": 1,
+     "G": 2.0,
+     "C": 1.5
+    },
+    "TS1": {
+     "A": 1,
+     "G": 4.0,
+     "C": 2.5
+    },
+    "TS2": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "TS3": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS4": {
+     "A": 4,
+     "G": 2.5,
+     "C": 3.25
+    },
+    "TS5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "TS6": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA1": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "SA2": {
+     "A": 3,
+     "G": 1.5,
+     "C": 2.25
+    },
+    "SA3": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "SA4": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "SA5": {
+     "A": 1,
+     "G": null,
+     "C": 1
+    },
+    "DA1": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "DA2": {
+     "A": 2,
+     "G": 1.5,
+     "C": 1.75
+    },
+    "DA3": {
+     "A": 5,
+     "G": 4.0,
+     "C": 4.5
+    },
+    "DA4": {
+     "A": 2,
+     "G": 4.5,
+     "C": 3.25
+    },
+    "DA5": {
+     "A": 2,
+     "G": 4.0,
+     "C": 3.0
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 1.9027777777777777,
+     "RF": 63.42592592592593,
+     "topGaps": [
+      "SD5",
+      "SD6",
+      "SD2"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 2.166666666666667,
+       "deficit": 0.833333333333333,
+       "weightedGap": 0.13888888888888884
+      },
+      {
+       "code": "SD2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD3",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.041666666666666664
+      },
+      {
+       "code": "SD4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "SD5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "SD6",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.25
+      }
+     ],
+     "rank": 4.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.7916666666666665,
+     "RF": 80.55555555555556,
+     "topGaps": [
+      "TS2",
+      "TS6",
+      "TS1"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS2",
+       "C": 1.0,
+       "deficit": 2.0,
+       "weightedGap": 0.3333333333333333
+      },
+      {
+       "code": "TS3",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS6",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "SA",
+     "S": 2.1,
+     "RF": 66.66666666666667,
+     "topGaps": [
+      "SA5",
+      "SA1",
+      "SA4"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "SA2",
+       "C": 2.25,
+       "deficit": 0.75,
+       "weightedGap": 0.15000000000000002
+      },
+      {
+       "code": "SA3",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA4",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA5",
+       "C": 1,
+       "deficit": 2,
+       "weightedGap": 0.4
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "DA",
+     "S": 3.15,
+     "RF": 91.66666666666667,
+     "topGaps": [
+      "DA2"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA2",
+       "C": 1.75,
+       "deficit": 1.25,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "DA3",
+       "C": 4.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA4",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 1.0
+    }
+   ]
+  },
+  "T16": {
+   "composites": {
+    "SD1": {
+     "A": 3,
+     "G": 3.75,
+     "C": 3.375
+    },
+    "SD2": {
+     "A": 3,
+     "G": 3.0,
+     "C": 3.0
+    },
+    "SD3": {
+     "A": 2,
+     "G": 1.0,
+     "C": 1.5
+    },
+    "SD4": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD5": {
+     "A": 4,
+     "G": null,
+     "C": 4
+    },
+    "SD6": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "TS1": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS2": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "TS3": {
+     "A": 3,
+     "G": null,
+     "C": 3
+    },
+    "TS4": {
+     "A": 3,
+     "G": 2.0,
+     "C": 2.5
+    },
+    "TS5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "TS6": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA1": {
+     "A": 5,
+     "G": 1.5,
+     "C": 3.25
+    },
+    "SA2": {
+     "A": 4,
+     "G": 1.5,
+     "C": 2.75
+    },
+    "SA3": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "SA4": {
+     "A": 5,
+     "G": null,
+     "C": 5
+    },
+    "SA5": {
+     "A": 2,
+     "G": null,
+     "C": 2
+    },
+    "DA1": {
+     "A": 1,
+     "G": 1.0,
+     "C": 1.0
+    },
+    "DA2": {
+     "A": 3,
+     "G": 1.0,
+     "C": 2.0
+    },
+    "DA3": {
+     "A": 2,
+     "G": 2.0,
+     "C": 2.0
+    },
+    "DA4": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    },
+    "DA5": {
+     "A": 5,
+     "G": 2.0,
+     "C": 3.5
+    }
+   },
+   "pathways": [
+    {
+     "pathway": "SD",
+     "S": 2.9791666666666665,
+     "RF": 86.1111111111111,
+     "topGaps": [
+      "SD3",
+      "SD6"
+     ],
+     "competencies": [
+      {
+       "code": "SD1",
+       "C": 3.375,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD2",
+       "C": 3.0,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD3",
+       "C": 1.5,
+       "deficit": 1.5,
+       "weightedGap": 0.25
+      },
+      {
+       "code": "SD4",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD5",
+       "C": 4,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SD6",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      }
+     ],
+     "rank": 2.0
+    },
+    {
+     "pathway": "TS",
+     "S": 2.7499999999999996,
+     "RF": 80.55555555555554,
+     "topGaps": [
+      "TS1",
+      "TS2",
+      "TS5"
+     ],
+     "competencies": [
+      {
+       "code": "TS1",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS3",
+       "C": 3,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "TS4",
+       "C": 2.5,
+       "deficit": 0.5,
+       "weightedGap": 0.08333333333333333
+      },
+      {
+       "code": "TS5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.16666666666666666
+      },
+      {
+       "code": "TS6",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 3.0
+    },
+    {
+     "pathway": "SA",
+     "S": 3.0,
+     "RF": 85.00000000000001,
+     "topGaps": [
+      "SA3",
+      "SA5",
+      "SA2"
+     ],
+     "competencies": [
+      {
+       "code": "SA1",
+       "C": 3.25,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA2",
+       "C": 2.75,
+       "deficit": 0.25,
+       "weightedGap": 0.05
+      },
+      {
+       "code": "SA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "SA4",
+       "C": 5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "SA5",
+       "C": 2,
+       "deficit": 1,
+       "weightedGap": 0.2
+      }
+     ],
+     "rank": 1.0
+    },
+    {
+     "pathway": "DA",
+     "S": 2.4000000000000004,
+     "RF": 73.33333333333334,
+     "topGaps": [
+      "DA1",
+      "DA2",
+      "DA3"
+     ],
+     "competencies": [
+      {
+       "code": "DA1",
+       "C": 1.0,
+       "deficit": 2.0,
+       "weightedGap": 0.4
+      },
+      {
+       "code": "DA2",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA3",
+       "C": 2.0,
+       "deficit": 1.0,
+       "weightedGap": 0.2
+      },
+      {
+       "code": "DA4",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      },
+      {
+       "code": "DA5",
+       "C": 3.5,
+       "deficit": 0.0,
+       "weightedGap": 0.0
+      }
+     ],
+     "rank": 4.0
+    }
+   ]
+  }
+ }
+}
