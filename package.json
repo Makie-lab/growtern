@@ -8,13 +8,25 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --tsconfig tsconfig.json --test \"tests/*.test.ts\""
+    "test": "tsx --tsconfig tsconfig.json --test \"tests/*.test.ts\"",
+    "test:mssql": "tsx --tsconfig tsconfig.json scripts/test-mssql.ts",
+    "setup:env": "tsx --tsconfig tsconfig.json scripts/setup-env.ts",
+    "db:setup": "tsx --tsconfig tsconfig.json scripts/db-setup.ts",
+    "study:check": "tsx --tsconfig tsconfig.json scripts/study-check.ts",
+    "model:build": "tsx --tsconfig tsconfig.json scripts/model-build.ts",
+    "study:export": "tsx --tsconfig tsconfig.json scripts/study-export.ts",
+    "study:cards": "tsx --tsconfig tsconfig.json scripts/study-cards.ts",
+    "study:purge": "tsx --tsconfig tsconfig.json scripts/study-purge.ts",
+    "account:reset-password": "tsx --tsconfig tsconfig.json scripts/account-reset-password.ts",
+    "test:http": "tsx --tsconfig tsconfig.json --test --test-reporter=spec tests/http/privacy.test.ts"
   },
   "dependencies": {
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/inter": "5.3.0",
     "clsx": "2.1.1",
     "lucide-react": "1.24.0",
     "mssql": "^12.8.3",
-    "next": "16.2.10",
+    "next": "16.4.6",
     "pg": "^8.23.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -29,9 +41,12 @@
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
     "eslint": "9.29.0",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "4.1.10",
     "tsx": "^4.23.15",
     "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

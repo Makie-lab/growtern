@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap");
+/* Inter and Instrument Serif are self-hosted (see src/app/layout.tsx). */
 @import "tailwindcss";
 
 @theme inline {

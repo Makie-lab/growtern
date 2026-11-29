@@ -5,3 +5,7 @@ node_modules
 *.tsbuildinfo
 !.env.example
 .data
+# Research files that must never be committed (personal data, employer names)
+exports/
+private/
+release/
