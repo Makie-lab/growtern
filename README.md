@@ -1,121 +1,118 @@
-# GrowTern
+# GrowTern: research-alignment branch
 
-Career growth platform for students, graduates and employees in the Philippines: free resources, a **200-item AHP-weighted competency assessment**, career path identification, and Philippines-based experts.
+This branch aligns GrowTern with the study *Web-Based Career Pathway Recommendation for BSIT Graduating Students and Fresh Graduates of PUP Quezon City Using AHP-Weighted Competency Matching* (Chapters 1 to 3; Appendices D, E and F).
 
-**Stack:** Next.js (App Router) · Tailwind CSS · React Flow · lucide-react
+- Respondents answer **Questionnaire A** (Appendix D): consent, Parts I to IV, their results, then Part V.
+- The system ranks four pathways (Software Development, Technical Support, Systems Analysis, Data) with AHP weights built from entry-level job postings, shows the requirement fit and the largest competency gaps, and links two to three free resources to each gap.
+- Accounts are private: only the owner can open their answers and results.
+- Locally the data are stored in **Microsoft SQL Server**; when the study is hosted (not yet approved), in **Supabase PostgreSQL**.
 
-It runs **entirely on your computer with no API keys**. Accounts, the database, email and report storage are simple placeholders (see [Placeholders](#placeholders)).
+The `main` branch keeps the original website (the 200-item knowledge test, the 12-career ranking and the experts page). The free-resources website (`/explore`, `/category/*`) is the same on both branches.
 
-## Run it locally
+**Status:** ready for the pilot test on a local machine, with a *provisional* weight model (equal weights, required level 3). The main data collection needs the coded job postings, the final model and the checked learning resources (see [Before the main data collection](#before-the-main-data-collection)).
 
-Requires Node.js 20 or newer.
+## Run it on your computer
+
+You need Node.js 22 or newer and SQL Server 2022 or 2025 Express. Step-by-step instructions for Windows and Mac are in **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**.
 
 ```bash
-git clone https://github.com/Makie-lab/growtern.git
-cd growtern
-npm install
-npm run dev
+npm ci
+npm run setup:env        # creates .env with a new encryption key; then put the SQL Server sa password in .env
+npm run db:setup         # creates the database, the tables and the app's own login
+npm run build
+npm start                # http://localhost:3000 (this computer only)
 ```
 
-Open http://localhost:3000, click **Create personal account** in the sidebar, then go to **Assessment**.
+`npm run study:check` lists anything that blocks the current study phase.
 
-## Features
+## What respondents see
 
-The app opens on a feature hub with a sidebar (desktop) or bottom tabs (mobile).
-
-| Feature | Where |
+| Page | What it does |
 | --- | --- |
-| Feature hub: what the system does, pathway tests, experts, your career path | `/` |
-| 200-item assessment: 4 pathways × 50 items. Test setup → test form (all questions of a part on one page) → submit check | `/assessment`, `/assessment/take` |
-| Test results: % correct, correct / incorrect / skipped, retake, question feedback | `/assessment/result/[id]` |
-| AHP-weighted competency: matrices, weights, consistency check | `/career-path#ahp`, result page |
-| Career path identification and ranking of all 12 careers | `/career-path` |
-| 2 Philippines-based experts per pathway, consultation requests | `/experts` |
-| Personal account: profile, test history, expert requests | `/sign-up`, `/sign-in`, `/dashboard` |
-| Printable HTML report | `/reports/[id]` |
-| Free resources (the original landing page) | `/explore` |
+| `/` | Home: what the questionnaire is, the four pathways, your current status |
+| `/sign-up`, `/sign-in` | Account with full name, e-mail and password (at least 8 characters) |
+| `/assessment` | Questionnaire A overview and your progress |
+| `/assessment/take` | Consent and Parts I to IV. Every step is saved under your account, so you can stop and continue later |
+| `/assessment/result` | Readiness ranking, match score S<sub>p</sub>, requirement fit RF<sub>p</sub>, the three largest gaps per pathway with free resources |
+| `/assessment/usability` | Part V (SUS and item 11), open only after the results were shown |
+| `/reports/result` | Printable report of your own results (no name or e-mail on it) |
+| `/career-path` | Readiness ranking and the stored AHP model of each pathway |
+| `/dashboard` | Progress, name, password, sign-out, download your data, withdraw, delete your account |
+| `/explore` | Free resources website (unchanged) |
 
-### Pathways and competencies
+## Study settings (`.env`)
 
-Each pathway has 5 competencies × 10 items (difficulty 1–3).
+Restart the app after changing them.
 
-| Pathway | Competencies | Careers ranked |
+| Setting | Values | Meaning |
 | --- | --- | --- |
-| Data Analytics | Statistics · SQL · Data wrangling · Visualization/BI · Business analysis | Data Analyst, BI Analyst, Junior Data Scientist |
-| Software Development | Programming · DS&A · Web · Engineering practices · Databases & APIs | Front-end, Back-end, Full-stack Developer |
-| Networking | Fundamentals · IP/Subnetting · Routing & switching · Services & wireless · Troubleshooting | Network Engineer, Network Administrator, NOC Technician |
-| Cybersecurity | Principles & governance · Threats · Network security · Crypto & identity · SecOps/IR | SOC Analyst, Penetration Tester, GRC Analyst |
+| `STUDY_MODE` | `on` (default), `off` | `on` hides the Experts page and its links during the study; `/experts` answers "not found". Nothing is deleted. |
+| `STUDY_PHASE` | `pilot` (default), `main` | `pilot` shows the pilot consent and tags records "pilot". `main` needs the final model. |
+| `WITHDRAWAL_OPEN` | `yes` (default), `no` | Set `no` when data analysis starts; respondents can then no longer delete their answers themselves. |
+| `COOKIE_SECURE` | `auto` (default), `yes`, `no` | `auto` marks the session cookie Secure when the site is served over HTTPS. |
+| `DB_PROVIDER` | `mssql` (default), `postgres` | SQL Server locally; PostgreSQL / Supabase only when hosted. |
 
-### How the AHP scoring works
+## Researcher commands
 
-1. **Competency score**: difficulty-weighted percentage correct per competency (`src/lib/scoring.ts`).
-2. **Competency weights**: each pathway has a Saaty 1–9 pairwise comparison matrix. Its principal eigenvector gives the weights, and the consistency ratio is checked: CR = CI / RI < 0.10 (`src/lib/ahp.ts`).
-3. **Pathway AHP score** = Σ weightᵢ × competency scoreᵢ.
-4. **Career fit**: every career has its own pairwise matrix over the same competencies. Fit = Σ career weightᵢ × competency scoreᵢ.
-5. **Identified career path**: the highest-fitting career across every pathway taken, with confidence based on the gap to the runner-up. The dashboard combines the latest result from each pathway.
+| Command | Use |
+| --- | --- |
+| `npm run setup:env` | Create `.env` with a new `DATA_ENCRYPTION_KEY` and app password. Never overwrites a value. |
+| `npm run db:setup` | Create or update the database (safe to run again). |
+| `npm run study:check` | Pre-flight check before the pilot or the main collection. |
+| `npm run model:build -- --postings <folder> --levels <file> [--kappa <file>]` | Build the posting-based model (`src/data/study/model.json`). Templates: `docs/templates/`. Then `npm run build` and restart. |
+| `npm run study:export [-- --pilot-only \| --include-pilot \| --include-incomplete]` | Pseudonymized CSV for analysis in `exports/`; `key.csv` (UUID to name and e-mail) is written apart. |
+| `npm run study:cards -- --seed <n>` | Profile cards for Questionnaire C (Appendix F) from consenting, complete responses. |
+| `npm run study:purge -- --pilot [--with-accounts]` | Delete the pilot data before the main collection. |
+| `npm run study:purge -- --all` | End of the study: delete every response and account. |
+| `npm run account:reset-password -- <e-mail>` | Temporary password for a respondent who forgot theirs (confirm their identity first). |
 
-You can tune the judgements in `src/data/assessment/pathways.ts`. Every matrix currently has CR ≤ 0.017.
+The full researcher workflow is in [docs/RESEARCHER_GUIDE.md](docs/RESEARCHER_GUIDE.md).
 
-## Placeholders
+## Privacy and security design
 
-| Feature | Placeholder used now | Replace later with |
-| --- | --- | --- |
-| Accounts | Name + email sign-in, no password, cookie session (`src/lib/account.ts`, `src/app/api/auth/session/`) | Clerk |
-| Database | JSON file at `.data/growtern.json` (`src/lib/db.ts`) | PostgreSQL (`db/schema.sql` has the matching tables) |
-| Email | Printed in the terminal and saved to `outbox` in the data file (`src/lib/email.ts`) | Resend |
-| Report storage | Built on request at `/reports/[id]` (`src/lib/report.ts`) | Vercel Blob |
+- **Accounts:** passwords hashed with scrypt; 5 wrong passwords lock the account for 15 minutes; a wrong e-mail and a wrong password give the same message.
+- **Sessions:** a random 256-bit token in an `HttpOnly`, `SameSite=Lax` cookie (Secure over HTTPS), valid for 7 days; the database keeps only its SHA-256 hash. Sign-out ends it on the server.
+- **Owner-only access:** no page or API takes a result ID. Every request reads the signed-in account and loads only that account's response.
+- **Storage:** account details (`accounts`) are kept apart from the answers (`responses`, keyed by a random UUID); `respondent_links` is the only link. Answers and results are encrypted in the app with AES-256-GCM, bound to the UUID. The key is in `.env`, never in the database. The app's SQL Server login can read and write the study tables and cannot change them.
+- **Requests:** an Origin check on every request that changes data, JSON only, rate limits, security headers (CSP, frame blocking). Fonts are self-hosted; no third-party scripts.
+- **Study mode** keeps field experts and respondents apart: no consultation requests during the study, and no e-mails are sent.
 
-Delete the `.data/` folder to reset all local data. These placeholders are for local use only: there are no passwords, and hosted (serverless) platforms can't write the data file.
+## Tests
 
-> **Expert profiles are samples.** The 8 entries in `src/data/experts.ts` use placeholder names and `example.com` emails, and they show a "Sample profile" badge. Replace them with real experts in the Philippines who have agreed to be listed, and set `verified: true`.
+```bash
+npm test             # scoring engine (41 checks against an independent Python reference), AHP, encryption, workflow on embedded PostgreSQL
+npm run test:mssql   # the same workflow and privacy tests on the SQL Server in .env (temporary database)
+npm run test:http    # with the app running: owner-only access, CSRF, cookies and encryption at rest over HTTP
+npm run typecheck && npm run lint && npm run build
+```
+
+## Before the main data collection
+
+1. Code the job postings (no employer names in this public repository), assign L<sub>fw</sub>, run the inter-coder check, and run `npm run model:build`.
+2. Check every learning resource and fill in `checkedOn` in `src/data/study/resources.ts`.
+3. `npm run study:purge -- --pilot`, set `STUDY_PHASE=main`, rebuild, restart, and run `npm run study:check` until nothing blocks.
+
+## Hosting (not done)
+
+Hosting needs the research team's approval first. When approved: a Supabase project with `database/postgres/001_schema.sql` and `002_supabase_security.sql` (`DB_PROVIDER=postgres npm run db:setup -- --supabase`), the app on a Node.js host over HTTPS, one sentence in Appendix D naming the providers that process the data, and e-mail verification and password reset by e-mail.
 
 ## Directory structure
 
 ```
-growtern/
-├── db/schema.sql                    # PostgreSQL tables for when you add a real database
-└── src/
-    ├── proxy.ts                     # Redirects signed-out users away from account pages
-    ├── app/
-    │   ├── layout.tsx
-    │   ├── sign-in/, sign-up/       # Placeholder sign-in / personal account creation
-    │   ├── reports/[id]/            # Printable competency report
-    │   ├── (app)/                   # Feature app: sidebar / bottom-tab shell
-    │   │   ├── page.tsx             # Feature hub (home)
-    │   │   ├── assessment/          # Test setup + previous test sessions
-    │   │   │   ├── take/            # Test form (answer keys stay server-side)
-    │   │   │   └── result/[id]/     # Results, AHP breakdown, career path, experts, feedback
-    │   │   ├── career-path/         # Identified career path + AHP matrices explained
-    │   │   ├── experts/             # 2 Philippines-based experts per pathway
-    │   │   └── dashboard/           # Personal profile, test history, expert requests
-    │   ├── (platform)/              # Original landing-page shell (Navbar + Footer)
-    │   │   ├── explore/             # Free resources landing page
-    │   │   └── category/[slug]/     # Free resources by category
-    │   └── api/
-    │       ├── auth/session/        # Placeholder sign-in / sign-out
-    │       ├── assessments/         # POST submit & score · GET history
-    │       ├── experts/requests/    # POST consultation request
-    │       └── profile/             # GET / PUT personal profile
-    ├── lib/
-    │   ├── ahp.ts                   # AHP: eigenvector weights, λmax, CI, CR
-    │   ├── scoring.ts               # Competency, pathway, career fit, career path
-    │   ├── careerProfile.ts         # Latest result per pathway → combined career path
-    │   ├── account.ts               # Placeholder auth
-    │   ├── db.ts                    # Placeholder database (JSON file)
-    │   ├── email.ts                 # Placeholder email (terminal + outbox)
-    │   └── report.ts                # Report HTML
-    ├── data/
-    │   ├── assessment/
-    │   │   ├── pathways.ts          # Pathways, competencies, AHP matrices, careers
-    │   │   ├── types.ts             # Question types and bank builder
-    │   │   ├── index.ts             # 200-item bank (server only)
-    │   │   └── questions/           # 50 items per pathway
-    │   ├── experts.ts               # Expert profiles
-    │   └── features.ts, roleComparison.ts, roleFlow.ts, userTypes.ts
-    └── components/
-        ├── app/AppShell.tsx         # Sidebar, mobile tabs, theme, account
-        ├── assessment/              # PathwayPicker, AssessmentRunner, AnswerReview, AhpMatrix, …
-        ├── experts/ExpertCard.tsx
-        ├── account/                 # AuthShell, LocalSignInForm, ProfileForm, useAccount
-        └── …                        # Landing page sections
+database/mssql/001_schema.sql        SQL Server tables (local)
+database/postgres/                   PostgreSQL / Supabase tables and row-level security
+docs/                                setup guide, researcher guide, research-alignment reports, CSV templates
+scripts/                             researcher commands (npm run …)
+src/proxy.ts                         sends signed-out visitors to sign-in
+src/app/(app)/                       home, Questionnaire A, results, Part V, career path, account
+src/app/(platform)/                  free-resources website (explore, categories)
+src/app/api/                         auth, account, questionnaire (owner-only)
+src/app/reports/result/              printable report of the owner's results
+src/data/study/                      Appendix D text, pathways, courses, model, resources
+src/lib/study/                       scoring engine, AHP, validation, workflow
+src/lib/auth/, src/lib/security/     accounts, sessions, encryption, password hashing
+src/lib/db/                          SQL Server and PostgreSQL drivers, every SQL statement
+tests/                               unit, workflow and HTTP tests
 ```
+
+The 8 expert profiles in `src/data/experts.ts` are samples. They are hidden while `STUDY_MODE=on`.

@@ -1,0 +1,21 @@
+# SQL Server 2025 Express for a Mac or Linux computer (Docker Desktop). See docs/LOCAL_SETUP.md.
+#   docker compose up -d      start it (the data stay in the volume growtern-sql)
+#   docker compose down       stop it (the data are kept)
+# The administrator password comes from MSSQL_ADMIN_PASSWORD in .env.
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: "${MSSQL_ADMIN_PASSWORD:?Set MSSQL_ADMIN_PASSWORD in .env first}"
+    ports:
+      # Reachable from this computer only.
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - growtern-sql:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  growtern-sql:

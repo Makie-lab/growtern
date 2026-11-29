@@ -1,0 +1,99 @@
+# Researcher guide
+
+How the research team runs the study with GrowTern, from the pilot test to the deletion of the data. Every command runs in the project folder. Set-up is in [LOCAL_SETUP.md](LOCAL_SETUP.md).
+
+## What is stored, and who can read it
+
+| Data | Where | Readable by |
+| --- | --- | --- |
+| Name, e-mail, password hash, sign-in times | table `accounts` | the researchers (database access) |
+| Session token hashes | table `sessions` | nobody can use them to sign in |
+| Consent flags, phase, status, timestamps, model version | table `responses`, in clear | the researchers |
+| Answers to Parts I to V and the computed results | table `responses`, encrypted (AES-256-GCM) | only with `DATA_ENCRYPTION_KEY` from `.env` |
+| Link from account to UUID | table `respondent_links` | the researchers |
+
+A respondent sees only their own data in the website. The researchers read individual responses only through the commands below.
+
+Keep `DATA_ENCRYPTION_KEY` in one safe place (for example a password manager), apart from database backups and exports.
+
+## 1. Before the pilot test
+
+1. `npm run study:check`: settings, model, resources and database. During the pilot, the provisional model and the unchecked resources are warnings, not blockers.
+2. Check `.env`: `STUDY_MODE=on`, `STUDY_PHASE=pilot`, `WITHDRAWAL_OPEN=yes`.
+3. Read the pilot consent wording in `src/data/study/consent.ts` (`PILOT_NOTICE`, `PILOT_CONSENT_BOXES`). It is a draft for the pilot testers, who cannot truthfully tick the eligibility box of Appendix D; confirm or change it with the adviser.
+
+## 2. Pilot test (Chapter 3, 3.4)
+
+- Each tester creates an account and answers Questionnaire A. Records are tagged `pilot`.
+- Completion time: `npm run study:export -- --pilot-only` writes `minutes_consent_to_submit` and `minutes_consent_to_part_v` for each tester.
+- Collect comments on the wording outside the system.
+- If the wording of Appendix D changes after the pilot, change the text in `src/data/study/` and, for the consent, raise `CONSENT_VERSION` in `consent.ts`, so every consent record shows which text was agreed to.
+
+## 3. After the pilot
+
+```bash
+npm run study:export -- --pilot-only      # keep for the pilot report
+npm run study:purge -- --pilot --with-accounts
+```
+
+`--with-accounts` also deletes the testers' accounts. The command asks you to type `DELETE PILOT`.
+
+## 4. The posting-based model (Sections 3.5 Phase 1, 3.6.1 to 3.6.5, 3.6.7)
+
+1. Copy the templates from `docs/templates/` to a folder that is **not** in Git, for example `private/` (already ignored). The repository is public: never commit postings with employer names.
+2. `postings/SD.csv`, `TS.csv`, `SA.csv`, `DA.csv`: one row per qualifying posting, the code of each competency (2 required, 1 preferred, 0 not listed) and, when the posting states a level, the level in the `<code>_level` column.
+3. `framework-levels.csv`: L<sub>fw</sub> of each of the 22 competencies, assigned before the postings were collected.
+4. `double-coded.csv` (optional): the 20 postings coded by two coders, for Cohen's kappa.
+5. Build:
+
+   ```bash
+   npm run model:build -- --postings private/postings --levels private/framework-levels.csv --kappa private/double-coded.csv --seed 20261129
+   ```
+
+   It prints F(i), the weights with their 95% bootstrap intervals, CR, L<sub>post</sub>, L<sub>fw</sub> and R for every competency, and kappa. Record the seed. Add `--dry-run` to see the result without writing it.
+6. The model is written to `src/data/study/model.json` (counts and weights only, no employer names). Run `npm run build`, restart the app, and commit `model.json`.
+
+After the main collection starts, the model must not change: the system refuses new submissions if `model.json` differs from the one the first main-phase respondents were scored with.
+
+## 5. Learning resources (3.5 Phase 1 Step 4)
+
+The 52 candidates in `src/data/study/resources.ts` were reachable on 29 November 2026, but they are not checked yet. For each one, open the link and keep it only if it is still open, free, and usable by Philippine 4th-year students and fresh graduates on the day you check it. Then set `checkedOn: "YYYY-MM-DD"`. Replace or remove the ones that fail, keeping two to three per competency. `npm run study:check` lists the unchecked ones; in the main phase they block the start.
+
+## 6. Main data collection
+
+1. `.env`: `STUDY_PHASE=main`. Then `npm run build` and restart.
+2. `npm run study:check` must end with "Nothing blocks the main phase".
+3. Forgotten passwords: confirm the person's identity outside the system, then `npm run account:reset-password -- person@example.com`. Give the temporary password to that person privately; they change it in **My account**.
+4. While `WITHDRAWAL_OPEN=yes`, respondents can withdraw and delete their answers themselves. When data analysis starts, set `WITHDRAWAL_OPEN=no` and restart. From then on, a respondent who deletes their account removes their name and e-mail, and the answers stay in the study data with no link to them.
+
+## 7. Export for analysis (3.5 Phase 3 Step 4)
+
+```bash
+npm run study:export
+```
+
+Written to `exports/<date-time>/` (ignored by Git):
+
+| File | Content |
+| --- | --- |
+| `responses.csv` | One row per submitted main-phase response, keyed by UUID: consent and timestamps, Parts I to V, S<sub>p</sub>, RF<sub>p</sub> and rank of each pathway, the recommendation, the SUS score and the straight-lining flag. No name or e-mail. |
+| `baselines.csv` | The same respondents scored with direct-rating weights, equal weights, self-ratings only, grades first, and grade weights 0.3 and 0.7. |
+| `key.csv` | UUID → name and e-mail. Personal data: keep it apart from the other files. |
+
+Ranks: 1 is best; tied pathways share the average rank (for example 1.5). Scores are given to 6 decimals, the precision at which ties are decided.
+
+## 8. Profile cards for Questionnaire C (Appendix F)
+
+```bash
+npm run study:cards -- --seed 20261205 --count 30 --min-per-group 10
+```
+
+It uses completed main-phase responses whose owners agreed to the expert review, draws at least 10 per respondent status with the seed, and codes the cards P01 to P30 in random order. `cards.csv` (code, status, course grades, self-ratings) goes to the field experts; `cards-key.csv` and `system-scores.csv` stay with the researchers, so the experts remain blind to the system's output. Record the seed.
+
+## 9. End of the study (Appendix D, "How long the data are kept")
+
+```bash
+npm run study:purge -- --all
+```
+
+It deletes every response and every account (type `DELETE ALL` to confirm). Then delete the `exports/` folder and every copy of `key.csv`, the database backups, and finally `DATA_ENCRYPTION_KEY` and its backup copies.
