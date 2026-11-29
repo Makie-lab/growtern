@@ -18,9 +18,9 @@ export default function AccountForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Only allow redirects back into this site.
+  // Only allow redirects back into this site ("//host" and "/\host" would leave it).
   const raw = params.get("redirect_url") ?? (mode === "sign-up" ? "/assessment" : "/");
-  const redirectTo = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+  const redirectTo = /^\/(?![/\\])/.test(raw) && !/[\u0000-\u001f]/.test(raw) ? raw : "/";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
