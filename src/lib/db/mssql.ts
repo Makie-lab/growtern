@@ -1,4 +1,5 @@
 import sql from "mssql";
+import { PLACEHOLDER_DATABASE, placeholderMode } from "@/lib/study/settings";
 import { UniqueViolationError, type Row, type SqlClient, type SqlExecutor, type SqlParams } from "./client";
 
 /**
@@ -7,6 +8,8 @@ import { UniqueViolationError, type Row, type SqlClient, type SqlExecutor, type 
  *   MSSQL_HOST (127.0.0.1)   MSSQL_PORT (1433)   MSSQL_DATABASE (growtern)
  *   MSSQL_USER (growtern_app)   MSSQL_PASSWORD
  *   MSSQL_ENCRYPT (yes)   MSSQL_TRUST_SERVER_CERTIFICATE (yes for a local server with its own certificate)
+ * In placeholder mode (PLACEHOLDER_MODE=on) the database is always growtern_placeholder,
+ * whatever MSSQL_DATABASE says, so made-up data never reach the study's database.
  */
 const flag = (v: string | undefined, fallback: boolean) =>
   v === undefined || v === "" ? fallback : ["1", "yes", "true", "on"].includes(v.toLowerCase());
@@ -25,7 +28,7 @@ export function mssqlSettingsFromEnv(env: NodeJS.ProcessEnv = process.env, admin
   return {
     host: env.MSSQL_HOST || "127.0.0.1",
     port: Number(env.MSSQL_PORT || 1433),
-    database: env.MSSQL_DATABASE || "growtern",
+    database: placeholderMode(env) ? PLACEHOLDER_DATABASE : env.MSSQL_DATABASE || "growtern",
     user: admin ? env.MSSQL_ADMIN_USER || "sa" : env.MSSQL_USER || "growtern_app",
     password: (admin ? env.MSSQL_ADMIN_PASSWORD : env.MSSQL_PASSWORD) || "",
     encrypt: flag(env.MSSQL_ENCRYPT, true),

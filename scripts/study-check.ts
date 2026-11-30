@@ -14,7 +14,7 @@ const lines: { level: Level; text: string }[] = [];
 const add = (level: Level, text: string) => lines.push({ level, text });
 
 async function main() {
-  const { studyMode, studyPhase, withdrawalOpen } = await import("@/lib/study/settings");
+  const { placeholderMode, studyMode, studyPhase, withdrawalOpen } = await import("@/lib/study/settings");
   const { studyModel, modelChecksum } = await import("@/data/study/model");
   const { learningResources } = await import("@/data/study/resources");
   const { COMPETENCY_CODES } = await import("@/data/study/pathways");
@@ -23,6 +23,7 @@ async function main() {
 
   const phase = studyPhase();
   console.log(`GrowTern study check, phase: ${phase.toUpperCase()}\n`);
+  if (placeholderMode()) add("warn", "PLACEHOLDER MODE: the placeholder database and the model from made-up postings. Nothing here is study data.");
 
   // Settings
   try {
@@ -38,8 +39,10 @@ async function main() {
 
   // Weight model
   add("ok", `Model ${studyModel.version} (${studyModel.kind}), checksum ${modelChecksum.slice(0, 12)}…`);
-  if (studyModel.kind !== "final") {
+  if (studyModel.kind === "provisional") {
     add(phase === "main" ? "block" : "warn", "The model is PROVISIONAL (equal weights, required level 3). Build the final model with `npm run model:build` before the main collection.");
+  } else if (studyModel.kind === "placeholder") {
+    add(phase === "main" && !placeholderMode() ? "block" : "warn", "The model is a PLACEHOLDER built from made-up postings. The study needs the final model from `npm run model:build`.");
   } else {
     for (const p of studyModel.pathways) {
       if (p.cr > CR_LIMIT) add("warn", `${p.id}: CR = ${p.cr.toFixed(3)} is above 0.10 (kept and reported, as the paper states).`);

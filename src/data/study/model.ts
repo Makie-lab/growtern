@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import modelFile from "./model.json";
+import placeholderFile from "./model.placeholder.json";
+import { placeholderMode } from "@/lib/study/settings";
 import { pathways, type CompetencyCode, type PathwayId } from "./pathways";
 
 /**
@@ -9,6 +11,10 @@ import { pathways, type CompetencyCode, type PathwayId } from "./pathways";
  * coded job postings (Sections 3.6.1 to 3.6.5 and 3.6.7), before any graduate data
  * are collected, and is not changed afterward. Until the postings are coded, the file
  * holds a PROVISIONAL model (equal weights, required level 3) for the pilot test only.
+ *
+ * `model.placeholder.json` is built the same way from the made-up postings in
+ * docs/placeholder. It is used only in placeholder mode (PLACEHOLDER_MODE=on, set by
+ * `npm run placeholder:start`), with the placeholder database.
  */
 
 export interface ModelCompetency {
@@ -46,7 +52,8 @@ export interface ModelPathway {
 
 export interface StudyModel {
   version: string;
-  kind: "provisional" | "final";
+  /** provisional: equal weights for the pilot; placeholder: made-up postings; final: the study's postings. */
+  kind: "provisional" | "placeholder" | "final";
   createdAt: string;
   description: string;
   bootstrap?: { resamples: number; seed: number } | null;
@@ -55,7 +62,7 @@ export interface StudyModel {
 
 /** Checks that a model lists the 22 competencies in order, with weights adding up to 1 and levels 2 to 4. */
 export function validateModel(model: StudyModel): StudyModel {
-  if (model.kind !== "provisional" && model.kind !== "final") throw new Error("model.json: kind must be provisional or final");
+  if (!["provisional", "placeholder", "final"].includes(model.kind)) throw new Error("model.json: kind must be provisional, placeholder or final");
   for (const p of pathways) {
     const mp = model.pathways.find((x) => x.id === p.id);
     if (!mp) throw new Error(`model.json: pathway ${p.id} is missing`);
@@ -75,7 +82,8 @@ export function validateModel(model: StudyModel): StudyModel {
   return model;
 }
 
-export const studyModel: StudyModel = validateModel(modelFile as StudyModel);
+export const studyModel: StudyModel = validateModel((placeholderMode() ? placeholderFile : modelFile) as StudyModel);
+if (placeholderMode() && studyModel.kind !== "placeholder") throw new Error("model.placeholder.json must hold a placeholder model");
 
 /** SHA-256 of the model, stored with every response so a changed model is detected (Phase 2, B9). */
 export const modelChecksum: string = createHash("sha256").update(JSON.stringify(studyModel)).digest("hex");

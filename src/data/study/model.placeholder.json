@@ -1,0 +1,556 @@
+{
+  "version": "placeholder-2026-11-30",
+  "kind": "placeholder",
+  "createdAt": "2026-11-30T10:42:30.605Z",
+  "description": "PLACEHOLDER model from made-up postings (docs/placeholder), for demonstration only. Posting-based AHP model built on 2026-11-30 from 38 SD, 38 TS, 38 SA, 38 DA postings. Bootstrap: 1000 resamples, seed 20261129.",
+  "bootstrap": {
+    "resamples": 1000,
+    "seed": 20261129
+  },
+  "pathways": [
+    {
+      "id": "SD",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        [
+          0.5,
+          0.5,
+          1,
+          2,
+          2,
+          3
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.5,
+          1,
+          1,
+          2
+        ],
+        [
+          0.25,
+          0.25,
+          0.5,
+          1,
+          1,
+          1
+        ],
+        [
+          0.2,
+          0.25,
+          0.3333333333333333,
+          0.5,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 6.043469945140757,
+      "ci": 0.00869398902815135,
+      "cr": 0.007011281474315605,
+      "sameTopShare": 0.882,
+      "competencies": [
+        {
+          "code": "SD1",
+          "weight": 0.3043774325015976,
+          "directRatingWeight": 0.22463768115942034,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 68,
+          "listings": 37,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.2671599898956332,
+            0.3688798447184351
+          ]
+        },
+        {
+          "code": "SD2",
+          "weight": 0.2939607658349309,
+          "directRatingWeight": 0.20531400966183577,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 60,
+          "listings": 33,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.2134698184916525,
+            0.3140440163343093
+          ]
+        },
+        {
+          "code": "SD3",
+          "weight": 0.16533355752064008,
+          "directRatingWeight": 0.17149758454106281,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 43,
+          "listings": 26,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.11653328625556218,
+            0.22517938221444656
+          ]
+        },
+        {
+          "code": "SD4",
+          "weight": 0.09627189720363645,
+          "directRatingWeight": 0.15217391304347827,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 31,
+          "listings": 22,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.06850595947572342,
+            0.14997266527660053
+          ]
+        },
+        {
+          "code": "SD5",
+          "weight": 0.0774584454269867,
+          "directRatingWeight": 0.13768115942028988,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 2,
+          "F": 25,
+          "listings": 19,
+          "Lpost": 2,
+          "Lfw": 3,
+          "weightInterval": [
+            0.053029606815395675,
+            0.11014535607453367
+          ]
+        },
+        {
+          "code": "SD6",
+          "weight": 0.06259790151220822,
+          "directRatingWeight": 0.10869565217391304,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 2,
+          "F": 20,
+          "listings": 13,
+          "Lpost": 2,
+          "Lfw": 2,
+          "weightInterval": [
+            0.03507636760793824,
+            0.09452847173844967
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TS",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          2,
+          0.5,
+          1,
+          0.5,
+          2
+        ],
+        [
+          0.5,
+          1,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          1
+        ],
+        [
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          3,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          0.5,
+          1,
+          0.3333333333333333,
+          0.5,
+          0.3333333333333333,
+          1
+        ]
+      ],
+      "lambdaMax": 6.054663306463543,
+      "ci": 0.010932661292708623,
+      "cr": 0.008816662332829534,
+      "sameTopShare": 0.4474166666666663,
+      "competencies": [
+        {
+          "code": "TS1",
+          "weight": 0.1517110858490169,
+          "directRatingWeight": 0.1619718309859155,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 40,
+          "listings": 25,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.09085479797979798,
+            0.20537782984765768
+          ]
+        },
+        {
+          "code": "TS2",
+          "weight": 0.0767750831543935,
+          "directRatingWeight": 0.12441314553990611,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 27,
+          "listings": 17,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.046460167048943374,
+            0.12973462428300653
+          ]
+        },
+        {
+          "code": "TS3",
+          "weight": 0.2422300113679424,
+          "directRatingWeight": 0.20422535211267606,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 60,
+          "listings": 34,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.21248337751020044,
+            0.3276407209478
+          ]
+        },
+        {
+          "code": "TS4",
+          "weight": 0.20453159866952972,
+          "directRatingWeight": 0.18075117370892016,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 50,
+          "listings": 29,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.13992694883343793,
+            0.256911413575712
+          ]
+        },
+        {
+          "code": "TS5",
+          "weight": 0.2422300113679424,
+          "directRatingWeight": 0.19014084507042253,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 52,
+          "listings": 31,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.1661157911157911,
+            0.2732821289499883
+          ]
+        },
+        {
+          "code": "TS6",
+          "weight": 0.08252220959117511,
+          "directRatingWeight": 0.13849765258215962,
+          "equalWeight": 0.16666666666666666,
+          "requiredLevel": 3,
+          "F": 29,
+          "listings": 20,
+          "Lpost": 3,
+          "Lfw": 2,
+          "weightInterval": [
+            0.05362863914305181,
+            0.12402941578930422
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SA",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          2,
+          3,
+          6,
+          2
+        ],
+        [
+          0.5,
+          1,
+          2,
+          5,
+          1
+        ],
+        [
+          0.3333333333333333,
+          0.5,
+          1,
+          4,
+          0.5
+        ],
+        [
+          0.16666666666666666,
+          0.2,
+          0.25,
+          1,
+          0.2
+        ],
+        [
+          0.5,
+          1,
+          2,
+          5,
+          1
+        ]
+      ],
+      "lambdaMax": 5.065531082417411,
+      "ci": 0.01638277060435267,
+      "cr": 0.014627473753886311,
+      "sameTopShare": 0.9658333333333334,
+      "competencies": [
+        {
+          "code": "SA1",
+          "weight": 0.3800828958275767,
+          "directRatingWeight": 0.2653061224489796,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 60,
+          "listings": 36,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.27286012501529744,
+            0.43259224025814413
+          ]
+        },
+        {
+          "code": "SA2",
+          "weight": 0.22121027908261953,
+          "directRatingWeight": 0.21282798833819244,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 42,
+          "listings": 27,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.15057552906997804,
+            0.3025474567099567
+          ]
+        },
+        {
+          "code": "SA3",
+          "weight": 0.1315575204936907,
+          "directRatingWeight": 0.18950437317784258,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 33,
+          "listings": 23,
+          "Lpost": 3,
+          "Lfw": 2,
+          "weightInterval": [
+            0.09774847870182556,
+            0.2034759362914012
+          ]
+        },
+        {
+          "code": "SA4",
+          "weight": 0.045939025513493596,
+          "directRatingWeight": 0.11953352769679301,
+          "equalWeight": 0.2,
+          "requiredLevel": 2,
+          "F": 12,
+          "listings": 11,
+          "Lpost": 2,
+          "Lfw": 2,
+          "weightInterval": [
+            0.03211605895071578,
+            0.06942610074882948
+          ]
+        },
+        {
+          "code": "SA5",
+          "weight": 0.22121027908261953,
+          "directRatingWeight": 0.21282798833819244,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 42,
+          "listings": 27,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.15004446618112685,
+            0.2973735179294389
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DA",
+      "postings": 38,
+      "matrix": [
+        [
+          1,
+          4,
+          2,
+          1,
+          2
+        ],
+        [
+          0.25,
+          1,
+          0.5,
+          0.25,
+          0.3333333333333333
+        ],
+        [
+          0.5,
+          2,
+          1,
+          0.5,
+          0.5
+        ],
+        [
+          1,
+          4,
+          2,
+          1,
+          1
+        ],
+        [
+          0.5,
+          3,
+          2,
+          1,
+          1
+        ]
+      ],
+      "lambdaMax": 5.052169433584436,
+      "ci": 0.01304235839610901,
+      "cr": 0.011644962853668759,
+      "sameTopShare": 0.8463333333333344,
+      "competencies": [
+        {
+          "code": "DA1",
+          "weight": 0.3081066060376405,
+          "directRatingWeight": 0.23607427055702918,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 63,
+          "listings": 35,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.25985507246376816,
+            0.38408602150537635
+          ]
+        },
+        {
+          "code": "DA2",
+          "weight": 0.0701300997852722,
+          "directRatingWeight": 0.14058355437665784,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 23,
+          "listings": 17,
+          "Lpost": 3,
+          "Lfw": 2,
+          "weightInterval": [
+            0.04622675551398956,
+            0.11397546897546898
+          ]
+        },
+        {
+          "code": "DA3",
+          "weight": 0.13336364784640647,
+          "directRatingWeight": 0.19363395225464192,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 37,
+          "listings": 27,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.09627692303853788,
+            0.197369679100071
+          ]
+        },
+        {
+          "code": "DA4",
+          "weight": 0.26672729569281295,
+          "directRatingWeight": 0.22015915119363394,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 53,
+          "listings": 32,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.18567041653998176,
+            0.3076923076923077
+          ]
+        },
+        {
+          "code": "DA5",
+          "weight": 0.22167235063786786,
+          "directRatingWeight": 0.20954907161803715,
+          "equalWeight": 0.2,
+          "requiredLevel": 3,
+          "F": 49,
+          "listings": 30,
+          "Lpost": 3,
+          "Lfw": 3,
+          "weightInterval": [
+            0.15384615384615385,
+            0.2715424515424515
+          ]
+        }
+      ]
+    }
+  ]
+}

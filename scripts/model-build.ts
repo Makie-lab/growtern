@@ -21,6 +21,10 @@
  *   --seed <n>            bootstrap seed, default 20261129
  *   --resamples <n>       bootstrap resamples, default 1000
  *   --dry-run             print the model without writing it
+ *   --placeholder         the postings are made up (docs/placeholder): write a placeholder model to
+ *                         src/data/study/model.placeholder.json, used only in placeholder mode.
+ *                         Postings whose posting_id starts with PLACEHOLDER need this switch, so made-up
+ *                         postings can never become the study's model.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -59,6 +63,7 @@ for (const row of readCsvObjects(readFileSync(values.levels, "utf8"))) {
   lfw.set(code, level);
 }
 
+const placeholder = switches.has("placeholder");
 const today = new Date().toISOString().slice(0, 10);
 const built: ModelPathway[] = [];
 const report: string[] = [];
@@ -77,6 +82,7 @@ for (const p of pathways) {
     const id = row.posting_id;
     if (!id) fail(`${where}: posting_id is empty`);
     if (ids.has(id)) fail(`${where}: posting_id ${id} appears twice`);
+    if (/^placeholder/i.test(id) && !placeholder) fail(`${where}: ${id} is a made-up posting. Add --placeholder; made-up postings cannot become the study's model.`);
     ids.add(id);
     matrixRows.push(
       codes.map((code, i) => {
@@ -144,10 +150,10 @@ for (const p of pathways) {
 }
 
 const model: StudyModel = validateModel({
-  version: values.version ?? `postings-${today}`,
-  kind: "final",
+  version: values.version ?? `${placeholder ? "placeholder" : "postings"}-${today}`,
+  kind: placeholder ? "placeholder" : "final",
   createdAt: new Date().toISOString(),
-  description: `Posting-based AHP model built on ${today} from ${built.map((b) => `${b.postings} ${b.id}`).join(", ")} postings. Bootstrap: ${resamples} resamples, seed ${seed}.`,
+  description: `${placeholder ? "PLACEHOLDER model from made-up postings (docs/placeholder), for demonstration only. " : ""}Posting-based AHP model built on ${today} from ${built.map((b) => `${b.postings} ${b.id}`).join(", ")} postings. Bootstrap: ${resamples} resamples, seed ${seed}.`,
   bootstrap: { resamples, seed },
   pathways: built,
 });
@@ -171,7 +177,7 @@ if (values.kappa) {
 if (switches.has("dry-run")) {
   console.log("\n--dry-run: model.json was not written.");
 } else {
-  const out = values.out ?? path.join("src", "data", "study", "model.json");
+  const out = values.out ?? path.join("src", "data", "study", placeholder ? "model.placeholder.json" : "model.json");
   writeFileSync(out, `${JSON.stringify(model, null, 2)}\n`, "utf8");
   console.log(`\nWrote ${out} (version ${model.version}).`);
   console.log("Rebuild and restart the app (npm run build, then npm start) so it uses the new model,");

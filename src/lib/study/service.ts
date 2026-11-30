@@ -42,6 +42,8 @@ export interface StudyContext {
   model: StudyModel;
   modelChecksum: string;
   withdrawalOpen: boolean;
+  /** Placeholder mode (placeholder database only): the placeholder model may score main-phase responses. */
+  placeholder?: boolean;
 }
 
 export interface StoredResults {
@@ -137,7 +139,8 @@ export async function submit(db: SqlClient, accountId: string, ctx: StudyContext
   const missing = missingForSubmit(state.answers);
   if (missing.length) throw new ValidationError(`Please complete: ${missing.join("; ")}.`);
   if (state.row.phase === "main") {
-    if (ctx.model.kind !== "final") {
+    const allowed = ctx.model.kind === "final" || (ctx.placeholder === true && ctx.model.kind === "placeholder");
+    if (!allowed) {
       throw new StudyError("The study is not open yet: the posting-based weight model has not been installed. Please tell the researchers.", 503);
     }
     const used = await repo.mainPhaseChecksums(db);

@@ -4,7 +4,7 @@ import { competencyByCode, pathwayById, type PathwayId } from "@/data/study/path
 import { resourcesFor } from "@/data/study/resources";
 import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
 import type { PathwayResult, RespondentResult } from "@/lib/study/scoring";
-import { PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
+import { PLACEHOLDER_NOTE, PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
 
 const RESOURCE_TYPE: Record<string, string> = {
   course: "Course",
@@ -198,10 +198,10 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
         <Info size={16} className="flex-shrink-0 opacity-60" />
         <span>{SNAPSHOT_NOTE}</span>
       </p>
-      {result.modelKind === "provisional" && (
+      {(result.modelKind === "provisional" || result.modelKind === "placeholder") && (
         <p className="glass-card-subtle p-4 text-xs leading-relaxed flex gap-2 border border-amber-500/30">
           <FlaskConical size={16} className="flex-shrink-0 text-amber-600" />
-          <span>{PROVISIONAL_NOTE}</span>
+          <span>{result.modelKind === "placeholder" ? PLACEHOLDER_NOTE : PROVISIONAL_NOTE}</span>
         </p>
       )}
 
@@ -263,7 +263,11 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
           <li>Ties: match scores are compared to 6 decimals; tied pathways share the average rank.</li>
           <li>
             Weights and required levels: model <code>{result.modelVersion}</code>
-            {result.modelKind === "provisional" ? " (provisional, pilot test only)." : ", built from coded job postings before data collection."}
+            {result.modelKind === "provisional"
+              ? " (provisional, pilot test only)."
+              : result.modelKind === "placeholder"
+                ? " (placeholder, built from made-up job postings)."
+                : ", built from coded job postings before data collection."}
           </li>
         </ul>
         <p className="mt-3 opacity-60">The system does not record which learning resources you open.</p>

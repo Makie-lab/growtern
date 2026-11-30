@@ -5,10 +5,13 @@ import TernLogo from "@/components/TernLogo";
 export default function AuthShell({
   title,
   subtitle,
+  banner,
   children,
 }: {
   title: string;
   subtitle: string;
+  /** Shown above the form (the placeholder-data banner). */
+  banner?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -23,6 +26,7 @@ export default function AuthShell({
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h1>
         <p className="text-sm opacity-60 mt-2">{subtitle}</p>
       </div>
+      {banner && <div className="w-full max-w-sm">{banner}</div>}
       {children}
     </main>
   );

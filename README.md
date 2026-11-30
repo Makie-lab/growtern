@@ -64,9 +64,20 @@ Restart the app after changing them.
 | `npm run study:cards -- --seed <n>` | Select the 30 profiles for Questionnaire C as Appendix F §1 states (15 per group; all of a group with 10 to 14; waits while a group has fewer than 10) and write their cards and the selection log. |
 | `npm run study:purge -- --pilot [--with-accounts]` | Delete the pilot data before the main collection. |
 | `npm run study:purge -- --all` | End of the study: delete every response and account. |
+| `npm run placeholder:create` / `placeholder:start` / `placeholder:remove` | Made-up data that run the whole study before the real data exist, in a separate database (see [Placeholder data](#placeholder-data)). |
 | `npm run account:reset-password -- <e-mail>` | Temporary password for a respondent who forgot theirs (confirm their identity first). |
 
 The full researcher workflow is in [docs/RESEARCHER_GUIDE.md](docs/RESEARCHER_GUIDE.md).
+
+## Placeholder data
+
+Until the real postings, respondents and expert ratings exist, `npm run placeholder:create` fills a separate database (`growtern_placeholder`) with made-up data and runs the real researcher tools on them:
+
+- 54 made-up respondents, scored with a model built from made-up postings
+- the 30 profile cards
+- six made-up field experts with their readiness ratings in the Questionnaire B layout
+
+`npm run placeholder:start` shows these data in the system at http://localhost:3001, with a "Placeholder data" banner on every page. The study's own database, model and app are not touched. None of it is study data. See [docs/placeholder/README.md](docs/placeholder/README.md) for the details and how the real data replace it.
 
 ## Privacy and security design
 

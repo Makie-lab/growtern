@@ -16,6 +16,10 @@ A respondent sees only their own data in the website. The researchers read indiv
 
 Keep `DATA_ENCRYPTION_KEY` in one safe place (for example a password manager), apart from database backups and exports.
 
+## Placeholder data (until the real data exist)
+
+`npm run placeholder:create` makes a separate database, `growtern_placeholder`, with 54 made-up respondents. It then runs `study:export` and `study:cards` on them and adds six made-up field experts with their 90 readiness ratings (`exports/placeholder/`). Use it to practise the procedure and the analysis in your statistical software, and to show the system (`npm run placeholder:start`, http://localhost:3001). It never touches the study's database. Do not report any of it as study data, and never send placeholder cards to the field experts (Appendix F §1.3). Each real input replaces its placeholder as described in `docs/placeholder/README.md`. Delete everything with `npm run placeholder:remove`.
+
 ## 1. Before the pilot test
 
 1. `npm run study:check`: settings, model, resources and database. During the pilot, the provisional model and the unchecked resources are warnings, not blockers.

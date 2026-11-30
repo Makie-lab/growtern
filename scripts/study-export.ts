@@ -31,6 +31,7 @@ async function main() {
   const { decryptResponse } = await import("@/lib/study/service");
   const { scoreRespondent, isStraightLined } = await import("@/lib/study/scoring");
   const { studyModel, modelChecksum } = await import("@/data/study/model");
+  const { placeholderMode } = await import("@/lib/study/settings");
   const { COMPETENCY_CODES, PATHWAY_IDS } = await import("@/data/study/pathways");
   const { COURSE_NUMBERS } = await import("@/data/study/courses");
   const { CHALLENGES, STRATEGIES, susScore } = await import("@/data/study/survey");
@@ -120,6 +121,7 @@ async function main() {
   writeFileSync(
     path.join(out, "README.txt"),
     [
+      ...(placeholderMode() ? ["PLACEHOLDER DATA: every record below is made up to show the export format. It is not study data.", ""] : []),
       `GrowTern export, ${new Date().toISOString()}`,
       `Records: ${rows.length} (${switches.has("pilot-only") ? "pilot only" : switches.has("include-pilot") ? "pilot included" : "main phase only"}${switches.has("include-incomplete") ? ", incomplete included" : ", submitted only"}).`,
       `Installed model: ${studyModel.version} (${studyModel.kind}), checksum ${modelChecksum}.`,

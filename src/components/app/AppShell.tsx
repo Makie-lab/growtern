@@ -17,6 +17,7 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import PlaceholderBanner from "@/components/PlaceholderBanner";
 import TernLogo from "@/components/TernLogo";
 import { signOut, useAccount } from "@/components/account/useAccount";
 import { clearUserPreferences } from "@/data/userTypes";
@@ -66,9 +67,10 @@ function Brand() {
 
 /**
  * Feature-focused app layout: sidebar on desktop, top bar + bottom tabs on mobile.
- * `studyMode` (STUDY_MODE=on) hides the Experts link during the study.
+ * `studyMode` (STUDY_MODE=on) hides the Experts link during the study; `placeholder`
+ * (PLACEHOLDER_MODE=on) shows the placeholder-data banner on every page.
  */
-export default function AppShell({ children, studyMode }: { children: React.ReactNode; studyMode: boolean }) {
+export default function AppShell({ children, studyMode, placeholder = false }: { children: React.ReactNode; studyMode: boolean; placeholder?: boolean }) {
   const pathname = usePathname();
   const nav = NAV.filter((n) => !(studyMode && n.experts));
   const { account, isLoaded } = useAccount();
@@ -182,7 +184,14 @@ export default function AppShell({ children, studyMode }: { children: React.Reac
       </header>
 
       <main className="lg:pl-[248px] relative z-[2]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-6 lg:pt-10 pb-28 lg:pb-12">{children}</div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-6 lg:pt-10 pb-28 lg:pb-12">
+          {placeholder && (
+            <div className="mb-6">
+              <PlaceholderBanner />
+            </div>
+          )}
+          {children}
+        </div>
       </main>
 
       {/* Mobile bottom tabs */}

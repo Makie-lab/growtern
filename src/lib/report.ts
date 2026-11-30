@@ -8,7 +8,7 @@ import { resourcesFor } from "@/data/study/resources";
 import { STUDY_TITLE } from "@/data/study/consent";
 import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
 import type { RespondentResult } from "@/lib/study/scoring";
-import { PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
+import { PLACEHOLDER_NOTE, PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
 
 export function renderReport(result: RespondentResult, submittedAt: Date | null): string {
   const e = escapeHtml;
@@ -62,6 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}td,th{bo
 ${submittedAt ? `<p class="muted">Submitted ${e(fmtDateTime(submittedAt))} (Philippine time)</p>` : ""}
 <p class="note">${e(SNAPSHOT_NOTE)}</p>
 ${result.modelKind === "provisional" ? `<p class="note warn">${e(PROVISIONAL_NOTE)}</p>` : ""}
+${result.modelKind === "placeholder" ? `<p class="note warn">${e(PLACEHOLDER_NOTE)}</p>` : ""}
 <h2>Readiness ranking</h2>
 <table><thead><tr><th>Rank</th><th>Pathway</th><th>Match score S<sub>p</sub></th><th>Requirement fit RF<sub>p</sub></th></tr></thead><tbody>${ranking}</tbody></table>
 ${details}

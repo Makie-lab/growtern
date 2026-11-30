@@ -19,7 +19,10 @@
     "study:cards": "tsx --tsconfig tsconfig.json scripts/study-cards.ts",
     "study:purge": "tsx --tsconfig tsconfig.json scripts/study-purge.ts",
     "account:reset-password": "tsx --tsconfig tsconfig.json scripts/account-reset-password.ts",
-    "test:http": "tsx --tsconfig tsconfig.json --test --test-reporter=spec tests/http/privacy.test.ts"
+    "test:http": "tsx --tsconfig tsconfig.json --test --test-reporter=spec tests/http/privacy.test.ts",
+    "placeholder:create": "tsx --tsconfig tsconfig.json scripts/placeholder.ts create",
+    "placeholder:start": "tsx --tsconfig tsconfig.json scripts/placeholder.ts start",
+    "placeholder:remove": "tsx --tsconfig tsconfig.json scripts/placeholder.ts remove"
   },
   "dependencies": {
     "@fontsource/instrument-serif": "5.3.0",

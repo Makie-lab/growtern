@@ -94,7 +94,7 @@ export default async function CareerPathPage({ searchParams }: { searchParams: P
         <h2 className="text-lg font-bold mb-1">How the AHP weights are built</h2>
         <p className="text-sm opacity-60 mb-4 max-w-2xl">
           No person types in pairwise judgments. The weights come from how often entry-level job postings list each competency, and they are computed once, before
-          data collection. Choose a pathway to see its stored model ({studyModel.kind === "provisional" ? "provisional pilot model" : `model ${studyModel.version}`}).
+          data collection. Choose a pathway to see its stored model ({studyModel.kind === "provisional" ? "provisional pilot model" : studyModel.kind === "placeholder" ? "placeholder model from made-up postings" : `model ${studyModel.version}`}).
         </p>
         <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Pathway">
           {pathways.map((p) => (

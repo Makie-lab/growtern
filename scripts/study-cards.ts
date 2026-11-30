@@ -120,7 +120,9 @@ async function main() {
   } else if (take.graduating === counts.graduating && counts.graduating < sel.GROUP_TARGET) {
     rule = `Only ${counts.graduating} BSIT Graduating Students are eligible (fewer than 15), so all of them are used and BSIT Fresh Graduates fill the other ${take.fresh_graduate} places.`;
   }
+  const { placeholderMode } = await import("@/lib/study/settings");
   const log = [
+    ...(placeholderMode() ? ["PLACEHOLDER DATA: these profiles are made up to show the procedure. Never send them to the field experts as study cards.", ""] : []),
     "GrowTern: selection of the 30 validation profiles (Questionnaire C, Appendix F, Section 1)",
     `Date and time: ${new Date().toISOString()}`,
     `Seed: ${seed}`,

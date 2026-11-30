@@ -1,3 +1,4 @@
+import { placeholderMode } from "@/lib/study/settings";
 import type { SqlClient } from "./client";
 
 /**
@@ -17,6 +18,7 @@ export function getDb(): Promise<SqlClient> {
   if (!g.__growternDb) {
     g.__growternDb = (async () => {
       if (dbProvider() === "postgres") {
+        if (placeholderMode()) throw new Error("Placeholder data run on the local SQL Server only (DB_PROVIDER=mssql).");
         const { createPostgresClient } = await import("./postgres");
         return createPostgresClient();
       }

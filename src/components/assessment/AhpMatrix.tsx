@@ -26,6 +26,12 @@ export default function AhpMatrix({ pathway, model, kind }: { pathway: Pathway; 
           required level is 3. The study&apos;s model replaces it before the main data collection.
         </p>
       )}
+      {kind === "placeholder" && (
+        <p className="text-xs rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 leading-relaxed">
+          <strong>Placeholder model.</strong> These numbers come from made-up job postings (docs/placeholder), to show how the method works. The
+          study&apos;s model, built from the coded Philippine job postings, replaces it before the main data collection.
+        </p>
+      )}
 
       <div>
         <h3 className="text-sm font-semibold mb-1">1 · Posting frequency scores</h3>
