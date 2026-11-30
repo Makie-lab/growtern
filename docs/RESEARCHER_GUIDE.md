@@ -85,10 +85,17 @@ Ranks: 1 is best; tied pathways share the average rank (for example 1.5). Scores
 ## 8. Profile cards for Questionnaire C (Appendix F)
 
 ```bash
-npm run study:cards -- --seed 20261205 --count 30 --min-per-group 10
+npm run study:cards -- --seed 20261205
 ```
 
-It uses completed main-phase responses whose owners agreed to the expert review, draws at least 10 per respondent status with the seed, and codes the cards P01 to P30 in random order. `cards.csv` (code, status, course grades, self-ratings) goes to the field experts; `cards-key.csv` and `system-scores.csv` stay with the researchers, so the experts remain blind to the system's output. Record the seed.
+Choose the seed yourselves before you run the command. The command follows Appendix F, Section 1:
+
+- **Eligible (§1.1):** main-phase respondents who ticked the expert-review box and completed Parts I to V.
+- **Group sizes (§1.2):** 15 BSIT Graduating Students and 15 BSIT Fresh Graduates. If a group has only 10 to 14 eligible profiles, all of them are used, and the other group fills the 30 places.
+- **Waiting (§1.3):** while a group has fewer than 10 eligible profiles, or both groups together fewer than 30, the command writes nothing and says how many more are needed. Recruitment continues; a gap is never filled with invented profiles.
+- **Draw (§1.4, §1.5):** within each group the profiles are drawn at random from the seed, using only the UUID and the group, never the system's scores. The codes P01 to P30 are then assigned in random order.
+
+`cards.csv` (code, status, course grades, self-ratings) goes to the field experts. `cards-key.csv`, `system-scores.csv` and `selection-log.txt` stay with the researchers, so the experts remain blind to the system's output. `selection-log.txt` records the seed, the eligible pool and the numbers drawn; keep it with the research files. Run the selection once: drawing again with another seed after seeing the system's scores would break §1.4. The block check of §1.5 (every block of the block plan contains both groups) is not done by the command yet, so check it before the cards are sent.
 
 ## 9. End of the study (Appendix D, "How long the data are kept")
 

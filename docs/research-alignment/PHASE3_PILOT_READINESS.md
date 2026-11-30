@@ -81,7 +81,7 @@ Databases used: SQL Server 2022 Express (16.0.4325.4, CU28) and SQL Server 2025 
 |---|---|---|
 | 1 | Confirm or change the pilot consent wording | `src/data/study/consent.ts`; R10 |
 | 2 | Accept the tie rules, including the bootstrap credit | R9 |
-| 3 | "Complete" responses for the profile cards: Parts I to V (current) or Parts I to IV | R12 |
+| 3 | Resolved: profile cards use complete responses (Parts I to V), as Appendix F §1.1 states | R12 |
 | 4 | Paper wording for SQL Server, account details and withdrawal after analysis | R7, R8, R11 |
 
 The suggested wording is in [PAPER_REVISION_NOTES.md](PAPER_REVISION_NOTES.md).

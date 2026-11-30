@@ -61,7 +61,7 @@ Restart the app after changing them.
 | `npm run study:check` | Pre-flight check before the pilot or the main collection. |
 | `npm run model:build -- --postings <folder> --levels <file> [--kappa <file>]` | Build the posting-based model (`src/data/study/model.json`). Templates: `docs/templates/`. Then `npm run build` and restart. |
 | `npm run study:export [-- --pilot-only \| --include-pilot \| --include-incomplete]` | Pseudonymized CSV for analysis in `exports/`; `key.csv` (UUID to name and e-mail) is written apart. |
-| `npm run study:cards -- --seed <n>` | Profile cards for Questionnaire C (Appendix F) from consenting, complete responses. |
+| `npm run study:cards -- --seed <n>` | Select the 30 profiles for Questionnaire C as Appendix F §1 states (15 per group; all of a group with 10 to 14; waits while a group has fewer than 10) and write their cards and the selection log. |
 | `npm run study:purge -- --pilot [--with-accounts]` | Delete the pilot data before the main collection. |
 | `npm run study:purge -- --all` | End of the study: delete every response and account. |
 | `npm run account:reset-password -- <e-mail>` | Temporary password for a respondent who forgot theirs (confirm their identity first). |

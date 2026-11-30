@@ -55,9 +55,9 @@ App. D already limits the removal of responses to "before data analysis". The sy
 
 > After data analysis has started, you may still delete your account; your name and e-mail address are then removed, and your answers remain in the study data without any link to you.
 
-### R12. "Complete" responses for the profile cards (App. F, Section 5)
+### R12. "Complete" responses for the profile cards (App. F, Section 1)
 
-The system draws profile cards from responses with all five parts answered (Parts I to V) whose owners ticked the optional expert-review box. If "complete submissions" in App. F means Parts I to IV only, the command has an option for that (`--include-submitted`). State which one applies.
+Resolved, no change needed: Appendix F §1.1 already says "complete data (Parts I to V)". The system uses only those responses.
 
 ### R13. Hosting (App. D, "Who has access"), only if the study is hosted
 
