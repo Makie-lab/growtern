@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --tsconfig tsconfig.json --test \"tests/*.test.ts\"",
     "test:mssql": "tsx --tsconfig tsconfig.json scripts/test-mssql.ts",
+    "setup:local": "tsx --tsconfig tsconfig.json scripts/setup-local.ts",
+    "start:local": "tsx --tsconfig tsconfig.json scripts/start-local.ts",
     "setup:env": "tsx --tsconfig tsconfig.json scripts/setup-env.ts",
     "db:setup": "tsx --tsconfig tsconfig.json scripts/db-setup.ts",
     "study:check": "tsx --tsconfig tsconfig.json scripts/study-check.ts",

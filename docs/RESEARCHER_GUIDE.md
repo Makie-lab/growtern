@@ -1,6 +1,6 @@
 # Researcher guide
 
-How the research team runs the study with GrowTern, from the pilot test to the deletion of the data. Every command runs in the project folder. Set-up is in [LOCAL_SETUP.md](LOCAL_SETUP.md).
+How the research team runs the study with GrowTern, from the pilot test to the deletion of the data. Every command runs in the project folder (on Windows, in Command Prompt: [WINDOWS_SETUP.md, Typing commands](WINDOWS_SETUP.md#typing-commands)). Set-up is in [WINDOWS_SETUP.md](WINDOWS_SETUP.md) for Windows and [LOCAL_SETUP.md](LOCAL_SETUP.md) for Mac.
 
 ## What is stored, and who can read it
 

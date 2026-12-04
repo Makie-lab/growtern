@@ -2,15 +2,18 @@
 
 The system runs on one computer: the website (Next.js) and the database (Microsoft SQL Server Express). By default only that computer can open it, at http://localhost:3000.
 
-It was tested on SQL Server 2022 Express and SQL Server 2025 Express (Linux builds), with Node.js 22.
+It was tested on SQL Server 2022 Express and SQL Server 2025 Express (Linux builds), with Node.js 22 and 26.
 
 | You have | Database | Go to |
 | --- | --- | --- |
+| Windows 10 or 11 | SQL Server 2025 Express in Docker Desktop (easiest) | [WINDOWS_SETUP.md](WINDOWS_SETUP.md) |
 | Windows 10 or 11 | SQL Server 2022 or 2025 Express, installed directly | [Windows](#windows) |
 | Mac (Apple silicon or Intel) | SQL Server 2025 Express in Docker Desktop | [Mac](#mac) |
 | Linux (x86-64) | SQL Server in Docker, or installed directly | [Mac](#mac) (same steps) |
 
 ## Windows
+
+The easiest way is Docker Desktop with the double-click files: see [WINDOWS_SETUP.md](WINDOWS_SETUP.md). The steps below install SQL Server Express directly instead, without Docker Desktop.
 
 ### 1. Install Node.js
 
@@ -20,7 +23,7 @@ Install the **LTS** version (22 or newer) from https://nodejs.org. Accept the de
 
 1. Download SQL Server 2022 or 2025 **Express** from https://www.microsoft.com/sql-server/sql-server-downloads and run it.
 2. Choose **Custom** (not Basic), then **New SQL Server stand-alone installation**.
-3. On **Database Engine Configuration**, choose **Mixed Mode (SQL Server authentication and Windows authentication)** and set a strong password for the `sa` account. Write it down; you need it once in step 4.
+3. On **Database Engine Configuration**, choose **Mixed Mode (SQL Server authentication and Windows authentication)** and set a strong password for the `sa` account. Write it down; the setup asks for it once in step 3.
 4. Finish the installation with the other defaults. The instance is usually named `SQLEXPRESS`.
 
 Then turn on network access on this computer:
@@ -34,36 +37,13 @@ Keep Windows Firewall on and do not open port 1433: the website connects from th
 
 If SQL Server was already installed with **Basic** (Windows authentication only): open SQL Server Management Studio, right-click the server → **Properties → Security**, choose **SQL Server and Windows Authentication mode**, then under **Security → Logins** set a password for `sa` and enable it, and restart the service.
 
-### 3. Get the project
+### 3. Set up GrowTern
 
-Unzip the GrowTern folder (or `git clone https://github.com/Makie-lab/growtern.git` and `git checkout research-alignment`). Open **PowerShell** in that folder and run:
+1. Unblock the GrowTern zip file and extract it to `C:\`, as [WINDOWS_SETUP.md, step 3](WINDOWS_SETUP.md#step-3-extract-the-growtern-folder) describes. Or clone it: `git clone https://github.com/Makie-lab/growtern.git`, then `git checkout research-alignment`.
+2. Double-click `1-Setup.cmd` in the GrowTern folder. It finds SQL Server on port 1433 and asks once for the `sa` password from step 2. Then it creates the database, the tables and the website's own login, and builds the website.
+3. Next time, double-click `2-Start-GrowTern.cmd` and open http://localhost:3000.
 
-```powershell
-npm ci
-npm run setup:env
-```
-
-`setup:env` creates the file `.env` with a new data encryption key and a password for the app's own database login.
-
-### 4. Tell the system the `sa` password
-
-Open `.env` in Notepad and fill in the line:
-
-```
-MSSQL_ADMIN_PASSWORD=the sa password from step 2
-```
-
-Avoid the characters `$`, `#`, quotes and spaces in passwords written in `.env`.
-
-### 5. Create the database and start the system
-
-```powershell
-npm run db:setup
-npm run build
-npm start
-```
-
-Open http://localhost:3000. Stop the system with Ctrl+C; start it again later with `npm start` (no need to repeat the other steps).
+In Command Prompt (not PowerShell, see [Typing commands](WINDOWS_SETUP.md#typing-commands)), the same steps are `npm ci`, `npm run setup:local` and `npm run start:local`.
 
 ## Mac
 
@@ -77,40 +57,38 @@ SQL Server does not run on macOS directly. It runs in a Linux container in Docke
 1. Node.js **LTS** (22 or newer) from https://nodejs.org.
 2. Docker Desktop from https://www.docker.com/products/docker-desktop. On Apple silicon, open **Settings → General** and make sure **Use Rosetta for x86_64/amd64 emulation on Apple Silicon** is on.
 
-### 2. Get the project and create `.env`
+### 2. Set up GrowTern
 
-Open **Terminal** in the GrowTern folder:
+Open **Terminal** in the GrowTern folder and run:
 
 ```bash
 npm ci
-npm run setup:env
+npm run setup:local
 ```
 
-Open `.env` and choose the SQL Server administrator password yourself:
+`setup:local` goes through six steps and says what each one does:
 
-```
-MSSQL_ADMIN_PASSWORD=a strong password: at least 8 characters with upper- and lower-case letters, digits and a symbol
-```
+1. It creates `.env` with a new encryption key and a password for the website's own database login.
+2. It opens Docker Desktop if it is closed.
+3. It asks for the SQL Server administrator (`sa`) password. Press Enter to create a strong one, which it saves in `.env`.
+4. It starts SQL Server. The first start downloads more than 1 GB.
+5. It creates the database, the tables and the website's login.
+6. It builds the website, then offers to start it.
 
-Avoid `$`, `#`, quotes and spaces.
+Back up the lines `DATA_ENCRYPTION_KEY=...` and `MSSQL_ADMIN_PASSWORD=...` of `.env`, as the setup reminds you.
 
-### 3. Start SQL Server
+### 3. Start and stop
 
 ```bash
-docker compose up -d
+npm run start:local                     # the study, http://localhost:3000
+npm run start:local -- --placeholder    # the placeholder data, http://localhost:3001
 ```
 
-The first start downloads the image (more than 1 GB) and takes a few minutes. `docker compose logs sqlserver` shows "SQL Server is now ready for client connections" when it is ready. The database files stay in the Docker volume `growtern-sql`; `docker compose down` stops SQL Server and keeps them.
+It opens Docker Desktop and SQL Server when they are not running, then the browser. Stop it with Ctrl+C. SQL Server's data stay in the Docker volume `growtern-study_growtern-sql`. `docker compose down` stops SQL Server and keeps them.
 
-### 4. Create the database and start the system
+**Moving from an older GrowTern folder.** Before this version, the Docker data were named after the folder. Now every GrowTern folder uses the same name, `growtern-study`. The first setup with this version therefore starts with an empty database. It offers to stop the older folder's SQL Server container, which keeps its data but is no longer used. If the older folder already holds study responses, keep using that folder for them.
 
-```bash
-npm run db:setup
-npm run build
-npm start
-```
-
-Open http://localhost:3000. Next time: open Docker Desktop, run `docker compose up -d`, then `npm start`.
+The step-by-step commands still work instead of `setup:local`: `npm run setup:env`, set `MSSQL_ADMIN_PASSWORD` in `.env`, `docker compose up -d`, `npm run db:setup`, `npm run build`, `npm start`.
 
 ## After the first start
 
@@ -120,17 +98,39 @@ Open http://localhost:3000. Next time: open Docker Desktop, run `docker compose 
 
 ## Letting pilot testers use another device
 
-`npm start` answers only on this computer. For testers on their own devices, use `npm run start:lan` instead and open `http://<this computer's IP address>:3000` on their devices.
+`npm start` and `npm run start:local` answer only on this computer. For testers on their own devices, use `npm run start:lan` instead and open `http://<this computer's IP address>:3000` on their devices. On Windows, allow Node.js on **private networks** when Windows Firewall asks.
 
 The connection is plain HTTP, so anyone on the same network could read what is typed, including passwords. Use this only on a private network you control (for example a phone hotspot used only by the testers), never on campus or public Wi-Fi. Otherwise, let testers use this computer one after another.
 
+## Changing the database passwords
+
+GrowTern uses two SQL Server logins. Both passwords are in `.env`:
+
+| Setting in `.env` | Login | Used by |
+| --- | --- | --- |
+| `MSSQL_ADMIN_PASSWORD` | `sa`, the administrator | the setup and the researcher commands |
+| `MSSQL_PASSWORD` | `growtern_app` | the website, which may only read and write the study tables |
+
+Close the GrowTern windows first (or stop `npm run start:local` with Ctrl+C). A new password needs 8 to 64 characters with capital letters, small letters and digits. These symbols are allowed: `! @ % ^ * _ + - = . , : ? ~`. Avoid `$`, `#`, quotes and spaces.
+
+**The website's login (`MSSQL_PASSWORD`):** put the new password in `.env` and run the setup again (`1-Setup.cmd`, or `npm run setup:local`). The setup sets the new password in SQL Server.
+
+**The administrator, with SQL Server in Docker Desktop:** put the new password in `.env` and run the setup again. It reports that SQL Server does not accept the administrator password in `.env`. Choose **2**: SQL Server then uses the new password, and all data are kept. This also works when nobody knows the old password any more.
+
+**The administrator, with SQL Server installed directly:** change the password in SQL Server first. In SQL Server Management Studio, open **Security → Logins**, right-click `sa`, choose **Properties** and type the new password twice. Then put the same password in `.env`. You can also empty the line `MSSQL_ADMIN_PASSWORD=` and run the setup, which then asks for the password. If nobody knows the old password, follow Microsoft's guide [Connect to SQL Server when system administrators are locked out](https://learn.microsoft.com/sql/database-engine/configure-windows/connect-to-sql-server-when-system-administrators-are-locked-out).
+
+Never change `DATA_ENCRYPTION_KEY`. It is not a password: a new key cannot read the answers already stored.
+
 ## Problems
+
+On Windows, see also the list in [WINDOWS_SETUP.md](WINDOWS_SETUP.md#problems).
 
 | Message | What to do |
 | --- | --- |
-| `Login failed for user 'sa'` | Wrong `MSSQL_ADMIN_PASSWORD`, or SQL Server authentication is off (Windows step 2, Mixed Mode). |
-| `Failed to connect to 127.0.0.1:1433` | SQL Server is not running, TCP/IP is off, or the port is not 1433 (Windows step 2). On a Mac: `docker compose up -d`. |
+| `Login failed for user 'sa'` | Wrong `MSSQL_ADMIN_PASSWORD`, or SQL Server authentication is off (Windows step 2, Mixed Mode). See [Changing the database passwords](#changing-the-database-passwords). |
+| `Failed to connect to 127.0.0.1:1433` | SQL Server is not running, TCP/IP is off, or the port is not 1433 (Windows step 2). With Docker Desktop: `npm run start:local` starts it. |
+| `Port 1433 is used by ...` | Another SQL Server holds the port: an older GrowTern container (let the setup stop it) or a SQL Server installed on this computer (stop it, or let GrowTern use it as in [Windows](#windows)). |
 | `DATA_ENCRYPTION_KEY is missing` | Run `npm run setup:env`. If the data were already collected, restore the key from your backup instead: a new key cannot read old answers. |
 | `The study is not open yet: the posting-based weight model has not been installed` | `STUDY_PHASE=main` needs the final model (`npm run model:build`). |
-| `Port 3000 is in use` | `npm start -- -p 3001`, then open http://localhost:3001. |
+| `Port 3000 is in use` | GrowTern may already run in another window. Otherwise: `npm start -- -p 3002`, then open http://localhost:3002 (3001 is for the placeholder data). |
 | Changes in `.env` have no effect | Stop the system (Ctrl+C) and start it again. A new `model.json` also needs `npm run build`. |

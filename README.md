@@ -13,15 +13,19 @@ The `main` branch keeps the original website (the 200-item knowledge test, the 1
 
 ## Run it on your computer
 
-You need Node.js 22 or newer and SQL Server 2022 or 2025 Express. Step-by-step instructions for Windows and Mac are in **[docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)**.
+You need Node.js 22 or newer and Docker Desktop (for SQL Server 2025 Express), or SQL Server 2022 or 2025 Express installed directly.
+
+**Windows:** extract the zip file to `C:\`, double-click `1-Setup.cmd` once, then `2-Start-GrowTern.cmd` each time. `3-Start-Placeholder.cmd` opens the placeholder data. The steps are in **[docs/WINDOWS_SETUP.md](docs/WINDOWS_SETUP.md)**.
+
+**Mac or Linux** ([docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)):
 
 ```bash
 npm ci
-npm run setup:env        # creates .env with a new encryption key; then put the SQL Server sa password in .env
-npm run db:setup         # creates the database, the tables and the app's own login
-npm run build
-npm start                # http://localhost:3000 (this computer only)
+npm run setup:local      # .env, SQL Server in Docker Desktop, the database, the build (asks for the sa password; Enter creates one)
+npm run start:local      # http://localhost:3000 (this computer only); add -- --placeholder for the placeholder data
 ```
+
+The separate steps still work: `npm run setup:env`, `npm run db:setup`, `npm run build`, `npm start`.
 
 `npm run study:check` lists anything that blocks the current study phase.
 
@@ -56,6 +60,8 @@ Restart the app after changing them.
 
 | Command | Use |
 | --- | --- |
+| `npm run setup:local` | The whole local setup, step by step (`1-Setup.cmd` on Windows). Safe to run again; it keeps the settings and the data. |
+| `npm run start:local [-- --placeholder]` | Start SQL Server and the website and open the browser (`2-Start-GrowTern.cmd`, `3-Start-Placeholder.cmd` on Windows). |
 | `npm run setup:env` | Create `.env` with a new `DATA_ENCRYPTION_KEY` and app password. Never overwrites a value. |
 | `npm run db:setup` | Create or update the database (safe to run again). |
 | `npm run study:check` | Pre-flight check before the pilot or the main collection. |
@@ -110,6 +116,9 @@ Hosting needs the research team's approval first. When approved: a Supabase proj
 ## Directory structure
 
 ```
+1-Setup.cmd, 2-Start-GrowTern.cmd,   Windows: double-click to set up and start (docs/WINDOWS_SETUP.md)
+3-Start-Placeholder.cmd
+compose.yaml                         SQL Server 2025 Express in Docker Desktop
 database/mssql/001_schema.sql        SQL Server tables (local)
 database/postgres/                   PostgreSQL / Supabase tables and row-level security
 docs/                                setup guide, researcher guide, research-alignment reports, CSV templates

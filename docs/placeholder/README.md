@@ -46,6 +46,8 @@ npm run build                # once
 npm run placeholder:start    # http://localhost:3001
 ```
 
+On Windows, double-click `3-Start-Placeholder.cmd` instead (or run `npm run start:local -- --placeholder` on a Mac). It also creates the placeholder data the first time.
+
 Sign in as `respondent01@placeholder.invalid` to `respondent54@placeholder.invalid` with the password `placeholder-pass`. Every page shows a "Placeholder data" banner, and the results and the career-path page say that the weights come from made-up postings. The study's own app (`npm start`, http://localhost:3000) keeps the study's database and model; the placeholder accounts do not exist there.
 
 ## Replacing it with the real data

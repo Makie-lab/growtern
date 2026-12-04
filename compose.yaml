@@ -1,7 +1,11 @@
-# SQL Server 2025 Express for a Mac or Linux computer (Docker Desktop). See docs/LOCAL_SETUP.md.
-#   docker compose up -d      start it (the data stay in the volume growtern-sql)
+# SQL Server 2025 Express in Docker Desktop (Windows, Mac or Linux).
+# Windows: 1-Setup.cmd does everything (docs/WINDOWS_SETUP.md). Mac or Linux: npm run setup:local (docs/LOCAL_SETUP.md).
+#   docker compose up -d      start it (the data stay in the volume growtern-study_growtern-sql)
 #   docker compose down       stop it (the data are kept)
 # The administrator password comes from MSSQL_ADMIN_PASSWORD in .env.
+# The fixed project name keeps the same SQL Server data when a newer GrowTern folder is used.
+name: growtern-study
+
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2025-latest
