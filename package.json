@@ -54,5 +54,10 @@
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "allowScripts": {
+    "@tailwindcss/oxide": false,
+    "esbuild": false,
+    "unrs-resolver": false
   }
 }
