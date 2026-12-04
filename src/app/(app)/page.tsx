@@ -7,6 +7,7 @@ import { fmtRank, fmtRF, fmtS } from "@/lib/study/format";
 import { loadState, progressOf } from "@/lib/study/service";
 import { studyMode } from "@/lib/study/settings";
 import { pathwayById, pathways } from "@/data/study/pathways";
+import { ROLES } from "@/data/study/roles";
 import { expertPathways, experts } from "@/data/experts";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ const FEATURES = [
     href: "/assessment",
     Icon: ClipboardCheck,
     title: "Questionnaire A",
-    body: "Rate yourself on 22 competencies and enter your grades in 17 BSIT courses. About 30 to 40 minutes.",
+    body: "Enter your grades in 17 BSIT courses and rate yourself on 22 competencies. About 30 to 40 minutes.",
   },
   {
     href: "/career-path#ahp",
@@ -27,8 +28,8 @@ const FEATURES = [
   {
     href: "/career-path",
     Icon: Target,
-    title: "Readiness ranking",
-    body: "The four pathways ranked by your match score, with your requirement fit for each.",
+    title: "Recommended pathway and roles",
+    body: "The four pathways ranked by your match score, and entry-level job roles in your best-matching pathway.",
   },
   {
     href: "/assessment",
@@ -106,11 +107,20 @@ export default async function HomePage() {
           <div className="glass-card-subtle p-5">
             {result ? (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-1">Your strongest match right now</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-1">Recommended career pathway</p>
                 {result.recommended.map((id) => (
-                  <p key={id} className="text-xl font-bold" style={{ color: pathwayById[id].color }}>
-                    {pathwayById[id].shortName}
-                  </p>
+                  <div key={id} className="mb-1">
+                    <p className="text-xl font-bold" style={{ color: pathwayById[id].color }}>
+                      {pathwayById[id].shortName}
+                    </p>
+                    <p className="text-xs opacity-70">
+                      {ROLES[id]
+                        .slice(0, 3)
+                        .map((r) => r.title)
+                        .join(", ")}
+                      , and more
+                    </p>
+                  </div>
                 ))}
                 <p className="text-xs opacity-60 mb-4">
                   {result.recommended.length > 1 ? "Tied for the top rank" : `Match score ${fmtS(result.pathways[0].S)} · fit ${fmtRF(result.pathways[0].RF)}`}
@@ -123,7 +133,7 @@ export default async function HomePage() {
               <>
                 <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-3">How it works</p>
                 <ol className="space-y-3 text-xs">
-                  {["Create your account and give consent", "Answer Parts I to IV", "View your readiness ranking and gaps", "Answer Part V (usability)"].map((step, i) => (
+                  {["Create your account: consent and Part I", "Enter your grades (Part II), then rate yourself (Part III)", "See your recommended pathway, roles and gaps", "Answer Part IV (usability)"].map((step, i) => (
                     <li key={step} className="flex items-center gap-3">
                       <span className="w-6 h-6 rounded-full accent-bg accent-text text-[11px] font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
                       <span className="opacity-75">{step}</span>

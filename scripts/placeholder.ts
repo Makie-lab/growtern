@@ -81,7 +81,7 @@ function runTool(script: string, args: string[]) {
 // ───────────────────────────── create ─────────────────────────────
 
 type Group = "graduating" | "fresh_graduate";
-type Finish = "complete" | "submitted" | "stopped_part2" | "stopped_part3";
+type Finish = "complete" | "submitted" | "profile_only" | "stopped_self_assessment";
 
 interface Plan {
   n: number;
@@ -95,8 +95,8 @@ function respondentPlan(): Plan[] {
   const plan: Plan[] = [];
   for (let n = 1; n <= 35; n++) plan.push({ n, group: "graduating", finish: "complete", expertReview: ![4, 12, 23, 31].includes(n) });
   for (let n = 36; n <= 50; n++) plan.push({ n, group: "fresh_graduate", finish: "complete", expertReview: ![39, 47].includes(n) });
-  plan.push({ n: 51, group: "graduating", finish: "stopped_part2", expertReview: true });
-  plan.push({ n: 52, group: "graduating", finish: "stopped_part3", expertReview: false });
+  plan.push({ n: 51, group: "graduating", finish: "profile_only", expertReview: true });
+  plan.push({ n: 52, group: "graduating", finish: "stopped_self_assessment", expertReview: false });
   plan.push({ n: 53, group: "graduating", finish: "submitted", expertReview: true });
   plan.push({ n: 54, group: "fresh_graduate", finish: "submitted", expertReview: true });
   return plan;
@@ -108,12 +108,10 @@ async function create() {
   const { setupMssql } = await import("@/lib/db/setup");
   const { getDb } = await import("@/lib/db");
   const repo = await import("@/lib/db/repo");
-  const auth = await import("@/lib/auth/core");
   const study = await import("@/lib/study/service");
   const { studyModel, modelChecksum } = await import("@/data/study/model");
   const { pathways, COMPETENCY_CODES } = await import("@/data/study/pathways");
   const { courses } = await import("@/data/study/courses");
-  const { CHALLENGES, STRATEGIES } = await import("@/data/study/survey");
   const { PLACEHOLDER_PASSWORD } = await import("@/lib/study/settings");
   if (studyModel.kind !== "placeholder") fail("src/data/study/model.placeholder.json does not hold a placeholder model.");
 
@@ -134,14 +132,6 @@ async function create() {
   const grade = (s: number): string | null =>
     s >= 4.6 ? "1.00" : s >= 4.25 ? "1.25" : s >= 3.9 ? "1.50" : s >= 3.5 ? "1.75" : s >= 3.1 ? "2.00" : s >= 2.7 ? "2.25" : s >= 2.3 ? "2.50" : s >= 1.9 ? "2.75" : s >= 1.4 ? "3.00" : null;
 
-  // How often each Part II item is checked (made up, to give the frequency tables some shape).
-  const challengeRate: Record<string, number> = { C1: 0.6, C2: 0.45, C3: 0.55, C4: 0.4, C5: 0.5, C6: 0.35, C7: 0.3, C8: 0.25, C9: 0.5, C10: 0.45 };
-  const strategyRate: Record<string, number> = { S1: 0.55, S2: 0.4, S3: 0.35, S4: 0.3, S5: 0.25, S6: 0.3, S7: 0.5, S8: 0.45, S9: 0.6, S10: 0.4 };
-  const others: Record<number, { challengesOther?: string; strategiesOther?: string }> = {
-    8: { challengesOther: "Placeholder: not sure whether to work abroad" },
-    20: { strategiesOther: "Placeholder: asked a relative who works in IT" },
-    41: { challengesOther: "Placeholder: no laptop for practice at home" },
-  };
   const ratingBias: Record<string, number> = { TS5: 0.4, SA5: 0.3, SD5: 0.1, SD6: -0.1, TS6: -0.3, DA2: -0.3, SA4: -0.4 };
   const jobs: (string | null)[] = ["SD", "SD", "SD", "SD", "TS", "TS", "TS", "DA", "DA", "SA", "other_it", "other_it", "non_it", "not_working", null, "SD"];
   // Courses still ahead (graduating) or not chosen (both groups): [not yet, not passed/not taken].
@@ -157,7 +147,7 @@ async function create() {
 
   const ctx = { phase: "main" as const, model: studyModel, modelChecksum, withdrawalOpen: true, placeholder: true };
   const end = Date.now() - 60 * 60 * 1000;
-  // Graduation months relative to today, so Part I's windows hold whenever this runs:
+  // Graduation months relative to today, so the windows of Part I hold whenever this runs:
   // fresh graduates 4 or 8 months ago, graduating students 7 months ahead.
   const month = (offset: number) => {
     const d = new Date(end);
@@ -189,13 +179,7 @@ async function create() {
         entries[k.no] = grade(pathwayAbility + 0.3 + normal() * 0.55) ?? "not_passed";
       }
     }
-    const part2 = {
-      challenges: CHALLENGES.map((c) => c.code).filter((c) => rand() < challengeRate[c]),
-      strategies: STRATEGIES.map((s) => s.code).filter((s) => rand() < strategyRate[s]),
-      challengesOther: others[r.n]?.challengesOther ?? "",
-      strategiesOther: others[r.n]?.strategiesOther ?? "",
-    };
-    const part1 = fresh
+    const profile = fresh
       ? { status: r.group, ...month(r.n % 3 === 0 ? -8 : -4), currentJob: jobs[jobIndex++ % jobs.length] }
       : { status: r.group, ...month(7), currentJob: null };
     const attitude = 0.7 + normal() * 0.55;
@@ -206,21 +190,24 @@ async function create() {
     let t = end - (20 - (r.n * 20) / 55) * 24 * 60 * 60 * 1000 - rand() * 6 * 60 * 60 * 1000;
     const at = (minMinutes: number, maxMinutes: number) => new Date((t += (minMinutes + rand() * (maxMinutes - minMinutes)) * 60 * 1000));
 
-    const session = await auth.signUp(
+    // Sign-up: the consent, Part I and the account, together (3 to 7 minutes of reading and typing).
+    const session = await study.signUpRespondent(
       db,
-      { fullName: `Placeholder Respondent ${nn}`, email: `respondent${nn}@placeholder.invalid`, password: PLACEHOLDER_PASSWORD, confirmPassword: PLACEHOLDER_PASSWORD },
-      at(0, 1),
+      {
+        account: { fullName: `Placeholder Respondent ${nn}`, email: `respondent${nn}@placeholder.invalid`, password: PLACEHOLDER_PASSWORD, confirmPassword: PLACEHOLDER_PASSWORD },
+        consent: { eligibility: true, participation: true, expertReview: r.expertReview },
+        profile,
+      },
+      ctx,
+      at(3, 7),
     );
     const id = session.account.accountId;
-    await study.saveConsent(db, id, { eligibility: true, participation: true, expertReview: r.expertReview }, ctx, at(1, 3));
-    await study.savePart(db, id, "part1", part1, at(2, 4));
-    await study.savePart(db, id, "part2", part2, at(3, 6));
-    if (r.finish !== "stopped_part2") {
-      const rated = r.finish === "stopped_part3" ? Object.fromEntries(Object.entries(ratings).slice(0, 15)) : ratings;
-      await study.savePart(db, id, "part3", rated, at(9, 16));
+    if (r.finish !== "profile_only") {
+      await study.savePart(db, id, "grades", { entries, confirmed: true }, at(6, 10));
+      const rated = r.finish === "stopped_self_assessment" ? Object.fromEntries(Object.entries(ratings).slice(0, 15)) : ratings;
+      await study.savePart(db, id, "selfRatings", rated, at(9, 16));
     }
     if (r.finish === "complete" || r.finish === "submitted") {
-      await study.savePart(db, id, "part4", { entries, confirmed: true }, at(6, 10));
       await study.submit(db, id, ctx, at(1, 2));
       if (r.finish === "complete") {
         await study.markViewed(db, id, at(3, 6));

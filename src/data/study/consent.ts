@@ -1,13 +1,19 @@
 /**
- * Informed Consent and Data Privacy Statement of Questionnaire A (Appendix D),
- * copied word for word, plus the pilot-test variant (Phase 2 item D2).
+ * Informed Consent and Data Privacy Statement of Questionnaire A (Appendix D), plus the
+ * pilot-test variant (Phase 2 item D2). It is shown when the account is created, before
+ * Part I.
+ *
+ * Version 2 (November 2026) follows the research team's changes: the Challenges and
+ * Strategies part was removed, Part I moved to account creation, the grades come before
+ * the self-assessment, and the results recommend entry-level roles. The paper's Appendix D
+ * needs the same wording (docs/research-alignment/PAPER_REVISION_NOTES.md, R14).
  *
  * Change CONSENT_VERSION whenever the wording changes, so every stored consent
  * record shows which text the respondent agreed to.
  */
 
-export const CONSENT_VERSION = "appendix-d-2026-11";
-export const PILOT_CONSENT_VERSION = "pilot-2026-11";
+export const CONSENT_VERSION = "appendix-d-2026-11-v2";
+export const PILOT_CONSENT_VERSION = "pilot-2026-11-v2";
 
 /** The research team's contact named in the consent statement (Contact section). */
 export const RESEARCH_CONTACT = { name: "Kendall Xavier R. Solis", email: "kendall.x.r.solis@gmail.com" };
@@ -16,12 +22,12 @@ export const STUDY_TITLE =
   "Web-Based Career Pathway Recommendation for BSIT Graduating Students and Fresh Graduates of PUP Quezon City Using AHP-Weighted Competency Matching";
 
 export const ORDER_OF_COMPLETION =
-  "Answer Parts I to IV first. When you submit Part IV, the system generates your results. View your readiness ranking, match scores, requirement fit scores, competency gaps, and the learning resources linked to your gaps. Only after you have viewed your results, answer Part V (System Usability Scale and one additional item).";
+  "Part I (Demographic Profile) is part of creating your account, after this consent. Then answer Part II (Academic Grade Intake) and Part III (Competency Self-Assessment). When you submit Part III, the system generates your results. View your readiness ranking, your recommended career pathway and entry-level job roles, match scores, requirement fit scores, competency gaps, and the learning resources linked to your gaps. Only after you have viewed your results, answer Part IV (System Usability Scale and one additional item).";
 
 export const CONSENT_SECTIONS: { heading: string; text: string }[] = [
   {
     heading: "Purpose of the study.",
-    text: "You are invited to take part in a study by BSIT students of the Polytechnic University of the Philippines Quezon City (PUPQC). The study develops and evaluates a web-based system that ranks four IT career pathways (Software Development, Technical Support, Systems Analysis, and Data) based on competency self-ratings and academic grades. It also shows free learning resources linked to your largest competency gaps. The study also describes the challenges and strategies of BSIT students and graduates in choosing a pathway. Your data are used only for this purpose.",
+    text: "You are invited to take part in a study by BSIT students of the Polytechnic University of the Philippines Quezon City (PUPQC). The study develops and evaluates a web-based system that ranks four IT career pathways (Software Development, Technical Support, Systems Analysis, and Data) based on competency self-ratings and academic grades, and recommends entry-level job roles in the pathway that fits you best. It also shows free learning resources linked to your largest competency gaps. Your data are used only for this purpose.",
   },
   {
     heading: "Who may take part.",
@@ -29,7 +35,7 @@ export const CONSENT_SECTIONS: { heading: string; text: string }[] = [
   },
   {
     heading: "Data collected.",
-    text: "Your respondent status, expected or actual graduation date, and, if you are a BSIT Fresh Graduate and choose to answer, the pathway of your current job (Part I); your answers on career challenges and strategies (Part II); your competency self-ratings (Part III); your final grades in the listed BSIT courses (Part IV); your usability ratings of the system and your answer to one item on whether the results told you what to do next (Part V); and the details needed for your system account. You are not asked for your student number. The system does not record which learning resources you open. The questionnaire takes about 30 to 40 minutes, including the time to view your results.",
+    text: "The details needed for your system account; your respondent status, expected or actual graduation date, and, if you are a BSIT Fresh Graduate and choose to answer, the pathway of your current job (Part I, filled in when you create your account); your final grades in the listed BSIT courses (Part II); your competency self-ratings (Part III); and your usability ratings of the system and your answer to one item on whether the results told you what to do next (Part IV). You are not asked for your student number. The system does not record which learning resources you open. The questionnaire takes about 30 to 40 minutes, including the time to view your results.",
   },
   {
     heading: "Voluntary participation.",

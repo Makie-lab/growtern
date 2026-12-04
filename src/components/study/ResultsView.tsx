@@ -1,7 +1,8 @@
-import { Award, BookOpen, ExternalLink, FlaskConical, Info, Target } from "lucide-react";
+import { ArrowDown, Award, BookOpen, Briefcase, ExternalLink, FlaskConical, Info, Target } from "lucide-react";
 import PathwayIcon from "@/components/assessment/PathwayIcon";
 import { competencyByCode, pathwayById, type PathwayId } from "@/data/study/pathways";
 import { resourcesFor } from "@/data/study/resources";
+import { ROLES, ROLES_SOURCE_NOTE } from "@/data/study/roles";
 import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
 import type { PathwayResult, RespondentResult } from "@/lib/study/scoring";
 import { PLACEHOLDER_NOTE, PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
@@ -74,6 +75,13 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
         </div>
       </div>
 
+      <p className="text-xs mb-4 flex gap-1.5">
+        <Briefcase size={13} className="flex-shrink-0 mt-0.5 opacity-60" />
+        <span>
+          <span className="font-semibold">Entry-level roles:</span> <span className="opacity-75">{ROLES[p.pathway].map((r) => r.title).join(", ")}</span>
+        </span>
+      </p>
+
       <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5">
         <Target size={14} /> Largest competency gaps
       </h4>
@@ -127,7 +135,7 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
               <tr className="text-left opacity-50 border-b border-[var(--hairline)]">
                 <th className="py-1.5 px-1 font-medium">Competency</th>
                 <th className="py-1.5 px-1 font-medium text-right" title="Self-rating (Part III)">A</th>
-                <th className="py-1.5 px-1 font-medium text-right" title="Grade score (Part IV)">G</th>
+                <th className="py-1.5 px-1 font-medium text-right" title="Grade score (Part II)">G</th>
                 <th className="py-1.5 px-1 font-medium text-right" title="Composite score">C</th>
                 <th className="py-1.5 px-1 font-medium text-right">Weight</th>
                 <th className="py-1.5 px-1 font-medium text-right">Required</th>
@@ -161,23 +169,27 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
   );
 }
 
-/** Readiness ranking, scores, gaps and gap-linked resources (Chapter 3, Section 3.6.6). */
+/**
+ * The recommended career pathway with its entry-level roles, then the readiness ranking,
+ * scores, gaps and gap-linked resources (Chapter 3, Section 3.6.6).
+ */
 export default function ResultsView({ result, submittedAt }: { result: RespondentResult; submittedAt: Date | null }) {
   const recommended = new Set(result.recommended);
   const tiedTop = result.recommended.length > 1;
+  const top = result.pathways[0];
 
   return (
     <div className="space-y-6">
-      <section className="glass-card p-6 sm:p-8 relative overflow-hidden">
+      <section className="glass-card p-6 sm:p-8 relative overflow-hidden" aria-labelledby="recommendation-heading">
         <div
           className="absolute -top-20 -right-20 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none"
           style={{ background: pathwayById[result.recommended[0]].color }}
         />
         <div className="relative">
           <p className="eyebrow mb-2 flex items-center gap-1.5">
-            <Target size={14} /> {tiedTop ? "Your strongest matches right now (tied)" : "Your strongest match right now"}
+            <Award size={14} /> {tiedTop ? "Recommended career pathways (tied)" : "Recommended career pathway"}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+          <h2 id="recommendation-heading" className="text-3xl sm:text-4xl font-bold tracking-tight">
             {result.recommended.map((id, i) => (
               <span key={id} style={{ color: pathwayById[id].color }}>
                 {i > 0 && <span className="opacity-40 text-2xl"> and </span>}
@@ -187,10 +199,37 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
           </h2>
           <p className="text-sm opacity-65 mt-3 max-w-2xl">
             {tiedTop
-              ? `${names(result.recommended)} have the same match score, so they share the top rank.`
-              : "The four pathways below are ranked by your match score, the AHP-weighted sum of your competency scores."}
+              ? `${names(result.recommended)} have the same match score (Sₚ ${fmtS(top.S)} of 5), so they share the top rank.`
+              : `${pathwayById[top.pathway].shortName} has your highest match score (Sₚ ${fmtS(top.S)} of 5; requirement fit ${fmtRF(top.RF)}).`}{" "}
+            The match score combines your course grades (Part II) and your self-ratings (Part III), weighted by how often entry-level job postings ask for each
+            competency.
           </p>
-          {submittedAt && <p className="text-[11px] opacity-45 mt-2">Submitted {fmtDateTime(submittedAt)} (Philippine time)</p>}
+
+          <div className="mt-5 space-y-4">
+            {result.recommended.map((id) => {
+              const color = pathwayById[id].color;
+              return (
+                <div key={id}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider opacity-60 mb-2 flex items-center gap-1.5">
+                    <Briefcase size={13} /> {tiedTop ? `Entry-level roles in ${pathwayById[id].shortName}` : "Entry-level roles to look for"}
+                  </p>
+                  <ul className="flex flex-wrap gap-2">
+                    {ROLES[id].map((r) => (
+                      <li key={r.title} className="rounded-xl border px-3 py-1.5 text-sm" style={{ borderColor: `${color}55`, background: `${color}12` }}>
+                        <span className="font-semibold">{r.title}</span>
+                        {r.alsoCalled && <span className="block text-[10px] opacity-60">{r.alsoCalled}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={`#pathway-${id}`} className="text-xs font-semibold accent-text inline-flex items-center gap-1 mt-2">
+                    Your gaps and free resources for {pathwayById[id].shortName} <ArrowDown size={12} />
+                  </a>
+                </div>
+              );
+            })}
+            <p className="text-[11px] opacity-55 max-w-2xl">{ROLES_SOURCE_NOTE}</p>
+          </div>
+          {submittedAt && <p className="text-[11px] opacity-45 mt-3">Submitted {fmtDateTime(submittedAt)} (Philippine time)</p>}
         </div>
       </section>
 
@@ -254,13 +293,14 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
         <summary className="cursor-pointer font-semibold text-sm">How these scores are computed</summary>
         <ul className="list-disc pl-5 mt-3 space-y-1.5 opacity-75">
           <li>
-            Composite score: C = (A + G) / 2, where A is your Part III self-rating and G is the average converted grade of the mapped Part IV courses that have a final
+            Composite score: C = (A + G) / 2, where A is your Part III self-rating and G is the average converted grade of the mapped Part II courses that have a final
             grade. Without such a course, C = A.
           </li>
           <li>Match score: S<sub>p</sub> = Σ weight × C over the competencies of the pathway (0 to 5).</li>
           <li>Requirement fit: RF<sub>p</sub> = 100% × Σ weight × min(C / required level, 1).</li>
           <li>Deficit = max(0, required level − C). Gaps are ranked by weight × deficit; the three largest are shown with free resources.</li>
           <li>Ties: match scores are compared to 6 decimals; tied pathways share the average rank.</li>
+          <li>Recommended career pathway: the pathway with the best rank (with a tie, every pathway that shares it). Its entry-level roles are the job titles of the postings the weights were built from.</li>
           <li>
             Weights and required levels: model <code>{result.modelVersion}</code>
             {result.modelKind === "provisional"

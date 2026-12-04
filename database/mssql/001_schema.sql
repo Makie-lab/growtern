@@ -55,6 +55,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'ix_sessions_account' AND
 CREATE INDEX ix_sessions_account ON growtern.sessions (account_id);
 GO
 
+-- Part timestamps keep the numbering of the first Appendix D draft (renumbered in November 2026):
+-- part1_saved_at = Part I (profile, saved with the account), part4_saved_at = Part II (grades),
+-- part3_saved_at = Part III (self-ratings). part2_saved_at (the removed Challenges and Strategies) stays empty.
 IF OBJECT_ID(N'growtern.responses', N'U') IS NULL
 CREATE TABLE growtern.responses (
   respondent_id          UNIQUEIDENTIFIER NOT NULL,

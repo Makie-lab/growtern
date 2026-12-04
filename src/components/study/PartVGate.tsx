@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, ClipboardList, Loader2, Printer } from "lucid
 
 /**
  * Shown under the results. Once the results have been on screen for a moment, it tells the
- * server that they were viewed; only then does the server accept Part V (Appendix D, Part V).
+ * server that they were viewed; only then does the server accept Part IV (Appendix D, Part IV).
  */
 export default function PartVGate({ viewed, completed }: { viewed: boolean; completed: boolean }) {
   const [ready, setReady] = useState(viewed);
@@ -52,7 +52,7 @@ export default function PartVGate({ viewed, completed }: { viewed: boolean; comp
           </>
         ) : (
           <>
-            <h2 className="font-semibold">Last step: Part V. System Usability Scale</h2>
+            <h2 className="font-semibold">Last step: Part IV. System Usability Scale</h2>
             <p className="text-xs opacity-60">Now that you have viewed your results, answer 11 short statements about the system (about 3 minutes).</p>
             {failed && (
               <p className="text-xs text-red-500 mt-1" role="alert">
@@ -69,11 +69,11 @@ export default function PartVGate({ viewed, completed }: { viewed: boolean; comp
         {!completed &&
           (ready ? (
             <Link href="/assessment/usability" className="btn-primary text-sm px-5 py-2">
-              Answer Part V <ArrowRight size={15} />
+              Answer Part IV <ArrowRight size={15} />
             </Link>
           ) : (
             <span className="btn-primary text-sm px-5 py-2 opacity-50 cursor-wait" aria-disabled>
-              <Loader2 size={15} className="animate-spin" /> Part V
+              <Loader2 size={15} className="animate-spin" /> Part IV
             </span>
           ))}
       </div>

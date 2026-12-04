@@ -4,8 +4,9 @@
  * Researcher-only export for analysis (Chapter 3, 3.5 Phase 3 Step 4). Writes to
  * exports/<date-time>/ (ignored by Git):
  *   responses.csv  one row per respondent, keyed by the random UUID, with no name or e-mail:
- *                  consent and timestamps, Parts I to V, the stored scores and ranking, the
- *                  SUS score and the straight-lining flag (same rating on all 22 items).
+ *                  consent and timestamps, Part I (profile), Part II (grades), Part III
+ *                  (self-ratings) with the straight-lining flag (same rating on all 22 items),
+ *                  the stored scores, ranking and recommended pathway, and Part IV (SUS and item 11).
  *   baselines.csv  the same respondents scored with the baselines of Section 3.6.7 (direct-
  *                  rating and equal weights; self-ratings only; grades first) and the grade-
  *                  weight check of 3.6.6 (0.3 and 0.7), one row per respondent and variant.
@@ -34,7 +35,7 @@ async function main() {
   const { placeholderMode } = await import("@/lib/study/settings");
   const { COMPETENCY_CODES, PATHWAY_IDS } = await import("@/data/study/pathways");
   const { COURSE_NUMBERS } = await import("@/data/study/courses");
-  const { CHALLENGES, STRATEGIES, susScore } = await import("@/data/study/survey");
+  const { susScore } = await import("@/data/study/survey");
 
   const db = await getDb();
   const all = await repo.listResponses(db);
@@ -57,12 +58,11 @@ async function main() {
 
   const header = [
     "respondent_id", "phase", "status", "consent_version", "consented_at", "expert_review_consent",
-    "part1_saved_at", "part2_saved_at", "part3_saved_at", "part4_saved_at", "submitted_at", "results_viewed_at", "usability_saved_at",
-    "minutes_consent_to_submit", "minutes_consent_to_part_v", "model_version", "model_checksum",
+    "profile_saved_at", "grades_saved_at", "self_ratings_saved_at", "submitted_at", "results_viewed_at", "usability_saved_at",
+    "minutes_consent_to_submit", "minutes_consent_to_usability", "model_version", "model_checksum",
     "respondent_status", "grad_month", "grad_year", "current_job",
-    ...CHALLENGES.map((c) => c.code), "challenges_other", ...STRATEGIES.map((s) => s.code), "strategies_other",
+    ...COURSE_NUMBERS.map((n) => `course_${n}`), "grades_confirmed",
     ...COMPETENCY_CODES, "straight_lined",
-    ...COURSE_NUMBERS.map((n) => `course_${n}`), "part4_confirmed",
     ...PATHWAY_IDS.map((p) => `S_${p}`), ...PATHWAY_IDS.map((p) => `RF_${p}`), ...PATHWAY_IDS.map((p) => `rank_${p}`), "recommended",
     ...Array.from({ length: 10 }, (_, i) => `SUS${i + 1}`), "sus_score", "item11",
   ];
@@ -74,23 +74,21 @@ async function main() {
 
   for (const r of rows) {
     const { answers: a, results } = decryptResponse(r);
-    const ratings = a.part3 ?? {};
-    const entries = a.part4?.entries ?? {};
+    const ratings = a.selfRatings ?? {};
+    const entries = a.grades?.entries ?? {};
     const result = results?.result ?? null;
     const byPathway = (id: string) => result?.pathways.find((p) => p.pathway === id);
     table.push([
       r.respondentId, r.phase, r.status, r.consentVersion, iso(r.consentedAt), r.expertReviewConsent ? 1 : 0,
-      iso(r.part1SavedAt), iso(r.part2SavedAt), iso(r.part3SavedAt), iso(r.part4SavedAt), iso(r.submittedAt), iso(r.resultsViewedAt), iso(r.usabilitySavedAt),
+      iso(r.profileSavedAt), iso(r.gradesSavedAt), iso(r.selfRatingsSavedAt), iso(r.submittedAt), iso(r.resultsViewedAt), iso(r.usabilitySavedAt),
       minutes(r.consentedAt, r.submittedAt), minutes(r.consentedAt, r.usabilitySavedAt), r.modelVersion ?? "", r.modelChecksum ?? "",
-      a.part1?.status ?? "", a.part1?.gradMonth ?? "", a.part1?.gradYear ?? "", a.part1?.currentJob ?? "",
-      ...CHALLENGES.map((c) => (a.part2 ? (a.part2.challenges.includes(c.code) ? 1 : 0) : "")), a.part2?.challengesOther ?? "",
-      ...STRATEGIES.map((s) => (a.part2 ? (a.part2.strategies.includes(s.code) ? 1 : 0) : "")), a.part2?.strategiesOther ?? "",
+      a.profile?.status ?? "", a.profile?.gradMonth ?? "", a.profile?.gradYear ?? "", a.profile?.currentJob ?? "",
+      ...COURSE_NUMBERS.map((n) => entries[n] ?? ""), a.grades?.confirmed ? 1 : 0,
       ...COMPETENCY_CODES.map((c) => ratings[c] ?? ""),
       Object.keys(ratings).length === COMPETENCY_CODES.length ? (isStraightLined(ratings as Ratings) ? 1 : 0) : "",
-      ...COURSE_NUMBERS.map((n) => entries[n] ?? ""), a.part4?.confirmed ? 1 : 0,
       ...PATHWAY_IDS.map((p) => r6(byPathway(p)?.S)), ...PATHWAY_IDS.map((p) => r6(byPathway(p)?.RF)), ...PATHWAY_IDS.map((p) => byPathway(p)?.rank ?? ""),
       result?.recommended.join("|") ?? "",
-      ...Array.from({ length: 10 }, (_, i) => a.part5?.sus[i] ?? ""), a.part5 ? susScore(a.part5.sus) : "", a.part5?.item11 ?? "",
+      ...Array.from({ length: 10 }, (_, i) => a.usability?.sus[i] ?? ""), a.usability ? susScore(a.usability.sus) : "", a.usability?.item11 ?? "",
     ]);
 
     if (result && r.status !== "in_progress") {

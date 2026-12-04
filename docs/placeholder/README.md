@@ -27,7 +27,7 @@ npm run placeholder:create
 This makes a separate SQL Server database, `growtern_placeholder`, next to the study's database, which it never touches. It fills the database with:
 
 - 54 made-up respondents: 50 complete (35 BSIT Graduating Students and 15 BSIT Fresh Graduates, the paper's minimum sample) and 4 incomplete. 44 of the complete ones ticked the expert-review box, and one gives the same self-rating to all 22 competencies (the straight-lining flag).
-- Answers to Parts I to V scored with the placeholder model. Each made-up sitting takes 33 to 44 minutes.
+- Answers to Parts I to IV scored with the placeholder model, in the order of the system: the consent and Part I with the account, then Part II (grades) and Part III (self-ratings). Each made-up sitting takes 25 to 36 minutes from the consent to Part IV.
 
 Then it runs the real researcher tools on them and writes to `exports/placeholder/` (not in Git):
 

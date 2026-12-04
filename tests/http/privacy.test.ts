@@ -17,7 +17,8 @@ loadEnv();
 const BASE = (process.env.BASE_URL ?? "http://127.0.0.1:3000").replace(/\/$/, "");
 const run = randomBytes(3).toString("hex");
 const ip = `10.${randomBytes(1)[0]}.${randomBytes(1)[0]}.${randomBytes(1)[0]}`;
-const MARKER = `e2e-marker-${run}`;
+/** A second client address, so that the extra sign-up checks stay within the limit of 5 sign-ups a minute per client. */
+const ip2 = ip.replace(/\d+$/, (last) => String((Number(last) + 1) % 256));
 
 type Opts = { method?: string; body?: unknown; cookie?: string; origin?: string | null; headers?: Record<string, string>; raw?: string };
 
@@ -42,8 +43,21 @@ function sessionCookie(res: Response): { cookie: string; header: string } {
   return { cookie: header.split(";")[0], header };
 }
 
-async function signUp(name: string, email: string, password: string) {
-  const res = await call("/api/auth/sign-up", { method: "POST", body: { fullName: name, email, password, confirmPassword: password } });
+/** Graduation month and year k months before now (negative k: in the future). */
+function monthsAgo(k: number) {
+  const d = new Date();
+  const m = d.getFullYear() * 12 + d.getMonth() - k;
+  return { gradYear: Math.floor(m / 12), gradMonth: (m % 12) + 1 };
+}
+const consent = { eligibility: true, participation: true, expertReview: true };
+const profiles = {
+  freshGraduate: { status: "fresh_graduate", ...monthsAgo(6), currentJob: "TS" },
+  graduating: { status: "graduating", ...monthsAgo(-6), currentJob: null },
+};
+
+/** The sign-up form: the account, the consent and Part I, sent together. */
+async function signUp(name: string, email: string, password: string, profile: Record<string, unknown> = profiles.graduating) {
+  const res = await call("/api/auth/sign-up", { method: "POST", body: { fullName: name, email, password, confirmPassword: password, consent, profile } });
   assert.equal(res.status, 201, await res.clone().text());
   return sessionCookie(res);
 }
@@ -124,7 +138,7 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
       assert.match(res.headers.get("location") ?? "", /\/sign-in\?redirect_url=/);
     }
     assert.deepEqual(await json(await call("/api/auth/session")), { account: null });
-    assert.equal((await call("/api/questionnaire", { method: "PUT", body: { step: "part3", data: ratings } })).status, 401);
+    assert.equal((await call("/api/questionnaire", { method: "PUT", body: { step: "selfRatings", data: ratings } })).status, 401);
     assert.equal((await call("/api/questionnaire/submit", { method: "POST", body: {} })).status, 401);
     assert.equal((await call("/api/account/export")).status, 401);
     assert.equal((await call("/api/account", { method: "PATCH", body: { fullName: "X Y" } })).status, 401);
@@ -132,9 +146,18 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
 
   test("sign-up checks the input and sets a safe session cookie", async (t) => {
     if (!reachable) return t.skip("server not running");
-    const short = await call("/api/auth/sign-up", { method: "POST", body: { fullName: users.a.name, email: users.a.email, password: "short", confirmPassword: "short" } });
+    const account = { fullName: users.a.name, email: users.a.email, password: users.a.password, confirmPassword: users.a.password };
+    const short = await call("/api/auth/sign-up", { method: "POST", body: { ...account, password: "short", confirmPassword: "short", consent, profile: profiles.freshGraduate } });
     assert.equal(short.status, 400);
-    const { cookie, header } = await signUp(users.a.name, users.a.email, users.a.password);
+    const other = { "x-forwarded-for": ip2 };
+    const noConsent = await call("/api/auth/sign-up", { method: "POST", headers: other, body: { ...account, profile: profiles.freshGraduate } });
+    assert.equal(noConsent.status, 400);
+    assert.equal((await json(noConsent)).part, "consent", "the error names the step of the form");
+    const badProfile = await call("/api/auth/sign-up", { method: "POST", headers: other, body: { ...account, consent, profile: { ...profiles.freshGraduate, ...monthsAgo(30) } } });
+    assert.equal(badProfile.status, 400);
+    assert.equal((await json(badProfile)).part, "profile");
+    assert.equal((await call("/api/auth/sign-in", { method: "POST", body: { email: users.a.email, password: users.a.password } })).status, 401, "no account was created");
+    const { cookie, header } = await signUp(users.a.name, users.a.email, users.a.password, profiles.freshGraduate);
     cookies.a = cookie;
     assert.match(header, /HttpOnly/i);
     assert.match(header, /SameSite=lax/i);
@@ -142,7 +165,10 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
     assert.match(header, /Max-Age=604800/);
     if (BASE.startsWith("http://")) assert.doesNotMatch(header, /Secure/i, "no Secure flag over plain HTTP (COOKIE_SECURE=auto)");
     assert.equal(cookie.split("=")[1].length, 43, "256-bit random token");
-    const dup = await call("/api/auth/sign-up", { method: "POST", body: { fullName: "Someone Else", email: users.a.email.toUpperCase(), password: "another-pass-1", confirmPassword: "another-pass-1" } });
+    const dup = await call("/api/auth/sign-up", {
+      method: "POST",
+      body: { fullName: "Someone Else", email: users.a.email.toUpperCase(), password: "another-pass-1", confirmPassword: "another-pass-1", consent, profile: profiles.graduating },
+    });
     assert.equal(dup.status, 409);
     const me = await json(await call("/api/auth/session", { cookie: cookies.a }));
     assert.deepEqual(me, { account: { email: users.a.email, name: users.a.name } });
@@ -182,31 +208,30 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
     }
   });
 
-  test("Questionnaire A from consent to Part V, with Part V locked until the results are viewed", async (t) => {
+  test("Questionnaire A: Part I with the account, then Parts II and III, results, and Part IV locked until the results are viewed", async (t) => {
     if (!reachable) return t.skip("server not running");
     const put = (step: string, data: unknown) => call("/api/questionnaire", { method: "PUT", cookie: cookies.a, body: { step, data } });
-    assert.equal((await put("part1", { status: "graduating", gradMonth: 6, gradYear: 2027 })).status, 400, "consent comes first");
-    assert.equal((await put("consent", { eligibility: true, participation: false })).status, 400);
-    assert.equal((await put("consent", { eligibility: true, participation: true, expertReview: true })).status, 200);
-    const now = new Date();
-    assert.equal((await put("part1", { status: "fresh_graduate", gradMonth: now.getMonth() + 1, gradYear: now.getFullYear() - 1, currentJob: "TS" })).status, 200);
-    assert.equal((await put("part2", { challenges: ["C1", "C9"], challengesOther: MARKER, strategies: ["S6"], strategiesOther: "" })).status, 200);
-    assert.equal((await put("part3", ratings)).status, 200);
-    assert.equal((await put("part4", { entries, confirmed: true })).status, 200);
+    assert.equal((await put("start", { consent, profile: profiles.freshGraduate })).status, 409, "the consent and Part I came with the account");
+    assert.equal((await put("part2", { challenges: ["C1"] })).status, 400, "the Challenges and Strategies part no longer exists");
+    assert.equal((await put("grades", { entries, confirmed: true })).status, 200);
+    assert.equal((await put("selfRatings", ratings)).status, 200);
 
-    assert.equal((await call("/api/questionnaire/usability", { method: "PUT", cookie: cookies.a, body: { sus: Array(10).fill(3), item11: 4 } })).status, 400, "Part V before submission");
+    assert.equal((await call("/api/questionnaire/usability", { method: "PUT", cookie: cookies.a, body: { sus: Array(10).fill(3), item11: 4 } })).status, 400, "Part IV before submission");
     assert.equal((await call("/api/questionnaire/submit", { method: "POST", cookie: cookies.a, body: {} })).status, 200);
     assert.equal((await call("/api/questionnaire/submit", { method: "POST", cookie: cookies.a, body: {} })).status, 409, "one response per account");
-    assert.equal((await put("part3", { ...ratings, SD1: 5 })).status, 409, "submitted answers are read-only");
+    assert.equal((await put("selfRatings", { ...ratings, SD1: 5 })).status, 409, "submitted answers are read-only");
+    assert.equal((await put("profile", profiles.freshGraduate)).status, 409);
 
     const result = await call("/assessment/result", { cookie: cookies.a });
     assert.equal(result.status, 200);
     const html = await result.text();
+    assert.match(html, /Recommended career pathway/);
+    assert.match(html, /Entry-level roles/);
     assert.match(html, /Readiness ranking/);
     assert.match(html, /snapshot of your readiness/);
 
     const early = await call("/assessment/usability", { cookie: cookies.a });
-    assert.equal(early.status, 307, "Part V page waits for the results to be viewed");
+    assert.equal(early.status, 307, "Part IV page waits for the results to be viewed");
     assert.equal((await call("/api/questionnaire/usability", { method: "PUT", cookie: cookies.a, body: { sus: Array(10).fill(3), item11: 4 } })).status, 400);
     assert.equal((await call("/api/questionnaire/viewed", { method: "POST", cookie: cookies.a, body: {} })).status, 200);
     assert.equal((await call("/assessment/usability", { cookie: cookies.a })).status, 200);
@@ -222,10 +247,15 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
     const report = await call("/reports/result", { cookie: cookies.b });
     assert.equal(report.status, 404);
     const exportB = await (await call("/api/account/export", { cookie: cookies.b })).text();
-    assert.ok(exportB.includes(users.b.email) && !exportB.includes(users.a.email) && !exportB.includes(MARKER));
+    assert.ok(exportB.includes(users.b.email) && !exportB.includes(users.a.email) && !exportB.includes("fresh_graduate"));
     const dash = await (await call("/dashboard", { cookie: cookies.b })).text();
     assert.ok(!dash.includes(users.a.email) && !dash.includes(users.a.name));
-    assert.equal((await call("/api/questionnaire", { method: "PUT", cookie: cookies.b, body: { step: "part3", data: ratings } })).status, 400, "B has no response of its own yet");
+    // B's drafts go to B's own response only.
+    assert.equal((await call("/api/questionnaire", { method: "PUT", cookie: cookies.b, body: { step: "selfRatings", data: { SD1: 1 } } })).status, 200);
+    const ownB = JSON.parse(await (await call("/api/account/export", { cookie: cookies.b })).text());
+    assert.equal(ownB.study.answers.selfRatings.SD1, 1);
+    const stillA = JSON.parse(await (await call("/api/account/export", { cookie: cookies.a })).text());
+    assert.equal(stillA.study.answers.selfRatings.SD1, ratings.SD1, "A's answers are unchanged");
 
     // The old ID-based result and report addresses no longer exist, even for a signed-in user.
     assert.equal((await call(`/reports/${randomUUID()}`, { cookie: cookies.b })).status, 404);
@@ -239,7 +269,9 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
     assert.ok(!reportHtml.includes(users.a.name) && !reportHtml.includes(users.a.email), "the report carries no name or e-mail");
     const exportA = await call("/api/account/export", { cookie: cookies.a });
     assert.equal(exportA.headers.get("cache-control"), "no-store");
-    assert.ok((await exportA.text()).includes(MARKER), "the owner can download their own answers");
+    const ownA = JSON.parse(await exportA.text());
+    assert.equal(ownA.study.answers.profile.status, "fresh_graduate", "the owner can download their own answers");
+    assert.equal(ownA.study.answers.grades.entries["2"], "1.75");
   });
 
   test("the database stores answers encrypted, passwords hashed and only hashes of session tokens", async (t) => {
@@ -256,7 +288,7 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
       const links = await db.query("SELECT respondent_id FROM growtern.respondent_links WHERE account_id = @id", { id: String(accounts[0].account_id) });
       const responses = await db.query("SELECT * FROM growtern.responses WHERE respondent_id = @id", { id: String(links[0].respondent_id) });
       const raw = JSON.stringify(responses[0]);
-      assert.ok(!raw.includes(MARKER) && !raw.includes("fresh_graduate") && !raw.includes(users.a.email), "no answer or e-mail in clear");
+      assert.ok(!raw.includes("fresh_graduate") && !raw.includes("gradYear") && !raw.includes(users.a.email), "no answer or e-mail in clear");
       assert.match(String(responses[0].answers_enc), /^v1\./);
       assert.match(String(responses[0].results_enc), /^v1\./);
       assert.ok(!Object.keys(responses[0]).some((k) => /email|name|account/.test(k)), "responses has no account columns");
@@ -273,11 +305,12 @@ describe(`HTTP privacy and workflow checks against ${BASE}`, () => {
 
   test("withdrawal deletes the answers; deleting the account ends everything", async (t) => {
     if (!reachable) return t.skip("server not running");
-    assert.equal((await call("/api/questionnaire", { method: "PUT", cookie: cookies.b, body: { step: "consent", data: { eligibility: true, participation: true } } })).status, 200);
     assert.equal((await call("/api/questionnaire/withdraw", { method: "POST", cookie: cookies.b, body: { action: "withdraw", password: "wrong-password" } })).status, 401);
     assert.equal((await call("/api/questionnaire/withdraw", { method: "POST", cookie: cookies.b, body: { action: "withdraw", password: users.b.password } })).status, 200);
     const data = JSON.parse(await (await call("/api/account/export", { cookie: cookies.b })).text());
     assert.equal(data.study, null);
+    const restart = { step: "start", data: { consent, profile: profiles.graduating } };
+    assert.equal((await call("/api/questionnaire", { method: "PUT", cookie: cookies.b, body: restart })).status, 200, "after a withdrawal the account can start again");
     assert.equal((await call("/api/account", { method: "DELETE", cookie: cookies.b, body: { password: "wrong-password" } })).status, 401);
     assert.equal((await call("/api/account", { method: "DELETE", cookie: cookies.b, body: { password: users.b.password } })).status, 200);
     assert.deepEqual(await json(await call("/api/auth/session", { cookie: cookies.b })), { account: null });

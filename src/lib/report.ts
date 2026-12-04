@@ -5,6 +5,7 @@
 import { escapeHtml } from "@/lib/email";
 import { competencyByCode, pathwayById } from "@/data/study/pathways";
 import { resourcesFor } from "@/data/study/resources";
+import { ROLES, ROLES_SOURCE_NOTE } from "@/data/study/roles";
 import { STUDY_TITLE } from "@/data/study/consent";
 import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
 import type { RespondentResult } from "@/lib/study/scoring";
@@ -13,6 +14,20 @@ import { PLACEHOLDER_NOTE, PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/
 export function renderReport(result: RespondentResult, submittedAt: Date | null): string {
   const e = escapeHtml;
   const recommended = new Set(result.recommended);
+  const top = result.pathways[0];
+  const recommendation = `<h2>${result.recommended.length > 1 ? "Recommended career pathways (tied)" : "Recommended career pathway"}: ${result.recommended
+    .map((id) => e(pathwayById[id].name))
+    .join(" and ")}</h2>
+<p>${result.recommended.length > 1 ? "These pathways share" : "This pathway has"} your highest match score (S<sub>p</sub> ${fmtS(top.S)} of 5${result.recommended.length > 1 ? "" : `; requirement fit ${fmtRF(top.RF)}`}). The match score combines your course grades (Part II) and your self-ratings (Part III), weighted by how often entry-level job postings ask for each competency.</p>
+${result.recommended
+  .map(
+    (id) =>
+      `<h3>Entry-level roles${result.recommended.length > 1 ? ` in ${e(pathwayById[id].shortName)}` : " to look for"}</h3><ul>${ROLES[id]
+        .map((r) => `<li><strong>${e(r.title)}</strong>${r.alsoCalled ? ` (also: ${e(r.alsoCalled)})` : ""}</li>`)
+        .join("")}</ul>`,
+  )
+  .join("")}
+<p class="muted">${e(ROLES_SOURCE_NOTE)}</p>`;
 
   const ranking = result.pathways
     .map(
@@ -63,10 +78,11 @@ ${submittedAt ? `<p class="muted">Submitted ${e(fmtDateTime(submittedAt))} (Phil
 <p class="note">${e(SNAPSHOT_NOTE)}</p>
 ${result.modelKind === "provisional" ? `<p class="note warn">${e(PROVISIONAL_NOTE)}</p>` : ""}
 ${result.modelKind === "placeholder" ? `<p class="note warn">${e(PLACEHOLDER_NOTE)}</p>` : ""}
+${recommendation}
 <h2>Readiness ranking</h2>
 <table><thead><tr><th>Rank</th><th>Pathway</th><th>Match score S<sub>p</sub></th><th>Requirement fit RF<sub>p</sub></th></tr></thead><tbody>${ranking}</tbody></table>
 ${details}
-<p class="muted">A = self-rating (Part III); G = grade score from the mapped Part IV courses; C = composite score, (A + G) / 2, or A when no mapped course has a final grade.
+<p class="muted">A = self-rating (Part III); G = grade score from the mapped Part II courses; C = composite score, (A + G) / 2, or A when no mapped course has a final grade.
 S<sub>p</sub> = Σ weight × C. RF<sub>p</sub> = 100% × Σ weight × min(C / required, 1). Deficit = max(0, required − C). Model ${e(result.modelVersion)}.</p>
 <p class="muted">To save this report, use your browser's Print command (Ctrl+P, or Cmd+P on a Mac) and choose "Save as PDF".</p>
 </body></html>`;
