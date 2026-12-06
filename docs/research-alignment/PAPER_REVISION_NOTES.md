@@ -85,3 +85,17 @@ What the paper needs:
 | Ch. 1 and 3, output of the IPO model and the system description | Add "a recommended career pathway with its entry-level job roles". The recommended pathway is the top-ranked one (with a tie, every tied pathway, R9). Its roles are the posting title keywords of Table 3.5 and are not ranked against each other, because the weights apply to pathways, not to job titles. |
 | Ch. 3, method | Respondents now see their grades before they rate themselves, which may pull the self-ratings toward the grades. If the paper discusses self-assessment bias, mention the order. |
 | App. D, time estimate | The consent still says 30 to 40 minutes. The pilot test should measure the time again without the removed part. |
+
+### R15. Inclusion rules that the candidate list showed to be ambiguous (Ch. 3, 3.5 Phase 1 Step 1)
+
+Screening the November 2026 candidate list (`npm run postings:screen`) found four readings the paper does not settle. Suggested wording, to be fixed before the collection window closes:
+
+| Rule | Ambiguity | Suggested wording |
+|---|---|---|
+| 2 | "asks for no more than two years of experience" does not say how to read ranges and open minimums ("1–4 years", "2+ years", "0–3 years") | "… or states a minimum of no more than two years of experience" |
+| 2(c) | Section 3.5 names Junior, Associate, Trainee and Graduate; titles such as "Service Desk Analyst I", "Technical Support Engineer L1" or "Representative 1" are not covered | State whether numbered entry levels (I, 1, L1, Level I) count as entry-level titles |
+| 2(c) | Job portals add their own seniority label ("Entry level") | "The entry-level word must appear in the job title; portal seniority labels are not used" |
+| 4, 6 | Postings "for pooling" collect applicants for future openings | "Postings for pooling, which do not advertise a current opening, are excluded" |
+
+Two counts also belong in Chapter 4: the number of candidates dropped under each rule, and, for Technical Support, the share of BPO accounts after the one-third limit. The screening report prints both.
+

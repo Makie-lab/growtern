@@ -44,6 +44,23 @@ npm run study:purge -- --pilot --with-accounts
 
 ## 4. The posting-based model (Sections 3.5 Phase 1, 3.6.1 to 3.6.5, 3.6.7)
 
+### Before coding: screen the candidate postings
+
+1. Save each tab of the candidate spreadsheet (Software Development, Technical Support, Systems Analysis, Data and "To check by hand") as CSV in `private/candidates/`. Keep the column names: `candidate_id`, `job_title`, `employer (internal only)`, `location`, `posted_date`, `experience text / evidence`, `notes`, `saved text file`, `verified`, and `pathway` on the "To check by hand" tab.
+2. Screen them:
+
+   ```bash
+   npm run postings:screen -- --candidates private/candidates --worksheets
+   ```
+
+   Each row gets `keep`, `check` (the reason says what to read on the page), `repeat` (rule 4) or `drop` (rules 2 and 3) in `private/screening/screening.csv`, and the command prints the count per pathway against the minimum of 30 and the BPO share of Technical Support. The tool only reads the candidate list. It never codes a posting; confirm every `keep` and `check` row on its saved page (rule 6).
+3. The run prints the readings it used. They are the research team's decisions; record them and use the same ones for all four pathways:
+   - **Rule 2:** a posting counts when the minimum experience it asks for is at most 2 years (`--max-minimum-years 2`). Ranges such as "1–4 years" and "2+ years" then count.
+   - **Numbered levels:** "I", "1", "L1" or "Level I" in a title count as an entry-level word only with `--numbered-levels`.
+   - **Pooling:** postings "for pooling" are dropped unless `--keep-pooling` is given.
+   - **LinkedIn's seniority label** ("Entry level") is not part of the title and is not used.
+4. `--worksheets` writes `private/screening/to-code/SD.csv` … `DA.csv` with the `keep` and `check` rows and empty codes. Delete the rows that fail on the page, fill in the 2/1/0 codes and the stated levels, and copy the files to `private/postings/`. `model:build` refuses empty codes, so an unfinished sheet cannot become the model.
+
 1. Copy the templates from `docs/templates/` to a folder that is **not** in Git, for example `private/` (already ignored). The repository is public: never commit postings with employer names.
 2. `postings/SD.csv`, `TS.csv`, `SA.csv`, `DA.csv`: one row per qualifying posting, the code of each competency (2 required, 1 preferred, 0 not listed) and, when the posting states a level, the level in the `<code>_level` column.
 3. `framework-levels.csv`: L<sub>fw</sub> of each of the 22 competencies, assigned before the postings were collected.

@@ -16,6 +16,7 @@
     "setup:env": "tsx --tsconfig tsconfig.json scripts/setup-env.ts",
     "db:setup": "tsx --tsconfig tsconfig.json scripts/db-setup.ts",
     "study:check": "tsx --tsconfig tsconfig.json scripts/study-check.ts",
+    "postings:screen": "tsx --tsconfig tsconfig.json scripts/postings-screen.ts",
     "model:build": "tsx --tsconfig tsconfig.json scripts/model-build.ts",
     "study:export": "tsx --tsconfig tsconfig.json scripts/study-export.ts",
     "study:cards": "tsx --tsconfig tsconfig.json scripts/study-cards.ts",

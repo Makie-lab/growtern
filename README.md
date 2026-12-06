@@ -66,6 +66,7 @@ Restart the app after changing them.
 | `npm run setup:env` | Create `.env` with a new `DATA_ENCRYPTION_KEY` and app password. Never overwrites a value. |
 | `npm run db:setup` | Create or update the database (safe to run again). |
 | `npm run study:check` | Pre-flight check before the pilot or the main collection. |
+| `npm run postings:screen -- --candidates <file or folder> [--worksheets]` | Screen the candidate job postings against the inclusion rules (Section 3.5, Table 3.5) before coding; writes `screening.csv` and, with `--worksheets`, empty coding sheets to `private/screening/`. |
 | `npm run model:build -- --postings <folder> --levels <file> [--kappa <file>]` | Build the posting-based model (`src/data/study/model.json`). Templates: `docs/templates/`. Then `npm run build` and restart. |
 | `npm run study:export [-- --pilot-only \| --include-pilot \| --include-incomplete]` | Pseudonymized CSV for analysis in `exports/`; `key.csv` (UUID to name and e-mail) is written apart. |
 | `npm run study:cards -- --seed <n>` | Select the 30 profiles for Questionnaire C as Appendix F §1 states (15 per group; all of a group with 10 to 14; waits while a group has fewer than 10) and write their cards and the selection log. |
