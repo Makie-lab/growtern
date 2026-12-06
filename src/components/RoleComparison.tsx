@@ -32,7 +32,7 @@ export default function RoleComparison() {
           Industry role{" "}
           <span
             className="font-serif italic"
-            style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}
+           
           >
             comparison
           </span>

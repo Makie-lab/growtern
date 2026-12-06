@@ -50,7 +50,7 @@ export default function ExpertCard({ expert, color }: { expert: Expert; color: s
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold">{expert.name}</h3>
             {!expert.verified && (
-              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-semibold">Sample profile</span>
+              <span className="text-[9px] px-1.5 py-0.5 bg-amber-500/15 text-amber-600 font-semibold">Sample profile</span>
             )}
           </div>
           <p className="text-xs opacity-60 flex items-center gap-1">
@@ -66,7 +66,7 @@ export default function ExpertCard({ expert, color }: { expert: Expert; color: s
 
       <div className="flex flex-wrap gap-1">
         {expert.specialties.map((s) => (
-          <span key={s} className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--tint)]">{s}</span>
+          <span key={s} className="text-[10px] px-2 py-0.5 border border-[var(--hairline-strong)]">{s}</span>
         ))}
       </div>
 

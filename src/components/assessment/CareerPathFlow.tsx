@@ -28,19 +28,20 @@ function FlowNodeComponent({ data }: NodeProps<FlowData>) {
   return (
     <div
       style={{
-        background: data.highlight ? `${data.color}33` : `${data.color}14`,
-        border: `2px solid ${data.highlight ? data.color : `${data.color}66`}`,
-        boxShadow: data.highlight ? `0 0 20px ${data.color}66` : "0 2px 12px rgba(0,0,0,0.08)",
-        borderRadius: 14,
+        background: data.highlight ? data.color : "var(--paper)",
+        color: data.highlight ? "#ffffff" : "var(--foreground)",
+        border: `1px solid ${data.highlight ? data.color : `${data.color}88`}`,
+        boxShadow: data.highlight ? "3px 3px 0 var(--press)" : "none",
+        borderRadius: 0,
         padding: data.kind === "competency" ? "8px 10px" : "12px 18px",
         width: data.kind === "competency" ? 140 : 210,
         textAlign: "center",
       }}
     >
-      {data.kind !== "pathway" && <Handle type="target" position={Position.Top} style={{ background: data.color, width: 6, height: 6 }} />}
-      <p style={{ margin: 0, fontSize: data.kind === "competency" ? 10.5 : 13, fontWeight: 700, color: data.color, lineHeight: 1.25 }}>{data.title}</p>
+      {data.kind !== "pathway" && <Handle type="target" position={Position.Top} style={{ background: data.color, width: 6, height: 6, borderRadius: 0, border: 0 }} />}
+      <p style={{ margin: 0, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.04em", fontSize: data.kind === "competency" ? 10 : 12, color: data.highlight ? "#ffffff" : data.color, lineHeight: 1.25 }}>{data.title}</p>
       <p style={{ margin: "4px 0 0", fontSize: 10, opacity: 0.7, lineHeight: 1.2 }}>{data.subtitle}</p>
-      {data.kind === "pathway" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6 }} />}
+      {data.kind === "pathway" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6, borderRadius: 0, border: 0 }} />}
     </div>
   );
 }
@@ -88,7 +89,7 @@ export default function CareerPathFlow({ pathways }: { pathways: FlowPathway[] }
   }, [pathways]);
 
   return (
-    <div className="h-[300px] rounded-2xl overflow-hidden border border-[var(--hairline)]">
+    <div className="ms-figure h-[300px] overflow-hidden" data-fig="FIG_AHP" data-caption="Pathway → weighted competencies">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -100,7 +101,7 @@ export default function CareerPathFlow({ pathways }: { pathways: FlowPathway[] }
         proOptions={{ hideAttribution: true }}
         minZoom={0.15}
       >
-        <Background variant={BackgroundVariant.Dots} gap={18} size={1} />
+        <Background variant={BackgroundVariant.Lines} gap={16} />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

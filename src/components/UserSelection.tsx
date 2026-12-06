@@ -53,10 +53,10 @@ export default function UserSelection() {
             <div className="grid grid-cols-1 gap-3">
               <button
                 onClick={() => setStep("select-type")}
-                className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--hairline-strong)] hover:border-[#1e3a5f]/30 hover:bg-[#1e3a5f]/5 transition-all text-left group"
+                className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--hairline-strong)] hover:border-[var(--accent)] hover:bg-[var(--accent-wash)] transition-all text-left group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#1e3a5f]/10 flex items-center justify-center flex-shrink-0">
-                  <UserCheck size={22} className="text-[#1e3a5f]" />
+                <div className="w-12 h-12 rounded-xl accent-bg flex items-center justify-center flex-shrink-0">
+                  <UserCheck size={22} className="accent-icon" />
                 </div>
                 <div className="flex-1">
                   <p className="font-semibold">Create a personal account</p>

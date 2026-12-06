@@ -4,14 +4,14 @@ interface TernFlockProps {
   flip?: boolean;
 }
 
-export default function TernFlock({ className = "", color = "#1e3a5f", flip = false }: TernFlockProps) {
+export default function TernFlock({ className = "", color = "currentColor", flip = false }: TernFlockProps) {
   return (
     <svg
       viewBox="0 0 400 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      style={{ transform: flip ? "scaleX(-1)" : undefined }}
+      style={{ transform: flip ? "scaleX(-1)" : undefined, color: "var(--accent)" }}
       aria-hidden="true"
     >
       {/* Bird 1 - large, leading */}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BookOpen, ClipboardCheck, MapPin, Scale, Target, UserRound, Users } from "lucide-react";
+import BlueprintFigure from "@/components/BlueprintFigure";
 import PathwayIcon from "@/components/assessment/PathwayIcon";
 import { getAccount } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
@@ -70,50 +71,56 @@ export default async function HomePage() {
         : { href: "/assessment/take", label: "Start Questionnaire A" };
 
   return (
-    <div className="space-y-12">
-      {/* Hero */}
-      <section className="glass-card p-6 sm:p-10 relative overflow-hidden">
-        <div
-          className="absolute -top-24 -right-24 w-80 h-80 rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: "linear-gradient(135deg, #1e3a5f, #6366f1)" }}
-        />
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8 items-center">
+    <div className="space-y-16">
+      {/* Masthead */}
+      <header>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+          <h1 className="text-[2.4rem] sm:text-6xl xl:text-7xl">
+            Find your
+            <br />
+            IT career pathway
+          </h1>
+          <p className="text-[15px] leading-relaxed lg:text-right max-w-sm">
+            Career pathway recommendation for BSIT Graduating Students and BSIT Fresh Graduates of PUP Quezon City.
+            <br />
+            <span className="font-semibold">AHP-weighted competency matching.</span>
+          </p>
+        </div>
+        <div className="ms-rule" aria-hidden />
+      </header>
+
+      {/* Intro + figure */}
+      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] gap-10 items-start">
+        <div className="space-y-8">
           <div>
-            <p className="eyebrow mb-3">{account ? `Welcome back${firstName ? `, ${firstName}` : ""}` : "Career pathway recommendation for BSIT students"}</p>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05] mb-4">
-              Find your{" "}
-              <span className="font-serif italic accent-text" style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}>
-                IT career pathway
-              </span>
-            </h1>
-            <p className="text-sm sm:text-base opacity-65 max-w-xl mb-6">
-              For BSIT Graduating Students and BSIT Fresh Graduates of PUP Quezon City. Rate your competencies and enter your grades; GrowTern ranks Software
-              Development, Technical Support, Systems Analysis and Data with AHP weights from entry-level job postings, and links free resources to your largest
-              gaps.
+            <p className="eyebrow mb-4">{account ? `Welcome back${firstName ? `, ${firstName}` : ""}` : "Career pathway recommendation for BSIT students"}</p>
+            <p className="ms-dropcap text-[17px] leading-[1.7] text-justify">
+              Rate your competencies and enter your grades. GrowTern ranks Software Development, Technical Support, Systems Analysis and Data with AHP
+              weights from entry-level job postings, and links free resources to your largest gaps.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href={primaryCta.href} className="btn-primary">
-                {primaryCta.label} <ArrowRight size={16} />
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={primaryCta.href} className="btn-primary">
+              {primaryCta.label} <ArrowRight size={14} />
+            </Link>
+            {!account && (
+              <Link href="/sign-up?redirect_url=%2Fassessment%2Ftake" className="btn-secondary">
+                Create personal account
               </Link>
-              {!account && (
-                <Link href="/sign-up?redirect_url=%2Fassessment%2Ftake" className="btn-secondary">
-                  Create personal account
-                </Link>
-              )}
-            </div>
+            )}
           </div>
 
           {/* Status card */}
-          <div className="glass-card-subtle p-5">
+          <div className="ms-figure p-6 pl-10" data-fig="FIG_002">
             {result ? (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-1">Recommended career pathway</p>
+                <p className="ms-meta mb-2">Recommended career pathway</p>
                 {result.recommended.map((id) => (
-                  <div key={id} className="mb-1">
-                    <p className="text-xl font-bold" style={{ color: pathwayById[id].color }}>
+                  <div key={id} className="mb-2">
+                    <p className="font-mono text-2xl uppercase leading-tight" style={{ color: pathwayById[id].color }}>
                       {pathwayById[id].shortName}
                     </p>
-                    <p className="text-xs opacity-70">
+                    <p className="text-sm opacity-75">
                       {ROLES[id]
                         .slice(0, 3)
                         .map((r) => r.title)
@@ -122,21 +129,22 @@ export default async function HomePage() {
                     </p>
                   </div>
                 ))}
-                <p className="text-xs opacity-60 mb-4">
+                <p className="text-sm opacity-70 mb-4">
                   {result.recommended.length > 1 ? "Tied for the top rank" : `Match score ${fmtS(result.pathways[0].S)} · fit ${fmtRF(result.pathways[0].RF)}`}
                 </p>
-                <Link href="/assessment/result" className="text-xs font-semibold accent-text inline-flex items-center gap-1">
+                <Link href="/assessment/result" className="font-mono text-[11px] uppercase tracking-[0.06em] accent-text inline-flex items-center gap-1 hover:underline">
                   See your results <ArrowRight size={12} />
                 </Link>
               </>
             ) : (
               <>
-                <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50 mb-3">How it works</p>
-                <ol className="space-y-3 text-xs">
+                <p className="ms-meta mb-3">How it works</p>
+                <ol className="space-y-2.5">
                   {["Create your account: consent and Part I", "Enter your grades (Part II), then rate yourself (Part III)", "See your recommended pathway, roles and gaps", "Answer Part IV (usability)"].map((step, i) => (
-                    <li key={step} className="flex items-center gap-3">
-                      <span className="w-6 h-6 rounded-full accent-bg accent-text text-[11px] font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
-                      <span className="opacity-75">{step}</span>
+                    <li key={step} className="ms-leader text-[15px]">
+                      <span className="font-mono text-[12px] accent-text">{i + 1}.</span>
+                      <span>{step}</span>
+                      <span className="ms-leader-fill" aria-hidden />
                     </li>
                   ))}
                 </ol>
@@ -144,22 +152,31 @@ export default async function HomePage() {
             )}
           </div>
         </div>
+
+        <figure className="ms-figure px-6 sm:px-10 py-6" data-fig="FIG_001" data-caption="Posting-based AHP">
+          <BlueprintFigure className="w-full h-auto" />
+          <figcaption className="text-sm opacity-70 mt-2 max-w-md">
+            Coded entry-level job postings give each competency its AHP weight. Your weighted competency scores then rank the four pathways from
+            highest to lowest match score.
+          </figcaption>
+        </figure>
       </section>
 
-      {/* Features */}
+      {/* Features, as a table of contents */}
       <section aria-labelledby="features-heading">
-        <h2 id="features-heading" className="text-lg font-bold mb-4">
-          What you can do
-        </h2>
-        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${features.length > 5 ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
-          {features.map(({ href, Icon, title, body }) => (
-            <Link key={title} href={href} className="glass-card p-4 glass-hover group flex flex-col">
-              <span className="w-9 h-9 rounded-lg accent-bg flex items-center justify-center mb-3">
-                <Icon size={18} className="accent-icon" />
+        <SectionHead id="features-heading" title="What you can do" meta={`Features: ${features.length}`} />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+          {features.map(({ href, Icon, title, body }, i) => (
+            <Link key={title} href={href} className="group block">
+              <h3 className="text-[15px] mb-2 flex items-center gap-2 group-hover:text-[var(--accent)] transition-colors">
+                <span className="opacity-60">{i + 1}.</span> {title}
+              </h3>
+              <p className="text-[15px] leading-relaxed opacity-75 mb-2 pl-6">{body}</p>
+              <span className="ms-leader pl-6 font-mono text-[11px] uppercase tracking-[0.06em] accent-text">
+                <Icon size={12} aria-hidden /> Open
+                <span className="ms-leader-fill" aria-hidden />
+                <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-semibold mb-1">{title}</h3>
-              <p className="text-xs opacity-60 leading-relaxed flex-1">{body}</p>
-              <ArrowRight size={14} className="mt-3 opacity-30 group-hover:opacity-70 group-hover:translate-x-0.5 transition-all" />
             </Link>
           ))}
         </div>
@@ -167,55 +184,54 @@ export default async function HomePage() {
 
       {/* The four pathways */}
       <section aria-labelledby="pathways-heading">
-        <div className="flex items-end justify-between gap-3 mb-4">
-          <div>
-            <h2 id="pathways-heading" className="text-lg font-bold">
-              The four pathways
-            </h2>
-            <p className="text-xs opacity-55">22 competencies in all · rated from level 1 to level 5</p>
-          </div>
-          <Link href="/career-path" className="text-xs font-semibold accent-text inline-flex items-center gap-1 flex-shrink-0">
-            Readiness ranking <ArrowRight size={12} />
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {pathways.map((p) => {
+        <SectionHead
+          id="pathways-heading"
+          title="The four pathways"
+          meta="22 competencies · levels 1 to 5"
+          link={{ href: "/career-path", label: "Readiness ranking" }}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {pathways.map((p, n) => {
             const r = result?.pathways.find((x) => x.pathway === p.id);
             return (
-              <article key={p.id} className="glass-card p-5 flex flex-col">
+              <article key={p.id} className="glass-card p-6 flex flex-col">
                 <div className="flex items-start gap-3 mb-3">
-                  <span className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${p.color}1f`, color: p.color }}>
-                    <PathwayIcon icon={p.icon} size={20} />
+                  <span className="w-10 h-10 flex items-center justify-center flex-shrink-0 border" style={{ background: `${p.color}14`, color: p.color, borderColor: `${p.color}55` }}>
+                    <PathwayIcon icon={p.icon} size={18} />
                   </span>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold">{p.name}</h3>
-                    <p className="text-xs opacity-55 leading-relaxed">{p.description}</p>
+                    <h3 className="text-[15px]">
+                      <span className="opacity-50">{n + 1}.</span> {p.name}
+                    </h3>
+                    <p className="text-sm opacity-70 leading-relaxed mt-1">{p.description}</p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-1 mb-4">
+                <ul className="mb-5 mt-1 space-y-1">
                   {p.competencies.map((c) => (
-                    <span key={c.code} className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--tint)]">
-                      {c.name}
-                    </span>
+                    <li key={c.code} className="ms-leader text-sm">
+                      <span className="font-mono text-[11px] opacity-60 w-8 flex-shrink-0">{c.code}</span>
+                      <span className="opacity-85">{c.name}</span>
+                      <span className="ms-leader-fill" aria-hidden />
+                    </li>
                   ))}
-                </div>
-                <div className="mt-auto flex items-center justify-between gap-3 pt-3 border-t border-[var(--hairline)]">
-                  <p className="text-xs">
+                </ul>
+                <div className="mt-auto flex items-center justify-between gap-3 pt-4 border-t border-dashed border-[var(--hairline-strong)]">
+                  <p className="text-sm">
                     {r ? (
                       <>
-                        <span className="font-bold tabular-nums" style={{ color: p.color }}>
+                        <span className="tabular-nums" style={{ color: p.color }}>
                           Rank {fmtRank(r.rank)}
                         </span>
-                        <span className="opacity-55">
+                        <span className="opacity-60">
                           {" "}
                           · S {fmtS(r.S)} · fit {fmtRF(r.RF)}
                         </span>
                       </>
                     ) : (
-                      <span className="opacity-45">{p.competencies.length} competencies</span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.06em] opacity-55">{p.competencies.length} competencies</span>
                     )}
                   </p>
-                  <Link href={r ? `/assessment/result#pathway-${p.id}` : "/assessment"} className="btn-secondary text-xs px-4 py-2">
+                  <Link href={r ? `/assessment/result#pathway-${p.id}` : "/assessment"} className="btn-secondary">
                     {r ? "Gaps and resources" : "Questionnaire A"}
                   </Link>
                 </div>
@@ -228,48 +244,55 @@ export default async function HomePage() {
       {/* Experts preview (outside the study; hidden while STUDY_MODE=on) */}
       {showExperts && (
         <section aria-labelledby="experts-heading">
-          <div className="flex items-end justify-between gap-3 mb-4">
-            <div>
-              <h2 id="experts-heading" className="text-lg font-bold">
-                Experts in the Philippines
-              </h2>
-              <p className="text-xs opacity-55">2 per pathway · sample profiles for now</p>
-            </div>
-            <Link href="/experts" className="text-xs font-semibold accent-text inline-flex items-center gap-1 flex-shrink-0">
-              All experts <ArrowRight size={12} />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <SectionHead
+            id="experts-heading"
+            title="Experts in the Philippines"
+            meta="2 per pathway · sample profiles"
+            link={{ href: "/experts", label: "All experts" }}
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-1">
             {experts.map((e) => {
               const p = expertPathways.find((x) => x.id === e.pathway)!;
               return (
-                <Link key={e.id} href={`/experts#${e.pathway}`} className="glass-card p-4 glass-hover">
-                  <div className="flex items-center gap-3">
-                    <span className="w-9 h-9 rounded-full text-[11px] font-bold flex items-center justify-center flex-shrink-0" style={{ background: `${p.color}1f`, color: p.color }}>
-                      {e.name
-                        .split(" ")
-                        .map((n) => n[0])
-                        .slice(0, 2)
-                        .join("")}
+                <Link key={e.id} href={`/experts#${e.pathway}`} className="ms-leader group py-2.5 border-b border-dashed border-[var(--hairline)]">
+                  <span className="w-2 h-2 flex-shrink-0 self-center" style={{ background: p.color }} aria-hidden />
+                  <span className="min-w-0">
+                    <span className="text-[15px] group-hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1">
+                      {e.name} {e.verified && <BadgeCheck size={13} className="text-emerald-600" />}
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold truncate flex items-center gap-1">
-                        {e.name} {e.verified && <BadgeCheck size={13} className="text-emerald-600" />}
-                      </p>
-                      <p className="text-[11px] opacity-55 truncate">{e.title}</p>
-                    </div>
-                  </div>
-                  <p className="text-[11px] opacity-55 mt-2 flex items-center gap-1 truncate">
-                    <MapPin size={11} /> {e.location}
-                  </p>
-                  <p className="text-[10px] mt-1 font-semibold truncate" style={{ color: p.color }}>
-                    {p.name}
-                  </p>
+                    <span className="block text-[11px] opacity-60 truncate">
+                      {e.title} · {p.name}
+                    </span>
+                  </span>
+                  <span className="ms-leader-fill" aria-hidden />
+                  <span className="text-[11px] opacity-60 flex items-center gap-1 flex-shrink-0">
+                    <MapPin size={11} aria-hidden /> {e.location}
+                  </span>
                 </Link>
               );
             })}
           </div>
         </section>
+      )}
+    </div>
+  );
+}
+
+/** "TITLE ———————— [ META ]" heading used for each home section. */
+function SectionHead({ id, title, meta, link }: { id: string; title: string; meta: string; link?: { href: string; label: string } }) {
+  return (
+    <div className="mb-8">
+      <div className="ms-toc-head">
+        <h2 id={id} className="text-[17px] sm:text-xl">
+          {title}
+        </h2>
+        <span className="ms-toc-line hidden sm:block" aria-hidden />
+        <span className="ms-meta hidden sm:inline">[ {meta} ]</span>
+      </div>
+      {link && (
+        <Link href={link.href} className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] accent-text inline-flex items-center gap-1 hover:underline">
+          {link.label} <ArrowRight size={12} />
+        </Link>
       )}
     </div>
   );

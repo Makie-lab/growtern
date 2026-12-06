@@ -65,8 +65,8 @@ export default async function CareerPathPage({ searchParams }: { searchParams: P
                     </p>
                     <p className="text-[11px] opacity-50">Requirement fit {fmtRF(r.RF)}</p>
                   </div>
-                  <div className="w-28 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden hidden sm:block">
-                    <div className="h-full rounded-full" style={{ width: `${(r.S / 5) * 100}%`, background: p.color }} />
+                  <div className="w-28 ms-progress ms-progress--thin hidden sm:block">
+                    <div className="h-full" style={{ width: `${(r.S / 5) * 100}%`, background: p.color }} />
                   </div>
                   <span className="font-bold tabular-nums w-14 text-right">{fmtS(r.S)}</span>
                 </div>

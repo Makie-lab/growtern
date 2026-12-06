@@ -40,7 +40,7 @@ export default function StudyProgress({ progress, compact = false }: { progress:
           {doneCount} of {steps.length} steps
         </span>
       </div>
-      <div className="h-1.5 rounded-full bg-[var(--tint)] overflow-hidden mb-4" aria-hidden>
+      <div className="ms-progress ms-progress--thin mb-4" aria-hidden>
         <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
       </div>
       {!compact && (
