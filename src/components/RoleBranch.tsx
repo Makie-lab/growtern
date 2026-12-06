@@ -26,7 +26,7 @@ export default function RoleBranch() {
           Roles in the{" "}
           <span
             className="font-serif italic"
-            style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}
+           
           >
             industry
           </span>

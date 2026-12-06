@@ -49,7 +49,7 @@ export default function RoleSearch() {
           Search by{" "}
           <span
             className="font-serif italic"
-            style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}
+           
           >
             role
           </span>
@@ -165,7 +165,7 @@ export default function RoleSearch() {
                   </span>
                   <span
                     className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                    style={{ background: "rgba(30, 58, 95, 0.1)", color: "#1e3a5f" }}
+                    style={{ background: "var(--accent-wash)", color: "var(--accent)" }}
                   >
                     {resource.category}
                   </span>

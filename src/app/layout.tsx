@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource/departure-mono/400.css";
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/newsreader/500.css";
+import "@fontsource/newsreader/600.css";
+import "@fontsource/newsreader/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

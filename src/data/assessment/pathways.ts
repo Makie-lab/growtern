@@ -76,7 +76,7 @@ const definitions: PathwayDefinition[] = [
     shortName: "Data",
     description: "Turn raw data into decisions using statistics, SQL, data wrangling and visualization.",
     icon: "BarChart3",
-    color: "#7c3aed",
+    color: "#6d4aff",
     competencies: [
       { id: "da-stats", name: "Statistics & Probability", description: "Descriptive and inferential statistics, distributions, hypothesis testing." },
       { id: "da-sql", name: "SQL & Databases", description: "Querying, joining, aggregating and modelling relational data." },
@@ -117,7 +117,7 @@ const definitions: PathwayDefinition[] = [
     shortName: "Software",
     description: "Design, build and ship reliable applications for the web and beyond.",
     icon: "Code2",
-    color: "#2563eb",
+    color: "#2342e5",
     competencies: [
       { id: "sd-prog", name: "Programming Fundamentals", description: "Variables, control flow, functions, OOP and language semantics." },
       { id: "sd-dsa", name: "Data Structures & Algorithms", description: "Arrays, trees, hashing, complexity and classic algorithms." },
@@ -158,7 +158,7 @@ const definitions: PathwayDefinition[] = [
     shortName: "Network",
     description: "Design, configure and keep enterprise and ISP networks running.",
     icon: "Network",
-    color: "#0891b2",
+    color: "#0e8a9a",
     competencies: [
       { id: "nw-fund", name: "Network Fundamentals", description: "OSI/TCP-IP models, media, devices and protocols." },
       { id: "nw-ip", name: "IP Addressing & Subnetting", description: "IPv4/IPv6 addressing, CIDR and subnet design." },
@@ -199,7 +199,7 @@ const definitions: PathwayDefinition[] = [
     shortName: "Security",
     description: "Protect systems, data and people from cyber threats.",
     icon: "ShieldCheck",
-    color: "#dc2626",
+    color: "#e2483d",
     competencies: [
       { id: "cs-grc", name: "Security Principles & Governance", description: "CIA triad, risk, policy, compliance and the Data Privacy Act." },
       { id: "cs-threats", name: "Threats & Vulnerabilities", description: "Malware, social engineering, web and system vulnerabilities." },

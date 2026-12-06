@@ -80,7 +80,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 ["Skipped", String(skipped), ""],
                 ["Time", formatDuration(attempt.duration_seconds), ""],
               ].map(([label, value, cls]) => (
-                <div key={label} className="rounded-xl bg-[var(--tint)] px-3 py-2">
+                <div key={label} className="border border-dashed border-[var(--hairline-strong)] px-3 py-2">
                   <p className={`text-lg font-bold tabular-nums ${cls}`}>{value}</p>
                   <p className="text-[10px] opacity-55">{label}</p>
                 </div>

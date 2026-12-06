@@ -19,21 +19,22 @@ function FlowNodeComponent({ data }: NodeProps<FlowData>) {
   return (
     <div
       style={{
-        background: data.highlight ? `${data.color}33` : `${data.color}14`,
-        border: `2px solid ${data.highlight ? data.color : `${data.color}66`}`,
-        boxShadow: data.highlight ? `0 0 20px ${data.color}66` : "0 2px 12px rgba(0,0,0,0.08)",
-        borderRadius: 14,
+        background: data.highlight ? data.color : "var(--paper)",
+        color: data.highlight ? "#ffffff" : "var(--foreground)",
+        border: `1px solid ${data.highlight ? data.color : `${data.color}88`}`,
+        boxShadow: data.highlight ? "3px 3px 0 var(--press)" : "none",
+        borderRadius: 0,
         padding: data.kind === "competency" ? "8px 12px" : "12px 18px",
         width: data.kind === "competency" ? 150 : 190,
         textAlign: "center",
       }}
     >
-      {data.kind !== "pathway" && <Handle type="target" position={Position.Top} style={{ background: data.color, width: 6, height: 6 }} />}
-      <p style={{ margin: 0, fontSize: data.kind === "competency" ? 11 : 13, fontWeight: 700, color: data.color, lineHeight: 1.25 }}>
+      {data.kind !== "pathway" && <Handle type="target" position={Position.Top} style={{ background: data.color, width: 6, height: 6, borderRadius: 0, border: 0 }} />}
+      <p style={{ margin: 0, fontFamily: "var(--font-mono)", textTransform: "uppercase", letterSpacing: "0.04em", fontSize: data.kind === "competency" ? 10 : 12, color: data.highlight ? "#ffffff" : data.color, lineHeight: 1.25 }}>
         {data.title}
       </p>
-      <p style={{ margin: "4px 0 0", fontSize: 10, opacity: 0.7, lineHeight: 1.2 }}>{data.subtitle}</p>
-      {data.kind !== "career" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6 }} />}
+      <p style={{ margin: "4px 0 0", fontFamily: "var(--font-mono)", fontSize: 10, opacity: 0.75, lineHeight: 1.2 }}>{data.subtitle}</p>
+      {data.kind !== "career" && <Handle type="source" position={Position.Bottom} style={{ background: data.color, width: 6, height: 6, borderRadius: 0, border: 0 }} />}
     </div>
   );
 }
@@ -41,10 +42,10 @@ function FlowNodeComponent({ data }: NodeProps<FlowData>) {
 const NODE_TYPES = { flow: memo(FlowNodeComponent) };
 
 const COLORS: Record<string, string> = {
-  "data-analytics": "#7c3aed",
-  "software-development": "#2563eb",
-  networking: "#0891b2",
-  cybersecurity: "#dc2626",
+  "data-analytics": "#6d4aff",
+  "software-development": "#2342e5",
+  networking: "#0e8a9a",
+  cybersecurity: "#e2483d",
 };
 
 /** AHP hierarchy: pathway → weighted competencies → careers, with the identified path highlighted. */
@@ -56,7 +57,7 @@ export default function CareerPathFlow({ results, primaryCareerId }: { results: 
     const COLUMN = COMP_GAP * 5 + 80;
 
     results.forEach((r, col) => {
-      const color = COLORS[r.pathway] ?? "#1e3a5f";
+      const color = COLORS[r.pathway] ?? "#2342e5";
       const x0 = col * COLUMN;
       const centre = x0 + (COMP_GAP * 4) / 2;
       const isPrimaryPathway = r.careers.some((c) => c.id === primaryCareerId);
@@ -103,7 +104,7 @@ export default function CareerPathFlow({ results, primaryCareerId }: { results: 
             source: `c-${c.id}`,
             target: id,
             animated: primary,
-            style: { stroke: color, strokeWidth: primary ? 2 : 1, opacity: primary ? 0.8 : 0.15 },
+            style: { stroke: color, strokeWidth: primary ? 2 : 1, opacity: primary ? 0.9 : 0.2, strokeDasharray: primary ? undefined : "4 4" },
           });
         });
       });
@@ -113,7 +114,7 @@ export default function CareerPathFlow({ results, primaryCareerId }: { results: 
   }, [results, primaryCareerId]);
 
   return (
-    <div className="h-[420px] rounded-2xl overflow-hidden border border-[var(--hairline)]">
+    <div className="ms-figure h-[420px] overflow-hidden" data-fig="FIG_AHP" data-caption="Pathway → competencies → careers">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -125,7 +126,7 @@ export default function CareerPathFlow({ results, primaryCareerId }: { results: 
         proOptions={{ hideAttribution: true }}
         minZoom={0.2}
       >
-        <Background variant={BackgroundVariant.Dots} gap={18} size={1} />
+        <Background variant={BackgroundVariant.Lines} gap={16} />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

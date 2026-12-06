@@ -44,8 +44,8 @@ export default function PathwayBreakdown({ result }: { result: PathwayResult }) 
                 <td className="py-2 px-1 text-right tabular-nums">{c.correct}/{c.total}</td>
                 <td className="py-2 px-1">
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-                      <div className="h-full rounded-full" style={{ width: `${c.score}%`, background: pathway.color }} />
+                    <div className="flex-1 ms-progress ms-progress--thin">
+                      <div className="h-full" style={{ width: `${c.score}%`, background: pathway.color }} />
                     </div>
                     <span className="tabular-nums w-8 text-right">{c.score}</span>
                   </div>
@@ -62,8 +62,8 @@ export default function PathwayBreakdown({ result }: { result: PathwayResult }) 
         {result.careers.map((c, i) => (
           <li key={c.id} className="flex items-center gap-3 text-xs">
             <span className={`flex-1 ${i === 0 ? "font-semibold" : "opacity-70"}`}>{c.title}</span>
-            <div className="w-24 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-              <div className="h-full rounded-full" style={{ width: `${c.fit}%`, background: pathway.color, opacity: i === 0 ? 1 : 0.5 }} />
+            <div className="w-24 ms-progress ms-progress--thin">
+              <div className="h-full" style={{ width: `${c.fit}%`, background: pathway.color, opacity: i === 0 ? 1 : 0.5 }} />
             </div>
             <span className="tabular-nums w-8 text-right">{c.fit}</span>
           </li>

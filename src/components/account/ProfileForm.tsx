@@ -65,7 +65,7 @@ export default function ProfileForm({
       <form onSubmit={save} className="space-y-4">
         <fieldset>
           <legend className="text-[10px] font-semibold uppercase tracking-wider opacity-40 mb-2">I am a</legend>
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--tint)]">
+          <div className="grid grid-cols-3 gap-1 p-1 border border-dashed border-[var(--hairline-strong)]">
             {TYPES.map(({ value, label, Icon }) => (
               <button
                 key={value}
