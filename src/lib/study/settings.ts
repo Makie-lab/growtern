@@ -1,8 +1,8 @@
 /**
  * Study settings from .env (read on the server; restart the app after changing them).
  *
- *   STUDY_MODE=on|off        on (default): the Experts page and consultation requests are hidden
- *                            and unreachable during the study. off: they work as on `main`.
+ *   STUDY_MODE=on|off        on (default): the Experts page and consultation requests open only
+ *                            after the respondent submits Questionnaire A. off: always open.
  *   STUDY_PHASE=pilot|main   pilot (default): pilot consent wording, records tagged "pilot",
  *                            a provisional model is allowed. main: needs the final posting-based model.
  *   WITHDRAWAL_OPEN=yes|no   yes (default): respondents can withdraw and delete their answers

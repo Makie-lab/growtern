@@ -45,9 +45,6 @@ create table if not exists growtern.sessions (
 );
 create index if not exists ix_sessions_account on growtern.sessions (account_id);
 
--- Part timestamps keep the numbering of the first Appendix D draft (renumbered in November 2026):
--- part1_saved_at = Part I (profile, saved with the account), part4_saved_at = Part II (grades),
--- part3_saved_at = Part III (self-ratings). part2_saved_at (the removed Challenges and Strategies) stays empty.
 create table if not exists growtern.responses (
   respondent_id          uuid        not null,
   phase                  varchar(10) not null,

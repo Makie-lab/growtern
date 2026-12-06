@@ -9,7 +9,7 @@ How the research team runs the study with GrowTern, from the pilot test to the d
 | Name, e-mail, password hash, sign-in times | table `accounts` | the researchers (database access) |
 | Session token hashes | table `sessions` | nobody can use them to sign in |
 | Consent flags, phase, status, timestamps, model version | table `responses`, in clear | the researchers |
-| Answers to Parts I to IV and the computed results | table `responses`, encrypted (AES-256-GCM) | only with `DATA_ENCRYPTION_KEY` from `.env` |
+| Answers to Parts I to V and the computed results | table `responses`, encrypted (AES-256-GCM) | only with `DATA_ENCRYPTION_KEY` from `.env` |
 | Link from account to UUID | table `respondent_links` | the researchers |
 
 A respondent sees only their own data in the website. The researchers read individual responses only through the commands below.
@@ -29,7 +29,7 @@ Keep `DATA_ENCRYPTION_KEY` in one safe place (for example a password manager), a
 ## 2. Pilot test (Chapter 3, 3.4)
 
 - Each tester creates an account and answers Questionnaire A. Records are tagged `pilot`.
-- Completion time: `npm run study:export -- --pilot-only` writes `minutes_consent_to_submit` and `minutes_consent_to_usability` for each tester. Both start when the sign-up form (consent, Part I and account) is sent, so the time spent on that form is not included.
+- Completion time: `npm run study:export -- --pilot-only` writes `minutes_consent_to_submit` and `minutes_consent_to_part_v` for each tester.
 - Collect comments on the wording outside the system.
 - If the wording of Appendix D changes after the pilot, change the text in `src/data/study/` and, for the consent, raise `CONSENT_VERSION` in `consent.ts`, so every consent record shows which text was agreed to.
 
@@ -97,7 +97,7 @@ Written to `exports/<date-time>/` (ignored by Git):
 
 | File | Content |
 | --- | --- |
-| `responses.csv` | One row per submitted main-phase response, keyed by UUID: consent and timestamps, Part I (profile), Part II (grades), Part III (self-ratings, with the straight-lining flag), S<sub>p</sub>, RF<sub>p</sub> and rank of each pathway, the recommended pathway, and Part IV (SUS items, SUS score, item 11). No name or e-mail. `minutes_consent_to_submit` starts at the sign-up, where the consent is given. |
+| `responses.csv` | One row per submitted main-phase response, keyed by UUID: consent and timestamps, Parts I to V, S<sub>p</sub>, RF<sub>p</sub> and rank of each pathway, the recommendation, the SUS score and the straight-lining flag. No name or e-mail. |
 | `baselines.csv` | The same respondents scored with direct-rating weights, equal weights, self-ratings only, grades first, and grade weights 0.3 and 0.7. |
 | `key.csv` | UUID → name and e-mail. Personal data: keep it apart from the other files. |
 
@@ -111,7 +111,7 @@ npm run study:cards -- --seed 20261205
 
 Choose the seed yourselves before you run the command. The command follows Appendix F, Section 1:
 
-- **Eligible (§1.1):** main-phase respondents who ticked the expert-review box and completed Parts I to IV.
+- **Eligible (§1.1):** main-phase respondents who ticked the expert-review box and completed Parts I to V.
 - **Group sizes (§1.2):** 15 BSIT Graduating Students and 15 BSIT Fresh Graduates. If a group has only 10 to 14 eligible profiles, all of them are used, and the other group fills the 30 places.
 - **Waiting (§1.3):** while a group has fewer than 10 eligible profiles, or both groups together fewer than 30, the command writes nothing and says how many more are needed. Recruitment continues; a gap is never filled with invented profiles.
 - **Draw (§1.4, §1.5):** within each group the profiles are drawn at random from the seed, using only the UUID and the group, never the system's scores. The codes P01 to P30 are then assigned in random order.

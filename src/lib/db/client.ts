@@ -29,6 +29,14 @@ export class UniqueViolationError extends Error {
 }
 
 /**
+ * Checks by name, not with instanceof: the connection pool is shared on globalThis, so the
+ * error can come from another route bundle's copy of this class (Next.js builds one per route).
+ */
+export function isUniqueViolation(e: unknown): boolean {
+  return e instanceof Error && e.name === "UniqueViolationError";
+}
+
+/**
  * Replace @name placeholders with $1, $2, … for PostgreSQL. The same name reuses its number.
  * Text inside single-quoted string literals is left alone (for example LIKE '%_@_%').
  */

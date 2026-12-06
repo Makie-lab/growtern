@@ -1,6 +1,6 @@
 /**
  * PLACEHOLDER E-MAIL: nothing is sent. Used only by the consultation requests of the
- * Experts page (outside the study; turned off while STUDY_MODE=on). The server log shows
+ * Experts page (while STUDY_MODE=on, only after the respondent has submitted Questionnaire A). The server log shows
  * that a message would be sent, without the addresses or the message text.
  * During the study the system sends no e-mails, and no e-mail ever carries answers or results.
  */

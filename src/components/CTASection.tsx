@@ -1,8 +1,6 @@
 import TernLogo from "./TernLogo";
-import { studyMode } from "@/lib/study/settings";
 
 export default function CTASection() {
-  const showExperts = !studyMode();
   return (
     <section
       id="cta"
@@ -30,8 +28,8 @@ export default function CTASection() {
           <p className="text-sm sm:text-base md:text-lg opacity-60 max-w-xl mx-auto mb-6 sm:mb-10">
             All resources are free. Create a personal account to answer
             Questionnaire A, see your AHP-weighted readiness ranking of four IT
-            career pathways and get free resources for your largest gaps
-            {showExperts ? ", and connect with experts in the Philippines" : ""}.
+            career pathways and get free resources for your largest gaps. After
+            your results, you can also contact practitioners in the Philippines.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">

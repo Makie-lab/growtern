@@ -62,12 +62,12 @@ function Brand() {
 
 /**
  * Feature-focused app layout: sidebar on desktop, top bar + bottom tabs on mobile.
- * `studyMode` (STUDY_MODE=on) hides the Experts link during the study; `placeholder`
+ * `showExperts` is false while STUDY_MODE=on and the respondent has not submitted Questionnaire A; `placeholder`
  * (PLACEHOLDER_MODE=on) shows the placeholder-data banner on every page.
  */
-export default function AppShell({ children, studyMode, placeholder = false }: { children: React.ReactNode; studyMode: boolean; placeholder?: boolean }) {
+export default function AppShell({ children, showExperts, placeholder = false }: { children: React.ReactNode; showExperts: boolean; placeholder?: boolean }) {
   const pathname = usePathname();
-  const nav = NAV.filter((n) => !(studyMode && n.experts));
+  const nav = NAV.filter((n) => showExperts || !n.experts);
   const { account, isLoaded } = useAccount();
   const [theme, setTheme] = useState<ThemeMode>("system");
 

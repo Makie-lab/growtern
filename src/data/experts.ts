@@ -1,22 +1,23 @@
 /**
- * Practitioner directory of the Experts page (outside the study; hidden while STUDY_MODE=on).
- * Its four groups are the website's original pathway groups, not the study's four pathways.
+ * Practitioner directory: two Philippines-based experts for each of the study's four
+ * pathways. A respondent sees it after submitting Questionnaire A (see
+ * src/lib/study/experts-access.ts); with STUDY_MODE=off it is always visible.
+ *
+ * These practitioners give consultations only. They are not the field experts of
+ * Questionnaire B, who rate anonymized profiles and must stay blind to the respondents,
+ * so the same person must never be in both groups.
  */
-export type PathwayId = "data-analytics" | "software-development" | "networking" | "cybersecurity";
+import { pathways, type PathwayId } from "@/data/study/pathways";
+
+export type { PathwayId };
 
 export interface ExpertPathway {
   id: PathwayId;
   name: string;
   color: string;
-  icon: "BarChart3" | "Code2" | "Network" | "ShieldCheck";
 }
 
-export const expertPathways: ExpertPathway[] = [
-  { id: "data-analytics", name: "Data Analytics", color: "#6d4aff", icon: "BarChart3" },
-  { id: "software-development", name: "Software Development", color: "#2342e5", icon: "Code2" },
-  { id: "networking", name: "Networking", color: "#0e8a9a", icon: "Network" },
-  { id: "cybersecurity", name: "Cybersecurity", color: "#e2483d", icon: "ShieldCheck" },
-];
+export const expertPathways: ExpertPathway[] = pathways.map((p) => ({ id: p.id, name: p.shortName, color: p.color }));
 
 export interface Expert {
   id: string;
@@ -41,10 +42,10 @@ export interface Expert {
 
 /** Two Philippines-based experts per pathway. */
 export const experts: Expert[] = [
-  // ── Data Analytics ──
+  // ── Data (analytics and database) ──
   {
     id: "da-maria-santos",
-    pathway: "data-analytics",
+    pathway: "DA",
     name: "Maria Santos",
     title: "Lead Data Analyst",
     location: "Makati City, Metro Manila",
@@ -59,7 +60,7 @@ export const experts: Expert[] = [
   },
   {
     id: "da-joseph-reyes",
-    pathway: "data-analytics",
+    pathway: "DA",
     name: "Joseph Reyes",
     title: "Senior Data Scientist",
     location: "Cebu City, Cebu",
@@ -75,7 +76,7 @@ export const experts: Expert[] = [
   // ── Software Development ──
   {
     id: "sd-angela-cruz",
-    pathway: "software-development",
+    pathway: "SD",
     name: "Angela Cruz",
     title: "Engineering Manager",
     location: "Bonifacio Global City, Taguig",
@@ -90,7 +91,7 @@ export const experts: Expert[] = [
   },
   {
     id: "sd-mark-villanueva",
-    pathway: "software-development",
+    pathway: "SD",
     name: "Mark Villanueva",
     title: "Senior Back-end Engineer",
     location: "Quezon City, Metro Manila",
@@ -103,63 +104,63 @@ export const experts: Expert[] = [
     email: "mark.villanueva@example.com",
     verified: false,
   },
-  // ── Networking ──
+  // ── Technical Support ──
   {
-    id: "nw-ramon-garcia",
-    pathway: "networking",
+    id: "ts-ramon-garcia",
+    pathway: "TS",
     name: "Ramon Garcia",
-    title: "Senior Network Engineer",
+    title: "IT Service Desk Manager",
     location: "Pasig City, Metro Manila",
     yearsExperience: 12,
-    specialties: ["Routing & switching", "ISP networks", "BGP"],
-    credentials: ["Cisco CCNP Enterprise"],
-    bio: "Designs carrier and enterprise networks and coaches CCNA candidates through subnetting and labs.",
+    specialties: ["Service desk operations", "ITIL", "Endpoint support"],
+    credentials: ["ITIL 4 Foundation", "CompTIA A+"],
+    bio: "Runs an internal service desk for a multinational and coaches new hires on troubleshooting and ticket handling.",
     languages: ["English", "Filipino"],
     sessionModes: ["Online", "In-person"],
     email: "ramon.garcia@example.com",
     verified: false,
   },
   {
-    id: "nw-kristine-mendoza",
-    pathway: "networking",
+    id: "ts-kristine-mendoza",
+    pathway: "TS",
     name: "Kristine Mendoza",
-    title: "Network Operations Lead",
+    title: "Desktop Support Team Lead",
     location: "Davao City, Davao del Sur",
     yearsExperience: 6,
-    specialties: ["NOC operations", "Wireless", "Monitoring"],
-    credentials: ["CompTIA Network+", "Cisco CCNA"],
-    bio: "Runs a 24/7 NOC team in Mindanao and helps new technicians build troubleshooting habits.",
+    specialties: ["Hardware diagnostics", "OS deployment", "Network connectivity"],
+    credentials: ["CompTIA A+", "CompTIA Network+"],
+    bio: "Leads a desktop support team in Mindanao and helps new technicians build troubleshooting habits.",
     languages: ["English", "Filipino", "Bisaya"],
     sessionModes: ["Online"],
     email: "kristine.mendoza@example.com",
     verified: false,
   },
-  // ── Cybersecurity ──
+  // ── Systems Analysis ──
   {
-    id: "cs-paolo-delacruz",
-    pathway: "cybersecurity",
+    id: "sa-paolo-delacruz",
+    pathway: "SA",
     name: "Paolo Dela Cruz",
-    title: "SOC Manager",
+    title: "Lead Systems Analyst",
     location: "Ortigas Center, Pasig City",
     yearsExperience: 10,
-    specialties: ["SIEM", "Incident response", "Threat hunting"],
-    credentials: ["GIAC GCIH", "CompTIA Security+"],
-    bio: "Manages a managed-security SOC serving Philippine banks and mentors aspiring SOC analysts.",
+    specialties: ["Requirements elicitation", "UML", "Core banking systems"],
+    credentials: ["IIBA CCBA"],
+    bio: "Leads systems analysis for core banking projects and mentors junior analysts on requirements and process mapping.",
     languages: ["English", "Filipino"],
     sessionModes: ["Online", "In-person"],
     email: "paolo.delacruz@example.com",
     verified: false,
   },
   {
-    id: "cs-bea-aquino",
-    pathway: "cybersecurity",
+    id: "sa-bea-aquino",
+    pathway: "SA",
     name: "Bea Aquino",
-    title: "Data Privacy & GRC Consultant",
+    title: "Senior ERP Business Analyst",
     location: "Iloilo City, Iloilo",
     yearsExperience: 8,
-    specialties: ["Data Privacy Act compliance", "ISO 27001", "Risk assessment"],
-    credentials: ["CISA", "ISO/IEC 27001 Lead Auditor"],
-    bio: "Helps SMEs and schools comply with RA 10173 and guides students toward GRC careers.",
+    specialties: ["ERP implementation", "Business process mapping", "User stories"],
+    credentials: ["IIBA ECBA", "Certified Scrum Product Owner"],
+    bio: "Maps business processes for ERP rollouts in the Visayas and guides students toward analyst careers.",
     languages: ["English", "Filipino", "Hiligaynon"],
     sessionModes: ["Online"],
     email: "bea.aquino@example.com",

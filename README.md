@@ -2,8 +2,8 @@
 
 This branch aligns GrowTern with the study *Web-Based Career Pathway Recommendation for BSIT Graduating Students and Fresh Graduates of PUP Quezon City Using AHP-Weighted Competency Matching* (Chapters 1 to 3; Appendices D, E and F).
 
-- Respondents answer **Questionnaire A** (Appendix D): the consent and Part I (Demographic Profile) when they create their account, then Part II (Academic Grade Intake) and Part III (Competency Self-Assessment), their results, then Part IV (System Usability Scale). The Challenges and Strategies part was removed in November 2026.
-- The system ranks four pathways (Software Development, Technical Support, Systems Analysis, Data) with AHP weights built from entry-level job postings, recommends the best-matching pathway with its entry-level job roles, shows the requirement fit and the largest competency gaps, and links two to three free resources to each gap.
+- Respondents answer **Questionnaire A** (Appendix D): consent, Parts I to IV, their results, then Part V.
+- The system ranks four pathways (Software Development, Technical Support, Systems Analysis, Data) with AHP weights built from entry-level job postings, shows the requirement fit and the largest competency gaps, and links two to three free resources to each gap.
 - Accounts are private: only the owner can open their answers and results.
 - Locally the data are stored in **Microsoft SQL Server**; when the study is hosted (not yet approved), in **Supabase PostgreSQL**.
 
@@ -34,12 +34,11 @@ The separate steps still work: `npm run setup:env`, `npm run db:setup`, `npm run
 | Page | What it does |
 | --- | --- |
 | `/` | Home: what the questionnaire is, the four pathways, your current status |
-| `/sign-up` | Three steps: the consent, Part I (Demographic Profile), and the account (full name, e-mail, password of at least 8 characters), stored together |
-| `/sign-in` | E-mail and password |
+| `/sign-up`, `/sign-in` | Account with full name, e-mail and password (at least 8 characters) |
 | `/assessment` | Questionnaire A overview and your progress |
-| `/assessment/take` | Part II (grades), then Part III (self-ratings). Part I can be corrected until you submit. Every step is saved under your account, so you can stop and continue later |
-| `/assessment/result` | Recommended career pathway with its entry-level job roles, readiness ranking, match score S<sub>p</sub>, requirement fit RF<sub>p</sub>, the three largest gaps per pathway with free resources |
-| `/assessment/usability` | Part IV (SUS and item 11), open only after the results were shown |
+| `/assessment/take` | Consent and Parts I to IV. Every step is saved under your account, so you can stop and continue later |
+| `/assessment/result` | Readiness ranking, match score S<sub>p</sub>, requirement fit RF<sub>p</sub>, the three largest gaps per pathway with free resources |
+| `/assessment/usability` | Part V (SUS and item 11), open only after the results were shown |
 | `/reports/result` | Printable report of your own results (no name or e-mail on it) |
 | `/career-path` | Readiness ranking and the stored AHP model of each pathway |
 | `/dashboard` | Progress, name, password, sign-out, download your data, withdraw, delete your account |
@@ -51,7 +50,7 @@ Restart the app after changing them.
 
 | Setting | Values | Meaning |
 | --- | --- | --- |
-| `STUDY_MODE` | `on` (default), `off` | `on` hides the Experts page and its links during the study; `/experts` answers "not found". Nothing is deleted. |
+| `STUDY_MODE` | `on` (default), `off` | `on` hides the Experts page, its links and consultation requests until the respondent has submitted Questionnaire A (then they appear, also on the results page). `off` shows them to everyone. |
 | `STUDY_PHASE` | `pilot` (default), `main` | `pilot` shows the pilot consent and tags records "pilot". `main` needs the final model. |
 | `WITHDRAWAL_OPEN` | `yes` (default), `no` | Set `no` when data analysis starts; respondents can then no longer delete their answers themselves. |
 | `COOKIE_SECURE` | `auto` (default), `yes`, `no` | `auto` marks the session cookie Secure when the site is served over HTTPS. |
@@ -94,7 +93,7 @@ Until the real postings, respondents and expert ratings exist, `npm run placehol
 - **Owner-only access:** no page or API takes a result ID. Every request reads the signed-in account and loads only that account's response.
 - **Storage:** account details (`accounts`) are kept apart from the answers (`responses`, keyed by a random UUID); `respondent_links` is the only link. Answers and results are encrypted in the app with AES-256-GCM, bound to the UUID. The key is in `.env`, never in the database. The app's SQL Server login can read and write the study tables and cannot change them.
 - **Requests:** an Origin check on every request that changes data, JSON only, rate limits, security headers (CSP, frame blocking). Fonts are self-hosted; no third-party scripts.
-- **Study mode** keeps field experts and respondents apart: no consultation requests during the study, and no e-mails are sent.
+- **Study mode** opens the practitioner directory only after Questionnaire A is submitted, so it cannot shape the scored answers. The practitioners listed must never be Questionnaire B field experts. The e-mail sender is a placeholder and sends nothing.
 
 ## Tests
 
@@ -126,15 +125,15 @@ database/postgres/                   PostgreSQL / Supabase tables and row-level 
 docs/                                setup guide, researcher guide, research-alignment reports, CSV templates
 scripts/                             researcher commands (npm run …)
 src/proxy.ts                         sends signed-out visitors to sign-in
-src/app/(app)/                       home, Questionnaire A, results, Part IV, career path, account
+src/app/(app)/                       home, Questionnaire A, results, Part V, career path, account
 src/app/(platform)/                  free-resources website (explore, categories)
 src/app/api/                         auth, account, questionnaire (owner-only)
 src/app/reports/result/              printable report of the owner's results
-src/data/study/                      Appendix D text, pathways, courses, model, resources, entry-level roles
+src/data/study/                      Appendix D text, pathways, courses, model, resources
 src/lib/study/                       scoring engine, AHP, validation, workflow
 src/lib/auth/, src/lib/security/     accounts, sessions, encryption, password hashing
 src/lib/db/                          SQL Server and PostgreSQL drivers, every SQL statement
 tests/                               unit, workflow and HTTP tests
 ```
 
-The 8 expert profiles in `src/data/experts.ts` are samples. They are hidden while `STUDY_MODE=on`.
+The 8 expert profiles in `src/data/experts.ts` are samples. They are grouped by the four study pathways and, while `STUDY_MODE=on`, appear only after Questionnaire A is submitted. Replace them with real practitioners before the study.

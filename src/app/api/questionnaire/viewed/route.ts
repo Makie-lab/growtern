@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db";
 import { assertSameOrigin, errorResponse, HttpError, jsonOk } from "@/lib/http";
 import { markViewed } from "@/lib/study/service";
 
-/** Sent by the results page once it is shown in the browser; unlocks Part IV. */
+/** Sent by the results page once it is shown in the browser; unlocks Part V. */
 export async function POST(request: NextRequest) {
   try {
     assertSameOrigin(request);

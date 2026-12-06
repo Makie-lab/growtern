@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
 import PartVGate from "@/components/study/PartVGate";
 import ResultsView from "@/components/study/ResultsView";
+import RecommendedExperts from "@/components/experts/RecommendedExperts";
 import { requireAccount } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
 import { loadState } from "@/lib/study/service";
@@ -21,6 +22,7 @@ export default async function ResultPage() {
       <PageHeader eyebrow="Questionnaire A · Results" title="Your" accent="results" />
       <ResultsView result={state.results.result} submittedAt={state.row.submittedAt} />
       <PartVGate viewed={Boolean(state.row.resultsViewedAt)} completed={state.row.status === "completed"} />
+      <RecommendedExperts recommended={state.results.result.recommended} />
     </div>
   );
 }

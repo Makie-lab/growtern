@@ -5,22 +5,24 @@ import { getDb } from "@/lib/db";
 import { insertExpertRequest } from "@/lib/db/repo";
 import { sendExpertRequestEmails } from "@/lib/email";
 import { assertSameOrigin, errorResponse, HttpError, jsonOk, rateLimit, readJson } from "@/lib/http";
-import { studyMode } from "@/lib/study/settings";
+import { expertsUnlockedFor } from "@/lib/study/experts-access";
 import { expertById } from "@/data/experts";
 
 const MODES = new Set(["Online", "In-person"]);
 
 /**
- * Consultation request to a practitioner (outside the study). Turned off while
- * STUDY_MODE=on. A request never carries the user's questionnaire answers or results.
+ * Consultation request to a practitioner. While STUDY_MODE=on it is open only to respondents
+ * who have submitted Questionnaire A. A request never carries the questionnaire answers or results.
  */
 export async function POST(request: NextRequest) {
   try {
-    if (studyMode()) throw new HttpError("Not found.", 404);
     assertSameOrigin(request);
     rateLimit(request, "expert-request", 5, 60_000);
     const account = await accountFromRequest(request);
     if (!account) throw new HttpError("Sign in first.", 401);
+    if (!(await expertsUnlockedFor(await getDb(), account.accountId))) {
+      throw new HttpError("The experts open after you submit Questionnaire A.", 403);
+    }
     const body = await readJson(request);
     const expert = typeof body.expertId === "string" ? expertById.get(body.expertId) : undefined;
     if (!expert) throw new HttpError("Unknown expert.", 400);

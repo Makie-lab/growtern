@@ -2,10 +2,10 @@ import { ArrowDown, Award, BookOpen, Briefcase, ExternalLink, FlaskConical, Info
 import PathwayIcon from "@/components/assessment/PathwayIcon";
 import { competencyByCode, pathwayById, type PathwayId } from "@/data/study/pathways";
 import { resourcesFor } from "@/data/study/resources";
-import { ROLES, ROLES_SOURCE_NOTE } from "@/data/study/roles";
 import { fmtDateTime, fmtLevel, fmtRank, fmtRF, fmtS, fmtWeight } from "@/lib/study/format";
 import type { PathwayResult, RespondentResult } from "@/lib/study/scoring";
 import { PLACEHOLDER_NOTE, PROVISIONAL_NOTE, SNAPSHOT_NOTE } from "@/data/study/resultsText";
+import { ROLES, ROLES_SOURCE_NOTE } from "@/data/study/roles";
 
 const RESOURCE_TYPE: Record<string, string> = {
   course: "Course",
@@ -75,13 +75,6 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
         </div>
       </div>
 
-      <p className="text-xs mb-4 flex gap-1.5">
-        <Briefcase size={13} className="flex-shrink-0 mt-0.5 opacity-60" />
-        <span>
-          <span className="font-semibold">Entry-level roles:</span> <span className="opacity-75">{ROLES[p.pathway].map((r) => r.title).join(", ")}</span>
-        </span>
-      </p>
-
       <h4 className="text-sm font-semibold mb-2 flex items-center gap-1.5">
         <Target size={14} /> Largest competency gaps
       </h4>
@@ -135,7 +128,7 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
               <tr className="text-left opacity-50 border-b border-[var(--hairline)]">
                 <th className="py-1.5 px-1 font-medium">Competency</th>
                 <th className="py-1.5 px-1 font-medium text-right" title="Self-rating (Part III)">A</th>
-                <th className="py-1.5 px-1 font-medium text-right" title="Grade score (Part II)">G</th>
+                <th className="py-1.5 px-1 font-medium text-right" title="Grade score (Part IV)">G</th>
                 <th className="py-1.5 px-1 font-medium text-right" title="Composite score">C</th>
                 <th className="py-1.5 px-1 font-medium text-right">Weight</th>
                 <th className="py-1.5 px-1 font-medium text-right">Required</th>
@@ -169,21 +162,17 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
   );
 }
 
-/**
- * The recommended career pathway with its entry-level roles, then the readiness ranking,
- * scores, gaps and gap-linked resources (Chapter 3, Section 3.6.6).
- */
+/** Readiness ranking, scores, gaps and gap-linked resources (Chapter 3, Section 3.6.6). */
 export default function ResultsView({ result, submittedAt }: { result: RespondentResult; submittedAt: Date | null }) {
   const recommended = new Set(result.recommended);
   const tiedTop = result.recommended.length > 1;
-  const top = result.pathways[0];
 
   return (
     <div className="space-y-6">
       <section className="ms-figure p-6 sm:p-8 sm:pl-12 relative overflow-hidden" data-fig="FIG_RESULT" data-caption="Readiness ranking" aria-labelledby="recommendation-heading">
         <div className="relative">
           <p className="eyebrow mb-2 flex items-center gap-1.5">
-            <Award size={14} /> {tiedTop ? "Recommended career pathways (tied)" : "Recommended career pathway"}
+            <Target size={14} /> {tiedTop ? "Your strongest matches right now (tied)" : "Your strongest match right now"}
           </p>
           <h2 id="recommendation-heading" className="text-3xl sm:text-5xl">
             {result.recommended.map((id, i) => (
@@ -195,10 +184,8 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
           </h2>
           <p className="text-sm opacity-65 mt-3 max-w-2xl">
             {tiedTop
-              ? `${names(result.recommended)} have the same match score (Sₚ ${fmtS(top.S)} of 5), so they share the top rank.`
-              : `${pathwayById[top.pathway].shortName} has your highest match score (Sₚ ${fmtS(top.S)} of 5; requirement fit ${fmtRF(top.RF)}).`}{" "}
-            The match score combines your course grades (Part II) and your self-ratings (Part III), weighted by how often entry-level job postings ask for each
-            competency.
+              ? `${names(result.recommended)} have the same match score, so they share the top rank.`
+              : "The four pathways below are ranked by your match score, the AHP-weighted sum of your competency scores."}
           </p>
 
           <div className="mt-5 space-y-4">
@@ -289,14 +276,13 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
         <summary className="cursor-pointer font-semibold text-sm">How these scores are computed</summary>
         <ul className="list-disc pl-5 mt-3 space-y-1.5 opacity-75">
           <li>
-            Composite score: C = (A + G) / 2, where A is your Part III self-rating and G is the average converted grade of the mapped Part II courses that have a final
+            Composite score: C = (A + G) / 2, where A is your Part III self-rating and G is the average converted grade of the mapped Part IV courses that have a final
             grade. Without such a course, C = A.
           </li>
           <li>Match score: S<sub>p</sub> = Σ weight × C over the competencies of the pathway (0 to 5).</li>
           <li>Requirement fit: RF<sub>p</sub> = 100% × Σ weight × min(C / required level, 1).</li>
           <li>Deficit = max(0, required level − C). Gaps are ranked by weight × deficit; the three largest are shown with free resources.</li>
           <li>Ties: match scores are compared to 6 decimals; tied pathways share the average rank.</li>
-          <li>Recommended career pathway: the pathway with the best rank (with a tie, every pathway that shares it). Its entry-level roles are the job titles of the postings the weights were built from.</li>
           <li>
             Weights and required levels: model <code>{result.modelVersion}</code>
             {result.modelKind === "provisional"

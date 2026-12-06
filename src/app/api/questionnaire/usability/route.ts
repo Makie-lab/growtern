@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db";
 import { assertSameOrigin, errorResponse, HttpError, jsonOk, readJson } from "@/lib/http";
 import { saveUsability } from "@/lib/study/service";
 
-/** Part IV: the 10 SUS items and item 11, accepted only after the results were viewed. */
+/** Part V: the 10 SUS items and item 11, accepted only after the results were viewed. */
 export async function PUT(request: NextRequest) {
   try {
     assertSameOrigin(request);
