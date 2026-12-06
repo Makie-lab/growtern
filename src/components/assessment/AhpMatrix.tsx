@@ -50,8 +50,8 @@ export default function AhpMatrix({ pathway }: { pathway: Pathway }) {
                   ))}
                   <td className="p-2 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <div className="w-16 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${row.weight * 100}%`, background: color }} />
+                      <div className="w-16 ms-progress ms-progress--thin">
+                        <div className="h-full" style={{ width: `${row.weight * 100}%`, background: color }} />
                       </div>
                       <span className="font-bold tabular-nums w-12">{(row.weight * 100).toFixed(1)}%</span>
                     </div>
@@ -76,7 +76,7 @@ export default function AhpMatrix({ pathway }: { pathway: Pathway }) {
             ["CI", ahp.consistencyIndex.toFixed(3)],
             ["CR", ahp.consistencyRatio.toFixed(3)],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-[var(--tint)] p-3">
+            <div key={label} className="border border-dashed border-[var(--hairline-strong)] p-3">
               <p className="text-[10px] font-semibold uppercase tracking-wider opacity-50">{label}</p>
               <p className="text-lg font-bold tabular-nums">{value}</p>
             </div>

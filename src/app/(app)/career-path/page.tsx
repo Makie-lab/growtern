@@ -51,8 +51,8 @@ export default async function CareerPathPage({ searchParams }: { searchParams: P
                         <p className={`truncate ${i === 0 ? "font-semibold" : ""}`}>{c.title}</p>
                         <p className="text-[11px] opacity-50">{p.name}</p>
                       </div>
-                      <div className="w-28 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden hidden sm:block">
-                        <div className="h-full rounded-full" style={{ width: `${c.fit}%`, background: p.color }} />
+                      <div className="w-28 ms-progress ms-progress--thin hidden sm:block">
+                        <div className="h-full" style={{ width: `${c.fit}%`, background: p.color }} />
                       </div>
                       <span className="font-bold tabular-nums w-10 text-right">{c.fit}</span>
                     </div>

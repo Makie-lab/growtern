@@ -152,12 +152,12 @@ export default function AssessmentRunner({
       <div className="sticky top-14 lg:top-4 z-30">
         <div className="glass-card px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           <div className="flex-1 min-w-[180px]">
-            <p className="text-sm font-semibold truncate">
+            <p className="font-mono text-[12px] uppercase tracking-[0.05em] truncate">
               {pathways.length === 4 ? "Full assessment" : pathways.map((p) => p.name).join(" + ")}
             </p>
             <div className="flex items-center gap-2 mt-1">
-              <div className="flex-1 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-                <div className="h-full rounded-full bg-[var(--accent)] transition-all" style={{ width: `${(answeredCount / total) * 100}%` }} />
+              <div className="flex-1 ms-progress ms-progress--thin">
+                <div className="h-full" style={{ width: `${(answeredCount / total) * 100}%` }} />
               </div>
               <span className="text-[11px] tabular-nums opacity-60">{answeredCount}/{total}</span>
             </div>
@@ -208,10 +208,10 @@ export default function AssessmentRunner({
             return (
               <li key={q.id} id={`q-${q.id}`} className="glass-card p-5 sm:p-6 scroll-mt-40">
                 <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px]">
-                  <span className="font-bold">Question {number}</span>
+                  <span className="accent-text uppercase tracking-[0.05em]">Question {number}</span>
                   <span className="opacity-40">of {total}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[var(--tint)] opacity-80">{competencyNames[q.competency]}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[var(--tint)] opacity-60">{DIFFICULTY[q.difficulty]}</span>
+                  <span className="px-2 py-0.5 border border-[var(--hairline-strong)] opacity-80">{competencyNames[q.competency]}</span>
+                  <span className="px-2 py-0.5 border border-[var(--hairline-strong)] opacity-60">{DIFFICULTY[q.difficulty]}</span>
                   <button
                     type="button"
                     onClick={() => toggleFlag(q.id)}
@@ -221,7 +221,7 @@ export default function AssessmentRunner({
                     <Flag size={12} /> {isFlagged ? "Flagged" : "Flag"}
                   </button>
                 </div>
-                <p className="text-base font-semibold leading-snug mb-4">{q.prompt}</p>
+                <p className="text-[18px] font-medium leading-snug mb-4">{q.prompt}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={`Question ${number} options`}>
                   {q.options.map((option, i) => (
                     <button
@@ -273,7 +273,7 @@ export default function AssessmentRunner({
                   onClick={() => jumpTo(part, q.id)}
                   aria-label={`Question ${number}${answered ? ", answered" : ""}${isFlagged ? ", flagged" : ""}`}
                   className={`aspect-square rounded text-[10px] font-semibold tabular-nums ${
-                    isFlagged ? "bg-amber-500/30" : answered ? "text-[var(--background)]" : "bg-[var(--tint)] opacity-70"
+                    isFlagged ? "bg-amber-500/30" : answered ? "text-[var(--accent-ink)]" : "border border-[var(--hairline-strong)] opacity-70 hover:border-[var(--accent)]"
                   }`}
                   style={answered && !isFlagged ? { background: "var(--accent)" } : undefined}
                 >
@@ -294,22 +294,22 @@ export default function AssessmentRunner({
       {confirming && createPortal(
         <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="submit-title">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => !submitting && setConfirming(false)} />
-          <div className="relative bg-[var(--background)] rounded-t-3xl sm:rounded-3xl shadow-2xl w-full sm:max-w-md p-6 animate-fade-in">
+          <div className="relative bg-[var(--paper)] border border-[var(--hairline-strong)] shadow-[6px_6px_0_var(--press)] w-full sm:max-w-md p-6 animate-fade-in">
             <button type="button" onClick={() => setConfirming(false)} disabled={submitting} aria-label="Close" className="absolute right-4 top-4 opacity-50 hover:opacity-100">
               <X size={18} />
             </button>
             <h2 id="submit-title" className="text-lg font-bold mb-1">Submit your test?</h2>
             <p className="text-sm opacity-60 mb-5">Skipped questions are scored as incorrect.</p>
             <div className="grid grid-cols-3 gap-2 mb-5 text-center">
-              <div className="rounded-xl bg-[var(--tint)] p-3">
+              <div className="border border-dashed border-[var(--hairline-strong)] p-3">
                 <p className="text-xl font-bold tabular-nums">{answeredCount}</p>
                 <p className="text-[10px] opacity-55">Answered</p>
               </div>
-              <div className="rounded-xl bg-[var(--tint)] p-3">
+              <div className="border border-dashed border-[var(--hairline-strong)] p-3">
                 <p className={`text-xl font-bold tabular-nums ${skippedCount ? "text-red-500" : ""}`}>{skippedCount}</p>
                 <p className="text-[10px] opacity-55">Skipped</p>
               </div>
-              <div className="rounded-xl bg-[var(--tint)] p-3">
+              <div className="border border-dashed border-[var(--hairline-strong)] p-3">
                 <p className={`text-xl font-bold tabular-nums ${flagged.length ? "text-amber-600" : ""}`}>{flagged.length}</p>
                 <p className="text-[10px] opacity-55">Flagged</p>
               </div>

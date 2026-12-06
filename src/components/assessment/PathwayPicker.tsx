@@ -56,7 +56,7 @@ export default function PathwayPicker({ pathways }: { pathways: Pathway[] }) {
                     <p className="text-[11px] opacity-55">{ITEMS_PER_PATHWAY} items · 5 competencies</p>
                   </div>
                   <span
-                    className={`w-6 h-6 rounded-full border flex items-center justify-center flex-shrink-0 ${
+                    className={`w-5 h-5 border flex items-center justify-center flex-shrink-0 ${
                       active ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--background)]" : "border-[var(--hairline-strong)]"
                     }`}
                   >
@@ -71,8 +71,8 @@ export default function PathwayPicker({ pathways }: { pathways: Pathway[] }) {
                         <span className="opacity-75 truncate">{c.name}</span>
                         <span className="font-semibold tabular-nums">{(c.weight * 100).toFixed(1)}%</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${c.weight * 100}%`, background: p.color }} />
+                      <div className="ms-progress ms-progress--thin">
+                        <div className="h-full" style={{ width: `${c.weight * 100}%`, background: p.color }} />
                       </div>
                     </li>
                   ))}

@@ -18,7 +18,7 @@ export default function AuthShell({
       </Link>
       <div className="text-center">
         <div className="flex justify-center mb-4">
-          <TernLogo size={44} color="#1e3a5f" />
+          <TernLogo size={44} className="accent-icon" />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h1>
         <p className="text-sm opacity-60 mt-2">{subtitle}</p>

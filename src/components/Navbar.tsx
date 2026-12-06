@@ -299,7 +299,7 @@ export default function Navbar() {
               <p className="text-[10px] font-semibold uppercase tracking-wider opacity-40 mb-2">
                 Appearance
               </p>
-              <div className="flex items-center gap-1 mb-4 p-1 rounded-xl bg-[var(--tint)]">
+              <div className="flex items-center gap-1 mb-4 p-1 border border-dashed border-[var(--hairline-strong)]">
                 {themeOptions.map(({ value, label, icon: ThemeIcon }) => (
                   <button
                     key={value}
