@@ -53,14 +53,9 @@ function initials(name: string | null | undefined, email: string | undefined) {
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2">
-      <TernLogo size={26} color="#1e3a5f" />
-      <span className="text-lg tracking-tight">
-        <span className="font-bold">Grow</span>
-        <span className="font-bold italic accent-text" style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}>
-          Tern
-        </span>
-      </span>
+    <Link href="/" className="flex items-center gap-2 accent-text" aria-label="GrowTern home">
+      <TernLogo size={26} />
+      <span className="font-mono text-[22px] leading-none uppercase tracking-[0.02em]">GrowTern</span>
     </Link>
   );
 }
@@ -96,13 +91,15 @@ export default function AppShell({ children, studyMode, placeholder = false }: {
     <div className="min-h-screen">
       {/* Desktop sidebar */}
       <aside className="app-sidebar hidden lg:flex fixed inset-y-0 left-0 w-[248px] flex-col z-40">
-        <div className="px-5 pt-6 pb-8">
+        <div className="px-5 pt-7 pb-5">
           <Brand />
-          <p className="text-[10px] opacity-45 mt-1 ml-[34px]">Career assessment · Philippines</p>
+          <p className="text-[10px] uppercase tracking-[0.08em] opacity-55 mt-2">[ Career pathways · PUP Quezon City ]</p>
         </div>
+        <div className="px-5"><div className="ms-rule" aria-hidden /></div>
 
-        <nav aria-label="App" className="flex-1 px-3 space-y-1">
-          {nav.map(({ href, label, Icon }) => {
+        <nav aria-label="App" className="flex-1 px-3 pt-6 space-y-0.5 overflow-y-auto">
+          <p className="ms-meta px-3 pb-2">Contents</p>
+          {nav.map(({ href, label }, i) => {
             const active = isActive(pathname, href);
             return (
               <Link
@@ -111,19 +108,23 @@ export default function AppShell({ children, studyMode, placeholder = false }: {
                 aria-current={active ? "page" : undefined}
                 className={`app-nav-link ${active ? "app-nav-link--active" : ""}`}
               >
-                <Icon size={18} strokeWidth={2} /> {label}
+                <span className="ms-index" aria-hidden>{String(i + 1).padStart(2, "0")}.</span>
+                <span>{label}</span>
+                <span className="ms-leader-fill" aria-hidden />
               </Link>
             );
           })}
-          <div className="pt-4 mt-4 border-t border-[var(--hairline)]">
+          <div className="pt-4 mt-4 border-t border-dashed border-[var(--hairline-strong)]">
             <Link href="/explore" className="app-nav-link">
-              <BookOpen size={18} strokeWidth={2} /> Free resources
+              <BookOpen size={14} strokeWidth={2} aria-hidden />
+              <span>Free resources</span>
+              <span className="ms-leader-fill" aria-hidden />
             </Link>
           </div>
         </nav>
 
-        <div className="p-3 space-y-3">
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--tint)]" role="group" aria-label="Theme">
+        <div className="p-4 space-y-3 border-t border-[var(--hairline-strong)]">
+          <div className="grid grid-cols-3 border border-[var(--hairline-strong)]" role="group" aria-label="Theme">
             {THEMES.map(({ value, label, Icon }) => (
               <button
                 key={value}
@@ -131,27 +132,27 @@ export default function AppShell({ children, studyMode, placeholder = false }: {
                 title={label}
                 aria-pressed={theme === value}
                 onClick={() => changeTheme(value)}
-                className={`flex-1 flex items-center justify-center py-1.5 rounded-lg transition-all ${
-                  theme === value ? "bg-[var(--background)] shadow-sm" : "opacity-50 hover:opacity-80"
+                className={`flex items-center justify-center gap-1 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors border-r last:border-r-0 border-[var(--hairline-strong)] ${
+                  theme === value ? "bg-[var(--accent)] text-[var(--accent-ink)]" : "opacity-60 hover:opacity-100 hover:text-[var(--accent)]"
                 }`}
               >
-                <Icon size={14} />
+                <Icon size={12} aria-hidden /> {label === "System" ? "Auto" : label}
               </button>
             ))}
           </div>
 
           {!isLoaded ? (
-            <div className="h-[58px] rounded-xl bg-[var(--tint)] animate-pulse-subtle" />
+            <div className="h-[58px] border border-dashed border-[var(--hairline-strong)] animate-pulse-subtle" />
           ) : account ? (
-            <div className="flex items-center gap-3 p-2 rounded-xl border border-[var(--hairline)]">
-              <span className="w-9 h-9 rounded-full accent-bg accent-text flex items-center justify-center text-xs font-bold flex-shrink-0">
+            <div className="flex items-center gap-3 p-2 border border-[var(--hairline-strong)] bg-[var(--paper)]">
+              <span className="w-9 h-9 accent-bg accent-text flex items-center justify-center font-mono text-xs flex-shrink-0">
                 {initials(account.name, account.email)}
               </span>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold truncate">{account.name ?? "Personal account"}</p>
-                <p className="text-[10px] opacity-50 truncate">{account.email}</p>
+                <p className="text-sm font-semibold truncate">{account.name ?? "Personal account"}</p>
+                <p className="text-[10px] opacity-55 truncate">{account.email}</p>
               </div>
-              <button type="button" onClick={handleSignOut} title="Sign out" aria-label="Sign out" className="p-1.5 rounded-lg opacity-50 hover:opacity-100 hover:bg-red-500/10 hover:text-red-500">
+              <button type="button" onClick={handleSignOut} title="Sign out" aria-label="Sign out" className="p-1.5 opacity-50 hover:opacity-100 hover:text-red-500">
                 <LogOut size={15} />
               </button>
             </div>
@@ -173,7 +174,7 @@ export default function AppShell({ children, studyMode, placeholder = false }: {
         <Brand />
         {isLoaded &&
           (account ? (
-            <Link href="/dashboard" aria-label="My account" className="w-8 h-8 rounded-full accent-bg accent-text flex items-center justify-center text-[11px] font-bold">
+            <Link href="/dashboard" aria-label="My account" className="w-8 h-8 accent-bg accent-text flex items-center justify-center text-[11px]">
               {initials(account.name, account.email)}
             </Link>
           ) : (
@@ -203,9 +204,9 @@ export default function AppShell({ children, studyMode, placeholder = false }: {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] ${active ? "font-semibold accent-text" : "opacity-55"}`}
+              className={`flex flex-col items-center justify-center gap-1 py-2 text-[10px] uppercase tracking-[0.04em] border-t-2 ${active ? "accent-text border-[var(--accent)] bg-[var(--accent-wash)]" : "opacity-60 border-transparent"}`}
             >
-              <Icon size={19} strokeWidth={active ? 2.4 : 2} />
+              <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
               {label.replace("My ", "")}
             </Link>
           );

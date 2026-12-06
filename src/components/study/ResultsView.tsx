@@ -22,15 +22,15 @@ function names(ids: PathwayId[]) {
 
 function Bar({ value, max, color }: { value: number; max: number; color: string }) {
   return (
-    <div className="h-1.5 rounded-full bg-[var(--tint)] overflow-hidden" aria-hidden>
-      <div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, (value / max) * 100))}%`, background: color }} />
+    <div className="ms-progress ms-progress--thin" aria-hidden>
+      <div className="h-full" style={{ width: `${Math.max(0, Math.min(100, (value / max) * 100))}%`, background: color }} />
     </div>
   );
 }
 
 function RankBadge({ p, recommended }: { p: PathwayResult; recommended: boolean }) {
   return (
-    <span className="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-[var(--tint)] flex-shrink-0">
+    <span className="flex flex-col items-center justify-center w-12 h-12 border border-dashed border-[var(--hairline-strong)] flex-shrink-0">
       <span className="text-[9px] font-semibold uppercase tracking-wider opacity-50">Rank</span>
       <span className="text-lg font-bold tabular-nums leading-none">{fmtRank(p.rank)}</span>
       {(p.tied || recommended) && <span className="sr-only">{p.tied ? " (tied)" : ""}{recommended ? " (recommended)" : ""}</span>}
@@ -50,7 +50,7 @@ function PathwayCard({ p, recommended }: { p: PathwayResult; recommended: boolea
           <h3 className="font-semibold flex flex-wrap items-center gap-2">
             {pathway.name}
             {recommended && (
-              <span className="text-[10px] px-2 py-0.5 rounded-full accent-bg accent-text font-semibold inline-flex items-center gap-1">
+              <span className="text-[10px] px-2 py-0.5 accent-bg accent-text font-semibold inline-flex items-center gap-1">
                 <Award size={11} /> Recommended
               </span>
             )}
@@ -180,16 +180,12 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
 
   return (
     <div className="space-y-6">
-      <section className="glass-card p-6 sm:p-8 relative overflow-hidden" aria-labelledby="recommendation-heading">
-        <div
-          className="absolute -top-20 -right-20 w-64 h-64 rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: pathwayById[result.recommended[0]].color }}
-        />
+      <section className="ms-figure p-6 sm:p-8 sm:pl-12 relative overflow-hidden" data-fig="FIG_RESULT" data-caption="Readiness ranking" aria-labelledby="recommendation-heading">
         <div className="relative">
           <p className="eyebrow mb-2 flex items-center gap-1.5">
             <Award size={14} /> {tiedTop ? "Recommended career pathways (tied)" : "Recommended career pathway"}
           </p>
-          <h2 id="recommendation-heading" className="text-3xl sm:text-4xl font-bold tracking-tight">
+          <h2 id="recommendation-heading" className="text-3xl sm:text-5xl">
             {result.recommended.map((id, i) => (
               <span key={id} style={{ color: pathwayById[id].color }}>
                 {i > 0 && <span className="opacity-40 text-2xl"> and </span>}
@@ -215,7 +211,7 @@ export default function ResultsView({ result, submittedAt }: { result: Responden
                   </p>
                   <ul className="flex flex-wrap gap-2">
                     {ROLES[id].map((r) => (
-                      <li key={r.title} className="rounded-xl border px-3 py-1.5 text-sm" style={{ borderColor: `${color}55`, background: `${color}12` }}>
+                      <li key={r.title} className="border px-3 py-1.5 text-sm" style={{ borderColor: `${color}55`, background: `${color}12` }}>
                         <span className="font-semibold">{r.title}</span>
                         {r.alsoCalled && <span className="block text-[10px] opacity-60">{r.alsoCalled}</span>}
                       </li>

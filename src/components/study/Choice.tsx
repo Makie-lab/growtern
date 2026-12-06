@@ -14,8 +14,8 @@ export default function Choice({
 }) {
   return (
     <label
-      className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors text-sm ${
-        checked ? "border-[var(--accent)] bg-[var(--tint)]" : "border-[var(--hairline)] hover:bg-[var(--tint)]"
+      className={`flex items-start gap-3 border px-3 py-2.5 cursor-pointer transition-colors text-[15px] bg-[var(--paper)] ${
+        checked ? "border-[var(--accent)] bg-[var(--accent-wash)] shadow-[2px_2px_0_var(--accent-soft)]" : "border-[var(--hairline-strong)] hover:border-[var(--accent)]"
       }`}
     >
       <input type={type} name={name} checked={checked} onChange={onChange} className="mt-0.5 accent-[var(--accent)] w-4 h-4 flex-shrink-0" />

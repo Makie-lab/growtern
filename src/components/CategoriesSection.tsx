@@ -34,7 +34,7 @@ export default function CategoriesSection() {
           Choose what you{" "}
           <span
             className="font-serif italic"
-            style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}
+           
           >
             need
           </span>

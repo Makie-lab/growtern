@@ -61,7 +61,7 @@ export const pathways: Pathway[] = [
     shortName: "Software Development",
     description: "Turning user needs into programs: coding, web and mobile apps, databases in applications, testing and version control.",
     icon: "Code2",
-    color: "#2563eb",
+    color: "#2342e5",
     competencies: [
       c("SD1", "Programming fundamentals and coding", [
         "I have not written programs.",
@@ -113,7 +113,7 @@ export const pathways: Pathway[] = [
     shortName: "Technical Support",
     description: "Helping users: installing and configuring systems, fixing hardware, software and connection problems, and handling tickets.",
     icon: "Headset",
-    color: "#0891b2",
+    color: "#0e8a9a",
     competencies: [
       c("TS1", "Operating system installation and configuration", [
         "I have not installed an operating system.",
@@ -165,7 +165,7 @@ export const pathways: Pathway[] = [
     shortName: "Systems Analysis",
     description: "Connecting business needs with technology: gathering requirements, modeling processes and systems, and coordinating stakeholders.",
     icon: "Workflow",
-    color: "#db2777",
+    color: "#e2483d",
     competencies: [
       c("SA1", "Requirements elicitation and documentation", [
         "I have not gathered requirements.",
@@ -210,7 +210,7 @@ export const pathways: Pathway[] = [
     shortName: "Data",
     description: "Working with data: SQL queries, database design, cleaning and analyzing data, and building reports and dashboards.",
     icon: "Database",
-    color: "#7c3aed",
+    color: "#6d4aff",
     competencies: [
       c("DA1", "SQL querying and data retrieval", [
         "I have not written SQL queries.",

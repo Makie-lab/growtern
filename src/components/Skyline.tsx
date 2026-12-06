@@ -3,9 +3,9 @@ interface SkylineProps {
   color?: string;
 }
 
-export default function Skyline({ className = "", color = "#1e3a5f" }: SkylineProps) {
+export default function Skyline({ className = "", color = "currentColor" }: SkylineProps) {
   return (
-    <div className={`w-full flex items-center gap-0 ${className}`}>
+    <div className={`w-full flex items-center gap-0 ${className}`} style={{ color: "var(--accent)" }}>
       {/* Horizontal line extending left */}
       <div className="flex-1 h-px" style={{ background: `linear-gradient(90deg, transparent, ${color})` , opacity: 0.3 }} />
 

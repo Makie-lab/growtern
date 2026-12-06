@@ -60,7 +60,7 @@ export default async function AssessmentPage() {
           <ol className="space-y-3">
             {PARTS.map((p, i) => (
               <li key={p.title} className="flex gap-3">
-                <span className="w-6 h-6 rounded-full accent-bg accent-text text-[11px] font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
+                <span className="w-6 h-6 accent-bg accent-text text-[11px] font-bold flex items-center justify-center flex-shrink-0">{i + 1}</span>
                 <div>
                   <p className="text-sm font-medium">{p.title}</p>
                   <p className="text-xs opacity-60 leading-relaxed">{p.body}</p>

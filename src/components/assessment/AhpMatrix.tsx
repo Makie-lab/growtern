@@ -70,8 +70,8 @@ export default function AhpMatrix({ pathway, model, kind }: { pathway: Pathway; 
                   <td className="p-2 text-right tabular-nums font-semibold">{r.m.requiredLevel}</td>
                   <td className="p-2 text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <div className="w-16 h-1.5 rounded-full bg-[var(--tint)] overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${r.m.weight * 100}%`, background: color }} />
+                      <div className="w-16 ms-progress ms-progress--thin">
+                        <div className="h-full" style={{ width: `${r.m.weight * 100}%`, background: color }} />
                       </div>
                       <span className="font-bold tabular-nums w-12">{fmtWeight(r.m.weight)}</span>
                     </div>
@@ -138,7 +138,7 @@ export default function AhpMatrix({ pathway, model, kind }: { pathway: Pathway; 
               ["cr", "CR", model.cr.toFixed(3)],
             ] as const
           ).map(([key, label, value]) => (
-            <div key={key} className="rounded-xl bg-[var(--tint)] p-3">
+            <div key={key} className="border border-dashed border-[var(--hairline-strong)] p-3">
               <p className="text-[11px] font-semibold tracking-wider opacity-50">{label}</p>
               <p className="text-lg font-bold tabular-nums">{value}</p>
             </div>

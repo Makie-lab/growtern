@@ -91,7 +91,7 @@ export default function RoleBranchFlow() {
           animated: connEdges.has(e.id),
           style: {
             opacity: connEdges.has(e.id) ? 1 : 0.08,
-            stroke: connEdges.has(e.id) ? "#1e3a5f" : undefined,
+            stroke: connEdges.has(e.id) ? "var(--accent)" : undefined,
             strokeWidth: connEdges.has(e.id) ? 2.5 : 1,
             transition: "opacity 0.3s ease",
           },
@@ -151,7 +151,7 @@ export default function RoleBranchFlow() {
               management: "#f59e0b",
               security: "#ef4444",
               cloud: "#06b6d4",
-              creative: "#1e3a5f",
+              creative: "#2342e5",
             };
             return colors[cat] || "#999";
           }}

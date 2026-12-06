@@ -1,3 +1,4 @@
+/** Manual-style page header: pixel title on the left, serif standfirst on the right, dithered rule below. */
 export default function PageHeader({
   eyebrow,
   title,
@@ -12,18 +13,21 @@ export default function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-10">
-      <p className="eyebrow mb-2">{eyebrow}</p>
-      <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-        {title}{" "}
-        {accent && (
-          <span className="font-serif italic" style={{ fontFamily: "'Instrument Serif', ui-serif, Georgia, serif" }}>
-            {accent}
-          </span>
+    <header className="mb-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-10 mb-6">
+        <div className="min-w-0">
+          <p className="eyebrow mb-3">{eyebrow}</p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl break-words">
+            {title}
+            {accent && <> {accent}</>}
+          </h1>
+        </div>
+        {description && (
+          <p className="text-[15px] leading-relaxed md:text-right md:max-w-sm opacity-80 flex-shrink-0">{description}</p>
         )}
-      </h1>
-      {description && <p className="text-base opacity-60 max-w-2xl">{description}</p>}
+      </div>
+      <div className="ms-rule" aria-hidden />
       {children}
-    </div>
+    </header>
   );
 }

@@ -12,10 +12,10 @@ export interface ExpertPathway {
 }
 
 export const expertPathways: ExpertPathway[] = [
-  { id: "data-analytics", name: "Data Analytics", color: "#7c3aed", icon: "BarChart3" },
-  { id: "software-development", name: "Software Development", color: "#2563eb", icon: "Code2" },
-  { id: "networking", name: "Networking", color: "#0891b2", icon: "Network" },
-  { id: "cybersecurity", name: "Cybersecurity", color: "#dc2626", icon: "ShieldCheck" },
+  { id: "data-analytics", name: "Data Analytics", color: "#6d4aff", icon: "BarChart3" },
+  { id: "software-development", name: "Software Development", color: "#2342e5", icon: "Code2" },
+  { id: "networking", name: "Networking", color: "#0e8a9a", icon: "Network" },
+  { id: "cybersecurity", name: "Cybersecurity", color: "#e2483d", icon: "ShieldCheck" },
 ];
 
 export interface Expert {
