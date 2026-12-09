@@ -12,7 +12,7 @@ export function envPath(root = process.cwd()) {
 }
 
 /** A password that meets SQL Server's complexity policy and needs no quoting in .env. */
-function appPassword() {
+export function appPassword() {
   return `Gt${randomBytes(18).toString("base64url")}a7!`;
 }
 

@@ -4,6 +4,9 @@
  * SQL Server: connects as the administrator (MSSQL_ADMIN_USER, usually `sa`), creates the
  * database, runs database/mssql/001_schema.sql, and creates the app login (MSSQL_USER) with
  * only SELECT, INSERT, UPDATE and DELETE on schema `growtern` (no right to change tables).
+ * Azure SQL Database (host *.database.windows.net): the database must already exist (create it
+ * in the Azure portal, so its tier and cost are chosen there); the app gets a contained database
+ * user with a password instead of a server login.
  *
  * PostgreSQL / Supabase: runs database/postgres/001_schema.sql with DATABASE_URL, and
  * 002_supabase_security.sql when `supabase` is true.
@@ -12,7 +15,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import sql from "mssql";
 import type { SqlExecutor } from "./client";
-import { mssqlSettingsFromEnv } from "./mssql";
+import { isAzureSql, mssqlSettingsFromEnv } from "./mssql";
 
 const ROOT = process.cwd();
 
@@ -38,6 +41,7 @@ export async function setupMssql(env: NodeJS.ProcessEnv = process.env, log: (m: 
   if (!admin.password) throw new Error("MSSQL_ADMIN_PASSWORD is empty (the administrator password, e.g. of sa)");
 
   const options = { encrypt: admin.encrypt, trustServerCertificate: admin.trustServerCertificate, useUTC: true };
+  if (isAzureSql(admin.host)) return setupAzureSql(admin, app, options, log);
   const master = await new sql.ConnectionPool({ server: admin.host, port: admin.port, user: admin.user, password: admin.password, database: "master", options, connectionTimeout: 20_000 }).connect();
   try {
     const exists = await master.request().input("db", sql.NVarChar(128), admin.database).query("SELECT DB_ID(@db) AS id");
@@ -85,6 +89,46 @@ export async function setupMssql(env: NodeJS.ProcessEnv = process.env, log: (m: 
           EXEC sp_executesql @stmt;`);
       log(`${app.user} may read and write the study tables, and cannot change them.`);
     }
+  } finally {
+    await db.close();
+  }
+}
+
+async function setupAzureSql(
+  admin: ReturnType<typeof mssqlSettingsFromEnv>,
+  app: ReturnType<typeof mssqlSettingsFromEnv>,
+  options: { encrypt: boolean; trustServerCertificate: boolean; useUTC: boolean },
+  log: (m: string) => void,
+) {
+  if (app.user === admin.user) throw new Error("On Azure SQL, MSSQL_USER must differ from MSSQL_ADMIN_USER: the website must not use the administrator.");
+  if (!app.password) throw new Error("MSSQL_PASSWORD is empty (the app user's password)");
+  let db: sql.ConnectionPool;
+  try {
+    db = await new sql.ConnectionPool({ server: admin.host, port: admin.port, user: admin.user, password: admin.password, database: admin.database, options, connectionTimeout: 60_000 }).connect();
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    if (/Client with IP address/i.test(msg)) throw new Error(`The Azure SQL firewall blocks this computer. Add its IP address under Networking in the Azure portal. ${msg}`);
+    if (/Cannot open database/i.test(msg)) throw new Error(`Database ${admin.database} was not found on ${admin.host}. Create it in the Azure portal first. ${msg}`);
+    throw e;
+  }
+  try {
+    log(`Azure SQL Database ${admin.database} on ${admin.host}.`);
+    for (const batch of splitBatches(readSqlFile("mssql", "001_schema.sql"))) await db.request().batch(batch);
+    log("Tables are ready (database/mssql/001_schema.sql).");
+    await db
+      .request()
+      .input("login", sql.NVarChar(128), app.user)
+      .input("password", sql.NVarChar(128), app.password)
+      .query(`
+        DECLARE @stmt NVARCHAR(MAX);
+        IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = @login)
+          SET @stmt = N'CREATE USER ' + QUOTENAME(@login) + N' WITH PASSWORD = ' + QUOTENAME(@password, '''') + N', DEFAULT_SCHEMA = growtern';
+        ELSE
+          SET @stmt = N'ALTER USER ' + QUOTENAME(@login) + N' WITH PASSWORD = ' + QUOTENAME(@password, '''');
+        EXEC sp_executesql @stmt;
+        SET @stmt = N'GRANT SELECT, INSERT, UPDATE, DELETE ON SCHEMA::growtern TO ' + QUOTENAME(@login);
+        EXEC sp_executesql @stmt;`);
+    log(`App user ${app.user} (contained database user) may read and write the study tables, and cannot change them.`);
   } finally {
     await db.close();
   }

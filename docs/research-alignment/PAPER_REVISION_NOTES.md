@@ -61,7 +61,7 @@ Resolved, no change needed: Appendix F §1.1 already says "complete data (Parts 
 
 ### R13. Hosting (App. D, "Who has access"), only if the study is hosted
 
-Before hosting, add one sentence that names the providers that store or process the data (for example the database host and the website host), and that they act only on the researchers' instructions. The local system uses no outside provider: no fonts, scripts or e-mail services are loaded from other sites.
+Before hosting, add one sentence that names the providers that store or process the data (for example the database host and the website host), and that they act only on the researchers' instructions. With the setup in `docs/DEPLOY_VERCEL_AZURE.md`, for example: "The system is hosted by Vercel Inc. (website, Singapore region) and Microsoft Azure (database, Southeast Asia region), which process the data only on the researchers' instructions. Your answers are encrypted before they are stored." The local system uses no outside provider: no fonts, scripts or e-mail services are loaded from other sites.
 
 ### R14. Questionnaire A follows Appendix D again (December 2026)
 

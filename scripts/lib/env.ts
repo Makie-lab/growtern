@@ -1,6 +1,8 @@
 /**
  * Load .env.local and .env into process.env for the command-line tools, the same files
  * Next.js reads (values already set in the environment win; .env.local wins over .env).
+ * ENV_FILE=.env.azure loads only that file instead, so the tools can reach the hosted
+ * database without touching the local settings.
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -25,8 +27,10 @@ export function parseEnv(text: string): Record<string, string> {
 
 export function loadEnv(root = process.cwd()) {
   const fromShell = new Set(Object.keys(process.env));
-  for (const file of [".env.local", ".env"]) {
-    const p = path.join(root, file);
+  const only = process.env.ENV_FILE;
+  if (only && !existsSync(path.resolve(root, only))) throw new Error(`ENV_FILE=${only} was not found.`);
+  for (const file of only ? [only] : [".env.local", ".env"]) {
+    const p = path.resolve(root, file);
     if (!existsSync(p)) continue;
     for (const [k, v] of Object.entries(parseEnv(readFileSync(p, "utf8")))) {
       if (!fromShell.has(k) && process.env[k] === undefined) process.env[k] = v;

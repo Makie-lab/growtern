@@ -5,7 +5,7 @@ This branch aligns GrowTern with the study *Web-Based Career Pathway Recommendat
 - Respondents answer **Questionnaire A** (Appendix D): consent, Parts I to IV, their results, then Part V.
 - The system ranks four pathways (Software Development, Technical Support, Systems Analysis, Data) with AHP weights built from entry-level job postings, shows the requirement fit and the largest competency gaps, and links two to three free resources to each gap.
 - Accounts are private: only the owner can open their answers and results.
-- Locally the data are stored in **Microsoft SQL Server**; when the study is hosted (not yet approved), in **Supabase PostgreSQL**.
+- Locally the data are stored in **Microsoft SQL Server**. When hosted: the website on **Vercel** and the data in **Azure SQL Database** (`docs/DEPLOY_VERCEL_AZURE.md`). PostgreSQL / Supabase is still supported.
 
 The `main` branch keeps the original website (the 200-item knowledge test, the 12-career ranking and the experts page). The free-resources website (`/explore`, `/category/*`) is the same on both branches.
 
@@ -54,7 +54,7 @@ Restart the app after changing them.
 | `STUDY_PHASE` | `pilot` (default), `main` | `pilot` shows the pilot consent and tags records "pilot". `main` needs the final model. |
 | `WITHDRAWAL_OPEN` | `yes` (default), `no` | Set `no` when data analysis starts; respondents can then no longer delete their answers themselves. |
 | `COOKIE_SECURE` | `auto` (default), `yes`, `no` | `auto` marks the session cookie Secure when the site is served over HTTPS. |
-| `DB_PROVIDER` | `mssql` (default), `postgres` | SQL Server locally; PostgreSQL / Supabase only when hosted. |
+| `DB_PROVIDER` | `mssql` (default), `postgres` | SQL Server locally and on Azure SQL Database; PostgreSQL / Supabase as an alternative host. |
 
 ## Researcher commands
 
@@ -110,9 +110,11 @@ npm run typecheck && npm run lint && npm run build
 2. Check every learning resource and fill in `checkedOn` in `src/data/study/resources.ts`.
 3. `npm run study:purge -- --pilot`, set `STUDY_PHASE=main`, rebuild, restart, and run `npm run study:check` until nothing blocks.
 
-## Hosting (not done)
+## Hosting
 
-Hosting needs the research team's approval first. When approved: a Supabase project with `database/postgres/001_schema.sql` and `002_supabase_security.sql` (`DB_PROVIDER=postgres npm run db:setup -- --supabase`), the app on a Node.js host over HTTPS, one sentence in Appendix D naming the providers that process the data, and e-mail verification and password reset by e-mail.
+Step by step in `docs/DEPLOY_VERCEL_AZURE.md`: an Azure SQL Database (free offer, Southeast Asia), `npm run deploy:env` to write the settings, `ENV_FILE=.env.azure npm run db:setup` for the tables and the app user, then the Vercel project (region Singapore, `vercel.json`). Before real respondents use it, the research team must approve hosting and Appendix D must name the providers (PAPER_REVISION_NOTES R13). E-mail is still a placeholder, so there is no password reset by e-mail.
+
+Supabase PostgreSQL also works: `database/postgres/001_schema.sql` and `002_supabase_security.sql` (`DB_PROVIDER=postgres npm run db:setup -- --supabase`).
 
 ## Directory structure
 
