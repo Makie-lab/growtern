@@ -8,7 +8,6 @@ import { getDb } from "@/lib/db";
 import { loadState, progressOf } from "@/lib/study/service";
 import { studyPhase } from "@/lib/study/settings";
 import { ORDER_OF_COMPLETION, PILOT_NOTICE } from "@/data/study/consent";
-import { PART_TITLES } from "@/data/study/survey";
 
 export const metadata: Metadata = {
   title: "Questionnaire A — GrowTern",
@@ -17,17 +16,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const PARTS: { title: string; body: string }[] = [
-  {
-    title: `Create your account: consent and ${PART_TITLES.profile}`,
-    body: "Read the informed consent and data privacy statement (two boxes are required; the expert-review box is optional), then give your respondent status, graduation month and year, and (BSIT Fresh Graduates, optional) the pathway of your current job.",
-  },
-  { title: PART_TITLES.grades, body: "Enter your final grades in 17 BSIT courses, copied from your official grade record." },
-  { title: PART_TITLES.selfAssessment, body: "Rate yourself on 22 competencies of four pathways, from level 1 to level 5." },
-  {
-    title: "Your results",
-    body: "Your recommended career pathway and entry-level job roles, the readiness ranking of the four pathways, match scores, requirement fit scores, your largest gaps and free resources for them.",
-  },
-  { title: PART_TITLES.usability, body: "Ten SUS statements and one additional item, answered after you have viewed your results." },
+  { title: "Consent and data privacy", body: "Read the informed consent and data privacy statement. Two boxes are required; the expert-review box is optional." },
+  { title: "Part I. Demographic Profile", body: "Respondent status, graduation month and year, and (BSIT Fresh Graduates, optional) the pathway of your current job." },
+  { title: "Part II. Challenges and Strategies", body: "Check the challenges and strategies that apply to you in choosing an IT career pathway." },
+  { title: "Part III. Competency Self-Assessment", body: "Rate yourself on 22 competencies of four pathways, from level 1 to level 5." },
+  { title: "Part IV. Academic Grade Intake", body: "Enter your final grades in 17 BSIT courses, copied from your official grade record." },
+  { title: "Your results", body: "Readiness ranking of the four pathways, match scores, requirement fit scores, your largest gaps and free resources for them." },
+  { title: "Part V. System Usability Scale", body: "Ten SUS statements and one additional item, answered after you have viewed your results." },
 ];
 
 export default async function AssessmentPage() {
@@ -76,10 +71,7 @@ export default async function AssessmentPage() {
           ) : (
             <section className="glass-card p-5 sm:p-6">
               <h2 className="font-semibold mb-1">Create your account first</h2>
-              <p className="text-xs opacity-60 mb-4">
-                Creating the account includes the consent and Part I. Your answers are then saved to your own account as you go, so you can stop and continue later on
-                any device.
-              </p>
+              <p className="text-xs opacity-60 mb-4">Your answers are saved to your own account as you go, so you can stop and continue later on any device.</p>
               <div className="flex flex-col gap-2">
                 <Link href="/sign-up?redirect_url=%2Fassessment%2Ftake" className="btn-primary justify-center text-sm py-2.5">
                   Create personal account <ArrowRight size={15} />
@@ -96,7 +88,7 @@ export default async function AssessmentPage() {
               researchers can access individual responses.
             </p>
             <p className="flex gap-2">
-              <Lock size={14} className="flex-shrink-0 mt-0.5" /> One response per account. You can edit Parts I to III until you submit them.
+              <Lock size={14} className="flex-shrink-0 mt-0.5" /> One response per account. You can edit Parts I to IV until you submit them.
             </p>
           </section>
         </aside>

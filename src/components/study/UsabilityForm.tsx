@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { ITEM_11, LIKERT_LABELS, SUS_ITEMS, USABILITY_DIRECTIONS, USABILITY_SOURCE } from "@/data/study/survey";
+import { ITEM_11, LIKERT_LABELS, PART5_DIRECTIONS, PART5_SOURCE, SUS_ITEMS } from "@/data/study/survey";
 
 function Likert({ name, value, onChange }: { name: string; value: number | undefined; onChange: (v: number) => void }) {
   return (
@@ -15,7 +15,7 @@ function Likert({ name, value, onChange }: { name: string; value: number | undef
           <label
             key={v}
             className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-2 cursor-pointer text-center transition-colors ${
-              checked ? "border-[var(--accent)] bg-[var(--tint)]" : "border-[var(--hairline)] hover:bg-[var(--tint)]"
+              checked ? "border-[var(--accent)] bg-[var(--accent-wash)] shadow-[2px_2px_0_var(--accent-soft)]" : "border-[var(--hairline-strong)] bg-[var(--paper)] hover:border-[var(--accent)]"
             }`}
           >
             <input type="radio" name={name} value={v} checked={checked} onChange={() => onChange(v)} className="accent-[var(--accent)] w-4 h-4" aria-label={`${v}: ${label}`} />
@@ -28,7 +28,7 @@ function Likert({ name, value, onChange }: { name: string; value: number | undef
   );
 }
 
-/** Part IV: the 10 SUS items and item 11 (Appendix D). */
+/** Part V: the 10 SUS items and item 11 (Appendix D). */
 export default function UsabilityForm() {
   const [sus, setSus] = useState<(number | undefined)[]>(Array(10).fill(undefined));
   const [item11, setItem11] = useState<number | undefined>(undefined);
@@ -83,9 +83,9 @@ export default function UsabilityForm() {
     <form onSubmit={submit} className="glass-card p-5 sm:p-8 space-y-6">
       <div className="space-y-2 text-sm">
         <p className="opacity-70">
-          <strong>Directions:</strong> {USABILITY_DIRECTIONS}
+          <strong>Directions:</strong> {PART5_DIRECTIONS}
         </p>
-        <p className="text-xs opacity-55">{USABILITY_SOURCE}</p>
+        <p className="text-xs opacity-55">{PART5_SOURCE}</p>
       </div>
 
       <ol className="space-y-5">
@@ -117,7 +117,7 @@ export default function UsabilityForm() {
       <div className="flex items-center gap-3 pt-4 border-t border-[var(--hairline)]">
         <span className="text-xs opacity-55 flex-1">{answered} of 11 answered</span>
         <button type="submit" disabled={saving} className="btn-primary text-sm px-5 py-2 disabled:opacity-50">
-          {saving ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Submit Part IV
+          {saving ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Submit Part V
         </button>
       </div>
     </form>

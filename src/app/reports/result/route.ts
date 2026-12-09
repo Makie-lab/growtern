@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
     }
     const state = await loadState(await getDb(), account.accountId);
     if (!state?.results) {
-      return new NextResponse("No results yet. Submit Parts I to III of Questionnaire A first.", {
+      return new NextResponse("No results yet. Submit Parts I to IV of Questionnaire A first.", {
         status: 404,
         headers: { ...HEADERS, "Content-Type": "text/plain; charset=utf-8" },
       });

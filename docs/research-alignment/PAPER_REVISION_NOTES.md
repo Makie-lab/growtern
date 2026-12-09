@@ -1,6 +1,6 @@
 # Suggested revisions to the paper
 
-These are wording suggestions so that the manuscript and the appendices describe the system as built on branch `research-alignment`. R1 to R13 do not change the study's objective or method. R14 lists what the paper needs after the research team's own changes to Questionnaire A (November 2026), which do change the method. The research team decides on each one.
+These are wording suggestions so that the manuscript and the appendices describe the system as built on branch `research-alignment`. None of them changes the study's objective or method. The research team decides on each one.
 
 ## From the Phase 1 check
 
@@ -57,31 +57,55 @@ App. D already limits the removal of responses to "before data analysis". The sy
 
 ### R12. "Complete" responses for the profile cards (App. F, Section 1)
 
-Appendix F §1.1 says "complete data (Parts I to V)". After the renumbering of R14 this becomes "complete data (Parts I to IV)". The system uses only those responses.
+Resolved, no change needed: Appendix F §1.1 already says "complete data (Parts I to V)". The system uses only those responses.
 
 ### R13. Hosting (App. D, "Who has access"), only if the study is hosted
 
-Before hosting, add one sentence that names the providers that store or process the data (for example the database host and the website host), and that they act only on the researchers' instructions. The local system uses no outside provider: no fonts, scripts or e-mail services are loaded from other sites.
+Before hosting, add one sentence that names the providers that store or process the data (for example the database host and the website host), and that they act only on the researchers' instructions. With the setup in `docs/DEPLOY_VERCEL_AZURE.md`, for example: "The system is hosted by Vercel Inc. (website, Singapore region) and Microsoft Azure (database, Southeast Asia region), which process the data only on the researchers' instructions. Your answers are encrypted before they are stored." The local system uses no outside provider: no fonts, scripts or e-mail services are loaded from other sites.
 
-### R14. Questionnaire A as changed by the research team (November 2026)
+### R14. Questionnaire A follows Appendix D again (December 2026)
 
-The system now works as follows, at the research team's request:
+In November 2026 the system was changed at the research team's request: the Challenges and Strategies part was removed, Part I moved into account creation, and the grades came before the self-assessment. In December 2026 the team returned to the order of Appendix D, so the system again matches the paper and no change to Chapters 1 and 3 is needed for the order:
 
-1. The Challenges and Strategies part (the former Part II, items C1 to C10 and S1 to S10) is removed.
-2. Part I (Demographic Profile) is answered when the account is created, right after the consent and before the test.
-3. The grades come before the self-assessment: Part II is now the Academic Grade Intake and Part III stays the Competency Self-Assessment.
-4. The System Usability Scale and item 11 are now Part IV.
-5. The results recommend the best-matching pathway together with its entry-level job roles.
+1. Account (no student number; account details stored apart from the answers).
+2. Informed consent with three boxes: eligibility (required), participation (required), expert review of the anonymized profile (optional).
+3. Part I, Demographic Profile.
+4. Part II, Challenges and Strategies (C1 to C10, S1 to S10, one "Others" field each; not scored).
+5. Part III, Competency Self-Assessment (22 items).
+6. Part IV, Academic Grade Intake (17 courses) with the required confirmation that the grades were copied from the official record.
+7. Results, then Part V (SUS items 1 to 10 and item 11), which opens only after the results were viewed.
+
+The consent text is the Appendix D wording (`src/data/study/consent.ts`, version `appendix-d-2026-11`). Two additions remain that the paper does not describe yet:
+
+| Where | Change |
+| --- | --- |
+| Ch. 1 and 3, output of the IPO model and the system description | The results also show the entry-level job roles of the top-ranked pathway (with a tie, of every tied pathway, R9). The roles are the posting title keywords of Table 3.5 and are not ranked against each other, because the weights apply to pathways, not to job titles. If the team keeps this, add "a recommended career pathway with its entry-level job roles" to the output. |
+| Ch. 3, data collection | One attempt per account during the study. This is the team's suggestion and is not in the paper yet: add one sentence to the data gathering procedure. |
+
+### R16. Practitioner directory after the results (Ch. 3, system description; App. D)
+
+With STUDY_MODE=on, the Experts page, the experts on the results page and the consultation requests open only after the respondent has submitted Questionnaire A and the results exist. Before that they are hidden, so they cannot shape the scored answers. With STUDY_MODE=off they are always visible.
 
 What the paper needs:
 
 | Where | Change |
 | --- | --- |
-| Ch. 1, Statement of the Problem, Problems 1 and 2; Ch. 3, Statistical Treatment ("Problems 1 and 2 are answered with the frequency, percentage, and rank of each item in Part II") | The system no longer collects the data for Problems 1 and 2. Either remove both problems (Problems 3 and 4 become 1 and 2, with their hypotheses), or collect the challenges and strategies with a separate instrument outside the system. The conceptual framework's process item "challenges and strategies described" changes the same way. |
-| Ch. 3, Research Instrument | Remove the Part II description and Table 3.2 (Sources of the Part II Items). The grade intake becomes Part II (Table 3.3: "Courses of Part II"), and the SUS becomes Part IV. |
-| Ch. 3, data gathering procedure | "complete Parts I to III and copy their grades into Part IV" → "create their account, which includes the consent and Part I, copy their grades into Part II from their official grade record, then rate themselves in Part III". "complete Part V" → "complete Part IV". |
-| App. D | Use the order of completion and the consent wording of the system (`src/data/study/consent.ts`, version `appendix-d-2026-11-v2`): the purpose no longer mentions challenges and strategies and names the recommended roles, and "Data collected" lists Parts I to IV in the new order. Renumber the parts as above. |
-| App. F §1.1 | "Parts I to V" → "Parts I to IV" (R12). |
-| Ch. 1 and 3, output of the IPO model and the system description | Add "a recommended career pathway with its entry-level job roles". The recommended pathway is the top-ranked one (with a tie, every tied pathway, R9). Its roles are the posting title keywords of Table 3.5 and are not ranked against each other, because the weights apply to pathways, not to job titles. |
-| Ch. 3, method | Respondents now see their grades before they rate themselves, which may pull the self-ratings toward the grades. If the paper discusses self-assessment bias, mention the order. |
-| App. D, time estimate | The consent still says 30 to 40 minutes. The pilot test should measure the time again without the removed part. |
+| Ch. 3, system description | Mention the practitioner directory, grouped by the four pathways, shown after the results. |
+| Ch. 3, Questionnaire B | The practitioners in the directory must never be the field experts who rate the profile cards in Questionnaire B. Otherwise a field expert could know a respondent from a consultation, which breaks the blinding of the cards. |
+| Ch. 3, method (Part V) | The directory is visible before Part V, so it may raise the SUS ratings and item 11. Either mention this as a limitation or hide the directory until Part V is submitted. |
+| App. D, "Data collected" | A consultation request is stored with the account and the message (it is linked to the account, not to the answers). The e-mail sender is a placeholder that sends nothing; once real e-mails are sent, the practitioner receives the respondent's name, e-mail address and message. Add one sentence, or turn requests off during the study. |
+| Before the study | The eight profiles in `src/data/experts.ts` are samples (`verified: false`). Replace them with real practitioners who agreed to be listed. |
+
+### R15. Inclusion rules that the candidate list showed to be ambiguous (Ch. 3, 3.5 Phase 1 Step 1)
+
+Screening the November 2026 candidate list (`npm run postings:screen`) found four readings the paper does not settle. Suggested wording, to be fixed before the collection window closes:
+
+| Rule | Ambiguity | Suggested wording |
+|---|---|---|
+| 2 | "asks for no more than two years of experience" does not say how to read ranges and open minimums ("1–4 years", "2+ years", "0–3 years") | "… or states a minimum of no more than two years of experience" |
+| 2(c) | Section 3.5 names Junior, Associate, Trainee and Graduate; titles such as "Service Desk Analyst I", "Technical Support Engineer L1" or "Representative 1" are not covered | State whether numbered entry levels (I, 1, L1, Level I) count as entry-level titles |
+| 2(c) | Job portals add their own seniority label ("Entry level") | "The entry-level word must appear in the job title; portal seniority labels are not used" |
+| 4, 6 | Postings "for pooling" collect applicants for future openings | "Postings for pooling, which do not advertise a current opening, are excluded" |
+
+Two counts also belong in Chapter 4: the number of candidates dropped under each rule, and, for Technical Support, the share of BPO accounts after the one-third limit. The screening report prints both.
+

@@ -10,7 +10,7 @@
  */
 import { randomUUID } from "node:crypto";
 import type { SqlClient, SqlExecutor } from "@/lib/db/client";
-import { UniqueViolationError } from "@/lib/db/client";
+import { isUniqueViolation } from "@/lib/db/client";
 import * as repo from "@/lib/db/repo";
 import {
   dummyPasswordHash,
@@ -71,15 +71,10 @@ async function startSession(db: SqlExecutor, accountId: string, now: Date) {
   return { token, expiresAt };
 }
 
-/**
- * Create an account and sign it in. `alsoStore` runs in the same transaction (the study's
- * consent and Part I), so the account exists only if everything was stored.
- */
 export async function signUp(
   db: SqlClient,
   input: { fullName: unknown; email: unknown; password: unknown; confirmPassword: unknown },
   now = new Date(),
-  alsoStore?: (tx: SqlExecutor, accountId: string) => Promise<void>,
 ): Promise<SessionResult> {
   const fullName = normalizeName(input.fullName);
   const email = normalizeEmail(input.email);
@@ -91,12 +86,11 @@ export async function signUp(
     return await db.transaction(async (tx) => {
       await repo.insertAccount(tx, { accountId, email, fullName, passwordHash, now });
       await repo.recordLoginSuccess(tx, accountId, now);
-      if (alsoStore) await alsoStore(tx, accountId);
       const session = await startSession(tx, accountId, now);
       return { ...session, account: { accountId, email, fullName } };
     });
   } catch (e) {
-    if (e instanceof UniqueViolationError) throw new AuthError("An account with this e-mail already exists. Sign in instead.", 409);
+    if (isUniqueViolation(e)) throw new AuthError("An account with this e-mail already exists. Sign in instead.", 409);
     throw e;
   }
 }

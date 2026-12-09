@@ -8,6 +8,8 @@ import { UniqueViolationError, type Row, type SqlClient, type SqlExecutor, type 
  *   MSSQL_HOST (127.0.0.1)   MSSQL_PORT (1433)   MSSQL_DATABASE (growtern)
  *   MSSQL_USER (growtern_app)   MSSQL_PASSWORD
  *   MSSQL_ENCRYPT (yes)   MSSQL_TRUST_SERVER_CERTIFICATE (yes for a local server with its own certificate)
+ *   MSSQL_POOL_MAX (10; use 3 on Vercel, where every running function instance keeps its own pool)
+ * Azure SQL Database (host *.database.windows.net) always gets a verified encrypted connection.
  * In placeholder mode (PLACEHOLDER_MODE=on) the database is always growtern_placeholder,
  * whatever MSSQL_DATABASE says, so made-up data never reach the study's database.
  */
@@ -22,17 +24,27 @@ export interface MssqlSettings {
   password: string;
   encrypt: boolean;
   trustServerCertificate: boolean;
+  poolMax: number;
+}
+
+/** Azure SQL Database: no server-level logins for the app, and the certificate is always checked. */
+export function isAzureSql(host: string): boolean {
+  return /\.database\.(windows\.net|azure\.com|chinacloudapi\.cn|usgovcloudapi\.net)$/i.test(host);
 }
 
 export function mssqlSettingsFromEnv(env: NodeJS.ProcessEnv = process.env, admin = false): MssqlSettings {
+  const host = env.MSSQL_HOST || "127.0.0.1";
+  const azure = isAzureSql(host);
+  const poolMax = Number(env.MSSQL_POOL_MAX || 10);
   return {
-    host: env.MSSQL_HOST || "127.0.0.1",
+    host,
     port: Number(env.MSSQL_PORT || 1433),
     database: placeholderMode(env) ? PLACEHOLDER_DATABASE : env.MSSQL_DATABASE || "growtern",
     user: admin ? env.MSSQL_ADMIN_USER || "sa" : env.MSSQL_USER || "growtern_app",
     password: (admin ? env.MSSQL_ADMIN_PASSWORD : env.MSSQL_PASSWORD) || "",
-    encrypt: flag(env.MSSQL_ENCRYPT, true),
-    trustServerCertificate: flag(env.MSSQL_TRUST_SERVER_CERTIFICATE, true),
+    encrypt: azure || flag(env.MSSQL_ENCRYPT, true),
+    trustServerCertificate: azure ? false : flag(env.MSSQL_TRUST_SERVER_CERTIFICATE, true),
+    poolMax: Number.isInteger(poolMax) && poolMax > 0 ? poolMax : 10,
   };
 }
 
@@ -85,8 +97,9 @@ export async function createMssqlClient(settings: MssqlSettings = mssqlSettingsF
     user: settings.user,
     password: settings.password,
     options: { encrypt: settings.encrypt, trustServerCertificate: settings.trustServerCertificate, useUTC: true },
-    pool: { max: 10, min: 0, idleTimeoutMillis: 30_000 },
-    connectionTimeout: 15_000,
+    pool: { max: settings.poolMax, min: 0, idleTimeoutMillis: 30_000 },
+    // A paused Azure SQL serverless database takes up to a minute to resume on the first connection.
+    connectionTimeout: 30_000,
     requestTimeout: 30_000,
   });
   await pool.connect();

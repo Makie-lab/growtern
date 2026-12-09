@@ -78,7 +78,7 @@ function applyTheme(mode: ThemeMode) {
   }
 }
 
-/** `studyMode` (STUDY_MODE=on) hides the Experts link during the study. */
+/** `studyMode` hides the Experts link (STUDY_MODE=on, before Questionnaire A is submitted). */
 export default function Navbar({ studyMode = true }: { studyMode?: boolean }) {
   const items = studyMode ? navItems.filter((n) => n.id !== "experts") : navItems;
   const [activeId, setActiveId] = useState<string>("home");

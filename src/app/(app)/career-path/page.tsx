@@ -82,7 +82,7 @@ export default async function CareerPathPage({ searchParams }: { searchParams: P
           <Target size={32} className="mx-auto mb-3 opacity-50" />
           <h2 className="text-lg font-semibold mb-1">No readiness ranking yet</h2>
           <p className="text-sm opacity-60 mb-5">
-            {account ? "Complete Parts I to III of Questionnaire A to see your ranking." : "Create a personal account and answer Questionnaire A to see your ranking."}
+            {account ? "Complete Parts I to IV of Questionnaire A to see your ranking." : "Create a personal account and answer Questionnaire A to see your ranking."}
           </p>
           <Link href={account ? "/assessment/take" : "/sign-up?redirect_url=%2Fassessment%2Ftake"} className="btn-primary text-sm">
             {account ? "Go to Questionnaire A" : "Create personal account"} <ArrowRight size={16} />

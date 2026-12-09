@@ -1,35 +1,28 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
-import { PART_SHORT, PART_TITLES } from "@/data/study/survey";
 import type { progressOf } from "@/lib/study/service";
 
 type Progress = ReturnType<typeof progressOf>;
 
-/** Progress through the consent and Parts I to III, the results and Part IV (one response per account). */
+/** Progress through consent, Parts I to IV, the results and Part V (one response per account). */
 export default function StudyProgress({ progress, compact = false }: { progress: Progress; compact?: boolean }) {
   const steps: { label: string; done: boolean; detail?: string }[] = [
-    { label: `Consent and ${PART_SHORT.profile} (with your account)`, done: progress.consent && progress.profile },
-    {
-      label: PART_TITLES.grades,
-      done: progress.submitted || (progress.grades === 17 && progress.gradesConfirmed),
-      detail: progress.submitted ? undefined : `${progress.grades} of 17 answered`,
-    },
-    {
-      label: PART_TITLES.selfAssessment,
-      done: progress.submitted || progress.selfRatings === 22,
-      detail: progress.submitted ? undefined : `${progress.selfRatings} of 22 rated`,
-    },
-    { label: "Results and recommended roles", done: progress.submitted },
+    { label: "Consent", done: progress.consent },
+    { label: "Part I. Demographic Profile", done: progress.part1 },
+    { label: "Part II. Challenges and Strategies", done: progress.part2 },
+    { label: "Part III. Competency Self-Assessment", done: progress.part3 === 22, detail: `${progress.part3} of 22 rated` },
+    { label: "Part IV. Academic Grade Intake", done: progress.submitted, detail: progress.submitted ? undefined : `${progress.part4} of 17 answered` },
+    { label: "Results generated", done: progress.submitted },
     { label: "Results viewed", done: progress.resultsViewed },
-    { label: `${PART_SHORT.usability}. System Usability Scale`, done: progress.completed },
+    { label: "Part V. System Usability Scale", done: progress.completed },
   ];
   const doneCount = steps.filter((s) => s.done).length;
 
   let cta: { href: string; label: string } | null;
   if (!progress.started) cta = { href: "/assessment/take", label: "Start Questionnaire A" };
-  else if (!progress.submitted) cta = { href: "/assessment/take", label: progress.grades || progress.selfRatings ? "Continue where you left off" : "Start the test" };
+  else if (!progress.submitted) cta = { href: "/assessment/take", label: "Continue where you left off" };
   else if (!progress.resultsViewed) cta = { href: "/assessment/result", label: "View your results" };
-  else if (!progress.completed) cta = { href: "/assessment/usability", label: `Answer ${PART_SHORT.usability}` };
+  else if (!progress.completed) cta = { href: "/assessment/usability", label: "Answer Part V" };
   else cta = { href: "/assessment/result", label: "View your results" };
 
   return (
@@ -41,7 +34,7 @@ export default function StudyProgress({ progress, compact = false }: { progress:
         </span>
       </div>
       <div className="ms-progress ms-progress--thin mb-4" aria-hidden>
-        <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
+        <div className="h-full" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
       </div>
       {!compact && (
         <ol className="space-y-2 mb-5">
@@ -55,7 +48,7 @@ export default function StudyProgress({ progress, compact = false }: { progress:
         </ol>
       )}
       {progress.submitted && !progress.completed && progress.resultsViewed && (
-        <p className="text-xs opacity-60 mb-3">Parts I to III are submitted and can no longer be changed.</p>
+        <p className="text-xs opacity-60 mb-3">Parts I to IV are submitted and can no longer be changed.</p>
       )}
       {cta && (
         <Link href={cta.href} className="btn-primary text-sm px-5 py-2">

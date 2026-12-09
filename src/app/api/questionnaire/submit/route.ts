@@ -5,7 +5,7 @@ import { assertSameOrigin, errorResponse, HttpError, jsonOk } from "@/lib/http";
 import { studyContext } from "@/lib/study/context";
 import { submit } from "@/lib/study/service";
 
-/** Submit Parts I to III. The server scores them with the stored model and keeps the results. */
+/** Submit Parts I to IV. The server scores them with the stored model and keeps the results. */
 export async function POST(request: NextRequest) {
   try {
     assertSameOrigin(request);

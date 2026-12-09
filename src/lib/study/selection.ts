@@ -3,7 +3,7 @@
  * Chapter 3, Sections 3.2 b, 3.3 and 3.5 Phase 3 Step 1). Used by `npm run study:cards`.
  *
  * §1.1  The caller passes only eligible profiles: main-phase BSIT Respondents who ticked the
- *       optional expert-review consent and completed Parts I to IV.
+ *       optional expert-review consent and completed Parts I to V.
  * §1.2  About 15 BSIT Graduating Students and 15 BSIT Fresh Graduates where available, and no
  *       fewer than 10 from either group. If a group has fewer than 15 eligible profiles (but
  *       at least 10), all of them are used and the other group fills the remaining places.

@@ -11,7 +11,8 @@ import { getDb } from "@/lib/db";
 import { listExpertRequests } from "@/lib/db/repo";
 import { fmtRank, fmtRF, fmtS } from "@/lib/study/format";
 import { loadState, progressOf } from "@/lib/study/service";
-import { studyMode, withdrawalOpen } from "@/lib/study/settings";
+import { withdrawalOpen } from "@/lib/study/settings";
+import { expertsUnlockedFor } from "@/lib/study/experts-access";
 import { pathwayById } from "@/data/study/pathways";
 import { expertById } from "@/data/experts";
 
@@ -23,7 +24,7 @@ export default async function DashboardPage() {
   const db = await getDb();
   const state = await loadState(db, account.accountId);
   const result = state?.results?.result ?? null;
-  const hideExperts = studyMode();
+  const hideExperts = !(await expertsUnlockedFor(db, account.accountId));
   const requests = hideExperts ? [] : await listExpertRequests(db, account.accountId);
 
   return (

@@ -4,7 +4,7 @@
  * Questionnaire C (Appendix F, Section 1): selects the 30 validation profiles and writes their
  * cards. The selection rules are in src/lib/study/selection.ts:
  *   - eligible: main-phase respondents who ticked the expert-review consent and completed
- *     Parts I to IV (§1.1);
+ *     Parts I to V (§1.1);
  *   - 15 BSIT Graduating Students and 15 BSIT Fresh Graduates; a group with only 10 to 14
  *     eligible profiles gives all of them, and the other group fills the 30 places (§1.2);
  *   - while a group has fewer than 10 eligible profiles, or both groups together fewer than 30,
@@ -55,14 +55,14 @@ async function main() {
   const rows = await repo.listResponses(db);
   await db.close();
 
-  // §1.1: pilot testers are not BSIT Respondents; only complete responses (Parts I to IV) count.
+  // §1.1: pilot testers are not BSIT Respondents; only complete responses (Parts I to V) count.
   const consenting = rows.filter((r) => r.phase === "main" && r.expertReviewConsent);
   const notComplete = consenting.filter((r) => r.status !== "completed").length;
   const eligible = consenting
     .filter((r) => r.status === "completed")
     .map((r) => {
       const { answers, results } = decryptResponse(r);
-      const group = answers.profile?.status;
+      const group = answers.part1?.status;
       if (group !== "graduating" && group !== "fresh_graduate") throw new Error(`Response ${r.respondentId} is complete but has no respondent status.`);
       return { id: r.respondentId, group, answers, results };
     });
@@ -71,14 +71,14 @@ async function main() {
     graduating: eligible.filter((e) => e.group === "graduating").length,
     fresh_graduate: eligible.filter((e) => e.group === "fresh_graduate").length,
   };
-  console.log("Eligible profiles (main phase, expert-review consent, Parts I to IV complete):");
+  console.log("Eligible profiles (main phase, expert-review consent, Parts I to V complete):");
   for (const g of sel.PROFILE_GROUPS) console.log(`  ${sel.GROUP_NAMES[g]}: ${counts[g]}`);
 
   const plan = sel.selectionPlan(counts);
   if (!plan.ready) {
     console.log("\nThe selection must wait (Appendix F, Section 1.3). Recruitment continues:");
     for (const reason of plan.reasons) console.log(`  - ${reason}`);
-    if (notComplete) console.log(`  ${notComplete} other respondent(s) ticked the expert-review box but have not completed Part IV yet.`);
+    if (notComplete) console.log(`  ${notComplete} other respondent(s) ticked the expert-review box but have not completed Part V yet.`);
     console.log("Nothing was written. A gap is never filled with invented profiles.");
     process.exit(1);
   }
@@ -95,7 +95,7 @@ async function main() {
     path.join(out, "cards.csv"),
     toCsv(
       ["code", "respondent_status", ...COURSE_NUMBERS.map((n) => `course_${n}`), ...COMPETENCY_CODES],
-      cards.map((c) => [c.code, status(c.group), ...COURSE_NUMBERS.map((n) => c.answers.grades?.entries[n] ?? ""), ...COMPETENCY_CODES.map((k) => c.answers.selfRatings?.[k] ?? "")]),
+      cards.map((c) => [c.code, status(c.group), ...COURSE_NUMBERS.map((n) => c.answers.part4?.entries[n] ?? ""), ...COMPETENCY_CODES.map((k) => c.answers.part3?.[k] ?? "")]),
     ),
     "utf8",
   );
@@ -127,7 +127,7 @@ async function main() {
     `Date and time: ${new Date().toISOString()}`,
     `Seed: ${seed}`,
     "",
-    "Eligible pool (§1.1): main-phase respondents who ticked the expert-review consent and completed Parts I to IV.",
+    "Eligible pool (§1.1): main-phase respondents who ticked the expert-review consent and completed Parts I to V.",
     `  BSIT Graduating Students: ${counts.graduating}`,
     `  BSIT Fresh Graduates: ${counts.fresh_graduate}`,
     "",

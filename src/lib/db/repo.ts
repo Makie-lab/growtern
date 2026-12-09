@@ -163,12 +163,10 @@ export interface ResponseRow {
   eligibilityConfirmed: boolean;
   participationConsent: boolean;
   expertReviewConsent: boolean;
-  /** Part I (profile): column part1_saved_at. */
-  profileSavedAt: Date | null;
-  /** Part II (grades): column part4_saved_at. */
-  gradesSavedAt: Date | null;
-  /** Part III (self-ratings): column part3_saved_at. */
-  selfRatingsSavedAt: Date | null;
+  part1SavedAt: Date | null;
+  part2SavedAt: Date | null;
+  part3SavedAt: Date | null;
+  part4SavedAt: Date | null;
   submittedAt: Date | null;
   resultsViewedAt: Date | null;
   usabilitySavedAt: Date | null;
@@ -180,11 +178,8 @@ export interface ResponseRow {
   updatedAt: Date;
 }
 
-// The part columns keep the numbering of the first Appendix D draft, so existing databases need no change:
-// part1_saved_at = Part I (profile), part4_saved_at = Part II (grades), part3_saved_at = Part III (self-ratings).
-// part2_saved_at belonged to the removed Challenges and Strategies part and is no longer written.
 const RESPONSE_COLUMNS = `respondent_id, phase, status, consent_version, consented_at, eligibility_confirmed,
-  participation_consent, expert_review_consent, part1_saved_at, part3_saved_at, part4_saved_at,
+  participation_consent, expert_review_consent, part1_saved_at, part2_saved_at, part3_saved_at, part4_saved_at,
   submitted_at, results_viewed_at, usability_saved_at, model_version, model_checksum, answers_enc, results_enc,
   created_at, updated_at`;
 
@@ -198,9 +193,10 @@ function toResponse(r: Row): ResponseRow {
     eligibilityConfirmed: bool(r.eligibility_confirmed),
     participationConsent: bool(r.participation_consent),
     expertReviewConsent: bool(r.expert_review_consent),
-    profileSavedAt: date(r.part1_saved_at),
-    gradesSavedAt: date(r.part4_saved_at),
-    selfRatingsSavedAt: date(r.part3_saved_at),
+    part1SavedAt: date(r.part1_saved_at),
+    part2SavedAt: date(r.part2_saved_at),
+    part3SavedAt: date(r.part3_saved_at),
+    part4SavedAt: date(r.part4_saved_at),
     submittedAt: date(r.submitted_at),
     resultsViewedAt: date(r.results_viewed_at),
     usabilitySavedAt: date(r.usability_saved_at),
@@ -238,11 +234,10 @@ export async function insertResponse(
     now: Date;
   },
 ) {
-  // The response starts with the consent and Part I (profile), given together.
   await db.execute(
     `INSERT INTO growtern.responses (respondent_id, phase, status, consent_version, consented_at, eligibility_confirmed,
-       participation_consent, expert_review_consent, part1_saved_at, answers_enc, created_at, updated_at)
-     VALUES (@respondentId, @phase, @status, @consentVersion, @now, @yes, @yes, @expertReviewConsent, @now, @answersEnc, @now, @now)`,
+       participation_consent, expert_review_consent, answers_enc, created_at, updated_at)
+     VALUES (@respondentId, @phase, @status, @consentVersion, @now, @yes, @yes, @expertReviewConsent, @answersEnc, @now, @now)`,
     {
       respondentId: r.respondentId,
       phase: r.phase,
@@ -289,7 +284,7 @@ export async function saveAnswers(db: SqlExecutor, respondentId: string, answers
   );
 }
 
-const PART_COLUMNS = { profile: "part1_saved_at", grades: "part4_saved_at", selfRatings: "part3_saved_at" } as const;
+const PART_COLUMNS = { part1: "part1_saved_at", part2: "part2_saved_at", part3: "part3_saved_at", part4: "part4_saved_at" } as const;
 export type DraftPart = keyof typeof PART_COLUMNS;
 
 /** Save a draft step; only while the response is still in progress. Returns the rows changed (0 or 1). */
@@ -309,7 +304,7 @@ export async function submitResponse(
 ) {
   return db.execute(
     `UPDATE growtern.responses SET status = @submitted, answers_enc = @answersEnc, results_enc = @resultsEnc,
-       model_version = @modelVersion, model_checksum = @modelChecksum, submitted_at = @now, updated_at = @now
+       model_version = @modelVersion, model_checksum = @modelChecksum, part4_saved_at = @now, submitted_at = @now, updated_at = @now
       WHERE respondent_id = @respondentId AND status = @inProgress`,
     { respondentId, ...s, submitted: "submitted", inProgress: "in_progress" },
   );

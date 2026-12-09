@@ -15,7 +15,7 @@ const footerLinks = [
 
 /**
  * Colophon-style footer: centred mono lines over a dithered band.
- * `studyMode` (STUDY_MODE=on) hides the Experts link during the study.
+ * `studyMode` hides the Experts link (STUDY_MODE=on, before Questionnaire A is submitted).
  */
 export default function Footer({ studyMode = true }: { studyMode?: boolean }) {
   const links = studyMode ? footerLinks.filter((l) => l.href !== "/experts") : footerLinks;

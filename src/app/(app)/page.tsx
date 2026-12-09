@@ -6,7 +6,7 @@ import { getAccount } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
 import { fmtRank, fmtRF, fmtS } from "@/lib/study/format";
 import { loadState, progressOf } from "@/lib/study/service";
-import { studyMode } from "@/lib/study/settings";
+import { expertsUnlockedFor } from "@/lib/study/experts-access";
 import { pathwayById, pathways } from "@/data/study/pathways";
 import { ROLES } from "@/data/study/roles";
 import { expertPathways, experts } from "@/data/experts";
@@ -18,7 +18,7 @@ const FEATURES = [
     href: "/assessment",
     Icon: ClipboardCheck,
     title: "Questionnaire A",
-    body: "Enter your grades in 17 BSIT courses and rate yourself on 22 competencies. About 30 to 40 minutes.",
+    body: "Rate yourself on 22 competencies and enter your grades in 17 BSIT courses. About 30 to 40 minutes.",
   },
   {
     href: "/career-path#ahp",
@@ -29,8 +29,8 @@ const FEATURES = [
   {
     href: "/career-path",
     Icon: Target,
-    title: "Recommended pathway and roles",
-    body: "The four pathways ranked by your match score, and entry-level job roles in your best-matching pathway.",
+    title: "Readiness ranking",
+    body: "The four pathways ranked by your match score, with your requirement fit for each.",
   },
   {
     href: "/assessment",
@@ -59,7 +59,7 @@ export default async function HomePage() {
   const progress = progressOf(state);
   const result = state?.results?.result ?? null;
   const firstName = account?.name.split(" ")[0];
-  const showExperts = !studyMode();
+  const showExperts = await expertsUnlockedFor(await getDb(), account?.accountId);
   const features = showExperts ? [...FEATURES, EXPERTS_FEATURE] : FEATURES;
 
   const primaryCta = !account
@@ -140,7 +140,7 @@ export default async function HomePage() {
               <>
                 <p className="ms-meta mb-3">How it works</p>
                 <ol className="space-y-2.5">
-                  {["Create your account: consent and Part I", "Enter your grades (Part II), then rate yourself (Part III)", "See your recommended pathway, roles and gaps", "Answer Part IV (usability)"].map((step, i) => (
+                  {["Create your account, then give your consent", "Answer Parts I to IV: profile, challenges, self-ratings, grades", "See your readiness ranking, gaps, resources and experts", "Answer Part V (usability)"].map((step, i) => (
                     <li key={step} className="ms-leader text-[15px]">
                       <span className="font-mono text-[12px] accent-text">{i + 1}.</span>
                       <span>{step}</span>
@@ -241,7 +241,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Experts preview (outside the study; hidden while STUDY_MODE=on) */}
+      {/* Experts preview (while STUDY_MODE=on, only after Questionnaire A is submitted) */}
       {showExperts && (
         <section aria-labelledby="experts-heading">
           <SectionHead

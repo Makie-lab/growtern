@@ -9,7 +9,7 @@ How the research team runs the study with GrowTern, from the pilot test to the d
 | Name, e-mail, password hash, sign-in times | table `accounts` | the researchers (database access) |
 | Session token hashes | table `sessions` | nobody can use them to sign in |
 | Consent flags, phase, status, timestamps, model version | table `responses`, in clear | the researchers |
-| Answers to Parts I to IV and the computed results | table `responses`, encrypted (AES-256-GCM) | only with `DATA_ENCRYPTION_KEY` from `.env` |
+| Answers to Parts I to V and the computed results | table `responses`, encrypted (AES-256-GCM) | only with `DATA_ENCRYPTION_KEY` from `.env` |
 | Link from account to UUID | table `respondent_links` | the researchers |
 
 A respondent sees only their own data in the website. The researchers read individual responses only through the commands below.
@@ -29,7 +29,7 @@ Keep `DATA_ENCRYPTION_KEY` in one safe place (for example a password manager), a
 ## 2. Pilot test (Chapter 3, 3.4)
 
 - Each tester creates an account and answers Questionnaire A. Records are tagged `pilot`.
-- Completion time: `npm run study:export -- --pilot-only` writes `minutes_consent_to_submit` and `minutes_consent_to_usability` for each tester. Both start when the sign-up form (consent, Part I and account) is sent, so the time spent on that form is not included.
+- Completion time: `npm run study:export -- --pilot-only` writes `minutes_consent_to_submit` and `minutes_consent_to_part_v` for each tester.
 - Collect comments on the wording outside the system.
 - If the wording of Appendix D changes after the pilot, change the text in `src/data/study/` and, for the consent, raise `CONSENT_VERSION` in `consent.ts`, so every consent record shows which text was agreed to.
 
@@ -43,6 +43,23 @@ npm run study:purge -- --pilot --with-accounts
 `--with-accounts` also deletes the testers' accounts. The command asks you to type `DELETE PILOT`.
 
 ## 4. The posting-based model (Sections 3.5 Phase 1, 3.6.1 to 3.6.5, 3.6.7)
+
+### Before coding: screen the candidate postings
+
+1. Save each tab of the candidate spreadsheet (Software Development, Technical Support, Systems Analysis, Data and "To check by hand") as CSV in `private/candidates/`. Keep the column names: `candidate_id`, `job_title`, `employer (internal only)`, `location`, `posted_date`, `experience text / evidence`, `notes`, `saved text file`, `verified`, and `pathway` on the "To check by hand" tab.
+2. Screen them:
+
+   ```bash
+   npm run postings:screen -- --candidates private/candidates --worksheets
+   ```
+
+   Each row gets `keep`, `check` (the reason says what to read on the page), `repeat` (rule 4) or `drop` (rules 2 and 3) in `private/screening/screening.csv`, and the command prints the count per pathway against the minimum of 30 and the BPO share of Technical Support. The tool only reads the candidate list. It never codes a posting; confirm every `keep` and `check` row on its saved page (rule 6).
+3. The run prints the readings it used. They are the research team's decisions; record them and use the same ones for all four pathways:
+   - **Rule 2:** a posting counts when the minimum experience it asks for is at most 2 years (`--max-minimum-years 2`). Ranges such as "1–4 years" and "2+ years" then count.
+   - **Numbered levels:** "I", "1", "L1" or "Level I" in a title count as an entry-level word only with `--numbered-levels`.
+   - **Pooling:** postings "for pooling" are dropped unless `--keep-pooling` is given.
+   - **LinkedIn's seniority label** ("Entry level") is not part of the title and is not used.
+4. `--worksheets` writes `private/screening/to-code/SD.csv` … `DA.csv` with the `keep` and `check` rows and empty codes. Delete the rows that fail on the page, fill in the 2/1/0 codes and the stated levels, and copy the files to `private/postings/`. `model:build` refuses empty codes, so an unfinished sheet cannot become the model.
 
 1. Copy the templates from `docs/templates/` to a folder that is **not** in Git, for example `private/` (already ignored). The repository is public: never commit postings with employer names.
 2. `postings/SD.csv`, `TS.csv`, `SA.csv`, `DA.csv`: one row per qualifying posting, the code of each competency (2 required, 1 preferred, 0 not listed) and, when the posting states a level, the level in the `<code>_level` column.
@@ -80,7 +97,7 @@ Written to `exports/<date-time>/` (ignored by Git):
 
 | File | Content |
 | --- | --- |
-| `responses.csv` | One row per submitted main-phase response, keyed by UUID: consent and timestamps, Part I (profile), Part II (grades), Part III (self-ratings, with the straight-lining flag), S<sub>p</sub>, RF<sub>p</sub> and rank of each pathway, the recommended pathway, and Part IV (SUS items, SUS score, item 11). No name or e-mail. `minutes_consent_to_submit` starts at the sign-up, where the consent is given. |
+| `responses.csv` | One row per submitted main-phase response, keyed by UUID: consent and timestamps, Parts I to V, S<sub>p</sub>, RF<sub>p</sub> and rank of each pathway, the recommendation, the SUS score and the straight-lining flag. No name or e-mail. |
 | `baselines.csv` | The same respondents scored with direct-rating weights, equal weights, self-ratings only, grades first, and grade weights 0.3 and 0.7. |
 | `key.csv` | UUID → name and e-mail. Personal data: keep it apart from the other files. |
 
@@ -94,7 +111,7 @@ npm run study:cards -- --seed 20261205
 
 Choose the seed yourselves before you run the command. The command follows Appendix F, Section 1:
 
-- **Eligible (§1.1):** main-phase respondents who ticked the expert-review box and completed Parts I to IV.
+- **Eligible (§1.1):** main-phase respondents who ticked the expert-review box and completed Parts I to V.
 - **Group sizes (§1.2):** 15 BSIT Graduating Students and 15 BSIT Fresh Graduates. If a group has only 10 to 14 eligible profiles, all of them are used, and the other group fills the 30 places.
 - **Waiting (§1.3):** while a group has fewer than 10 eligible profiles, or both groups together fewer than 30, the command writes nothing and says how many more are needed. Recruitment continues; a gap is never filled with invented profiles.
 - **Draw (§1.4, §1.5):** within each group the profiles are drawn at random from the seed, using only the UUID and the group, never the system's scores. The codes P01 to P30 are then assigned in random order.

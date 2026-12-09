@@ -4,7 +4,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { AuthError } from "@/lib/auth/core";
-import { UniqueViolationError } from "@/lib/db/client";
+import { isUniqueViolation } from "@/lib/db/client";
 import { StudyError } from "@/lib/study/service";
 import { ValidationError } from "@/lib/study/validate";
 
@@ -101,8 +101,8 @@ export function errorResponse(e: unknown) {
   if (e instanceof HttpError || e instanceof AuthError || e instanceof StudyError) {
     return jsonOk({ error: e.message }, e.status);
   }
-  if (e instanceof ValidationError) return jsonOk(e.part ? { error: e.message, part: e.part } : { error: e.message }, 400);
-  if (e instanceof UniqueViolationError) return jsonOk({ error: "That already exists." }, 409);
+  if (e instanceof ValidationError) return jsonOk({ error: e.message }, 400);
+  if (isUniqueViolation(e)) return jsonOk({ error: "That already exists." }, 409);
   console.error("[api] unexpected error:", e instanceof Error ? `${e.name}: ${e.message}` : e);
   return jsonOk({ error: "Something went wrong. Please try again." }, 500);
 }
