@@ -8,8 +8,11 @@
  * in the Azure portal, so its tier and cost are chosen there); the app gets a contained database
  * user with a password instead of a server login.
  *
- * PostgreSQL / Supabase: runs database/postgres/001_schema.sql with DATABASE_URL, and
- * 002_supabase_security.sql when `supabase` is true.
+ * PostgreSQL (Neon, Supabase): runs database/postgres/001_schema.sql, and
+ * 002_supabase_security.sql when `supabase` is true. With DATABASE_ADMIN_URL (the owner role,
+ * for example Neon's neondb_owner) the tables are created as the owner, and the role in
+ * DATABASE_URL is created or updated with only SELECT, INSERT, UPDATE and DELETE on schema
+ * `growtern`. Without DATABASE_ADMIN_URL everything runs as the DATABASE_URL role.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -145,12 +148,55 @@ export async function applyPostgresSchema(db: SqlExecutor, supabase = false) {
   }
 }
 
+/** User name and password of a postgres:// connection string. */
+export function pgCredentials(connectionString: string): { user: string; password: string; host: string; database: string } {
+  const url = new URL(connectionString);
+  return {
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    host: url.hostname,
+    database: decodeURIComponent(url.pathname.replace(/^\//, "")),
+  };
+}
+
+/** Create or update the app's login role with read/write rights on the study tables only. */
+export async function grantPostgresAppRole(admin: SqlExecutor, role: string, password: string) {
+  if (!SAFE_NAME.test(role)) throw new Error("The user name in DATABASE_URL may use only letters, digits and _");
+  if (password.length < 16) throw new Error("The password in DATABASE_URL must have at least 16 characters.");
+  const exists = await admin.query("select 1 as found from pg_roles where rolname = @role", { role });
+  const verb = exists.length ? "alter" : "create";
+  const [{ stmt }] = await admin.query<{ stmt: string }>(
+    `select format('${verb} role %I with login password %L nosuperuser nocreatedb nocreaterole', cast(@role as text), cast(@password as text)) as stmt`,
+    { role, password },
+  );
+  await admin.execute(stmt);
+  for (const grant of [
+    "grant usage on schema growtern to %I",
+    "grant select, insert, update, delete on all tables in schema growtern to %I",
+    "alter default privileges in schema growtern grant select, insert, update, delete on tables to %I",
+  ]) {
+    const [{ stmt: g }] = await admin.query<{ stmt: string }>(`select format('${grant}', cast(@role as text)) as stmt`, { role });
+    await admin.execute(g);
+  }
+}
+
 export async function setupPostgres(env: NodeJS.ProcessEnv = process.env, supabase = false, log: (m: string) => void = console.log) {
   const { createPostgresClient } = await import("./postgres");
-  const client = await createPostgresClient(env.DATABASE_URL);
+  const adminUrl = env.DATABASE_ADMIN_URL;
+  const client = await createPostgresClient(adminUrl || env.DATABASE_URL);
   try {
     await applyPostgresSchema(client, supabase);
     log(`Tables are ready (database/postgres/001_schema.sql${supabase ? " and 002_supabase_security.sql" : ""}).`);
+    if (adminUrl) {
+      const app = pgCredentials(env.DATABASE_URL ?? "");
+      const owner = pgCredentials(adminUrl);
+      if (app.user === owner.user) throw new Error("DATABASE_URL must use another role than DATABASE_ADMIN_URL: the website must not use the owner.");
+      if (app.host !== owner.host || app.database !== owner.database) {
+        log(`Note: DATABASE_URL points to ${app.host}/${app.database}, the owner to ${owner.host}/${owner.database}.`);
+      }
+      await grantPostgresAppRole(client, app.user, app.password);
+      log(`App role ${app.user} may read and write the study tables, and cannot change them.`);
+    }
   } finally {
     await client.close();
   }

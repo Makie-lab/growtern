@@ -1,4 +1,4 @@
-/** Settings for the hosted system: Azure SQL Database connections and ENV_FILE. */
+/** Settings for the hosted system: Azure SQL Database and Neon connections, ENV_FILE. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -43,4 +43,28 @@ test("ENV_FILE loads only the named file", () => {
     for (const k of Object.keys(process.env)) if (!(k in saved)) delete process.env[k];
     Object.assign(process.env, saved);
   }
+});
+
+test("Neon connections check the certificate; sslmode in the URL does not decide", async () => {
+  const { pgSslMode, withoutSslMode, isNeonHost } = await import("@/lib/db/postgres");
+  const neon = "postgresql://growtern_app:x@ep-a-b-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require";
+  assert.equal(isNeonHost("ep-a-b-pooler.ap-southeast-1.aws.neon.tech"), true);
+  assert.equal(isNeonHost("neon.tech.evil.example"), false);
+  assert.equal(pgSslMode(neon, env({})), "verify");
+  assert.equal(pgSslMode("postgres://u:p@db.example.com/x", env({})), "require");
+  assert.equal(pgSslMode("postgres://u:p@127.0.0.1:5432/x", env({})), "disable");
+  assert.equal(pgSslMode(neon, env({ PGSSL: "disable" })), "disable");
+  assert.equal(pgSslMode("postgres://u:p@db.example.com/x", env({ PGSSL: "verify-full" })), "verify");
+  assert.doesNotMatch(withoutSslMode(neon), /sslmode/);
+  assert.match(withoutSslMode(neon), /^postgresql:\/\/growtern_app:x@ep-a-b-pooler/);
+});
+
+test("deploy:env accepts only a Neon owner connection string", async () => {
+  const { parseNeonUrl } = await import("../scripts/lib/neon");
+  const ok = parseNeonUrl("psql 'postgresql://neondb_owner:npg_x@ep-a-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require'");
+  assert.equal(ok.hostname, "ep-a-pooler.ap-southeast-1.aws.neon.tech");
+  assert.throws(() => parseNeonUrl("postgresql://u:p@db.example.com/x"), /not a Neon host/);
+  assert.throws(() => parseNeonUrl("postgresql://neondb_owner@ep-a.neon.tech/neondb"), /no user name or password/);
+  assert.throws(() => parseNeonUrl("postgresql://growtern_app:p@ep-a.neon.tech/neondb"), /owner/);
+  assert.throws(() => parseNeonUrl("hello"), /not a connection string/);
 });

@@ -1,10 +1,13 @@
 import { toPositional, UniqueViolationError, type Row, type SqlClient, type SqlExecutor, type SqlParams } from "./client";
 
 /**
- * PostgreSQL adapter (Supabase when hosted).
+ * PostgreSQL adapter (Neon or Supabase when hosted).
  *
- *   DATABASE_URL   the Supabase connection string (server side only, never sent to browsers)
- *   PGSSL          "require" (default for a non-local host) or "disable"
+ *   DATABASE_URL   the connection string of the app's role (server side only, never sent to browsers)
+ *   PGSSL          "verify" (TLS with a checked certificate; default for Neon), "require" (TLS
+ *                  without the certificate check; default for other remote hosts), or "disable"
+ *   PG_POOL_MAX    most connections per server process (5; 3 on Vercel)
+ * An `sslmode` in the connection string is ignored: PGSSL decides, so the setting is in one place.
  *
  * `fromQueryable` also wraps any object with the same query shape (used by the tests,
  * which run the schema on an embedded PostgreSQL).
@@ -67,12 +70,54 @@ export function fromQueryable(q: Queryable, close: () => Promise<void> = async (
   };
 }
 
+/** Neon's hosts: <endpoint>[-pooler].<region>.<cloud>.neon.tech */
+export function isNeonHost(host: string): boolean {
+  return /(^|\.)neon\.tech$/i.test(host);
+}
+
+export type PgSslMode = "disable" | "require" | "verify";
+
+/** The TLS mode for a connection string (see the header). */
+export function pgSslMode(connectionString: string, env: NodeJS.ProcessEnv = process.env): PgSslMode {
+  const setting = (env.PGSSL ?? "").toLowerCase();
+  if (setting === "disable") return "disable";
+  if (setting === "verify" || setting === "verify-full") return "verify";
+  if (setting === "require") return "require";
+  let host = "";
+  try {
+    host = new URL(connectionString).hostname;
+  } catch {
+    /* not a URL: treat as remote */
+  }
+  if (host === "localhost" || host === "127.0.0.1" || host === "::1") return "disable";
+  return isNeonHost(host) ? "verify" : "require";
+}
+
+/** The connection string without sslmode, so that the `ssl` option below is the one that applies. */
+export function withoutSslMode(connectionString: string): string {
+  try {
+    const url = new URL(connectionString);
+    url.searchParams.delete("sslmode");
+    return url.toString();
+  } catch {
+    return connectionString;
+  }
+}
+
 export async function createPostgresClient(connectionString = process.env.DATABASE_URL ?? ""): Promise<SqlClient> {
   if (!connectionString) throw new Error("DATABASE_URL is not set");
   const { Pool } = await import("pg");
-  const local = /@(localhost|127\.0\.0\.1)[:/]/.test(connectionString);
-  const ssl = (process.env.PGSSL ?? (local ? "disable" : "require")) === "disable" ? false : { rejectUnauthorized: false };
-  const pool = new Pool({ connectionString, ssl, max: 5 });
+  const mode = pgSslMode(connectionString);
+  const ssl = mode === "disable" ? false : { rejectUnauthorized: mode === "verify" };
+  const poolMax = Number(process.env.PG_POOL_MAX || 5);
+  const pool = new Pool({
+    connectionString: withoutSslMode(connectionString),
+    ssl,
+    max: Number.isInteger(poolMax) && poolMax > 0 ? poolMax : 5,
+    // A suspended Neon compute takes a few seconds to start on the first connection.
+    connectionTimeoutMillis: 30_000,
+    idleTimeoutMillis: 30_000,
+  });
   const base = executor(pool as unknown as Queryable);
   return {
     dialect: "postgres",

@@ -1,6 +1,6 @@
 # Hosting GrowTern: Vercel (website) + Azure SQL Database (data)
 
-The website runs on Vercel in Singapore (`sin1`, set in `vercel.json`). The data are in an Azure SQL Database in Southeast Asia (Singapore), the same SQL Server the local version uses. About 45 minutes the first time.
+The website runs on Vercel in Singapore (`sin1`, set in `vercel.json`). The data are in an Azure SQL Database in Southeast Asia (Singapore), the same SQL Server the local version uses. About 45 minutes the first time. (The Neon PostgreSQL alternative, quicker to set up, is in `docs/DEPLOY_VERCEL_NEON.md`; use one or the other.)
 
 Before real respondents use it: the research team must approve hosting, and Appendix D needs the sentence of PAPER_REVISION_NOTES R13 naming Vercel and Microsoft Azure as the providers that store or process the data.
 
