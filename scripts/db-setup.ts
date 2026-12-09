@@ -3,8 +3,9 @@
  *
  * SQL Server (DB_PROVIDER=mssql, the default): creates the database, the tables and the
  * app's least-privilege login, using the administrator login from .env.
- * PostgreSQL / Supabase (DB_PROVIDER=postgres): creates the tables with DATABASE_URL; add
- * --supabase to also turn on row-level security for Supabase. Safe to run again.
+ * PostgreSQL (DB_PROVIDER=postgres): creates the tables; with DATABASE_ADMIN_URL (Neon's owner)
+ * as the owner, and the DATABASE_URL role gets read/write rights only. Add --supabase to also
+ * turn on row-level security for Supabase. Safe to run again.
  */
 import { loadEnv, parseArgs, fail } from "./lib/env";
 
