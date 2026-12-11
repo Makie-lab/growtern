@@ -122,8 +122,10 @@ export default function Navbar() {
 
   // Signed-in users: the account profile is the source of truth for the path.
   useEffect(() => {
-    const type = account?.userType;
-    if (!type) return;
+    const raw = account?.userType;
+    if (!raw) return;
+    // Resource priorities exist for three groups; freelancers browse like employees, job seekers like graduates.
+    const type = raw === "freelancer" ? "employee" : raw === "job_seeker" ? "graduate" : raw;
     setUserType(type);
     const prefs = getUserPreferences();
     if (prefs?.userType !== type) setUserPreferences({ userType: type, createdAt: new Date().toISOString() });

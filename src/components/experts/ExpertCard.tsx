@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAccount } from "@/components/account/useAccount";
 import { Award, Briefcase, CheckCircle2, Languages, Loader2, Mail, MapPin, Video } from "lucide-react";
-import type { Expert } from "@/data/experts";
+import type { ExpertProfile as Expert } from "@/server/guidance";
 
 export default function ExpertCard({ expert, attemptId, color }: { expert: Expert; attemptId?: string; color: string }) {
   const { isSignedIn } = useAccount();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [mode, setMode] = useState<string>(expert.sessionModes[0]);
+  const [share, setShare] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -21,10 +22,10 @@ export default function ExpertCard({ expert, attemptId, color }: { expert: Exper
     setStatus("sending");
     setError(null);
     try {
-      const res = await fetch("/api/experts/requests", {
+      const res = await fetch("/api/v1/consultations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expertId: expert.id, message, preferredMode: mode, attemptId }),
+        body: JSON.stringify({ expertId: expert.id, message, preferredMode: mode, shareAttemptId: attemptId && share ? attemptId : null }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Request failed");
@@ -48,8 +49,10 @@ export default function ExpertCard({ expert, attemptId, color }: { expert: Exper
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-semibold">{expert.name}</h3>
-            {!expert.verified && (
-              <span className="text-[9px] px-1.5 py-0.5 bg-amber-500/15 text-amber-600 font-semibold">Sample profile</span>
+            {expert.verified ? (
+              <span className="text-[9px] px-1.5 py-0.5 bg-emerald-500/15 text-emerald-600 font-semibold">Verified</span>
+            ) : (
+              <span className="text-[9px] px-1.5 py-0.5 bg-amber-500/15 text-amber-600 font-semibold">Not yet verified</span>
             )}
           </div>
           <p className="text-xs opacity-60 flex items-center gap-1">
@@ -78,8 +81,10 @@ export default function ExpertCard({ expert, attemptId, color }: { expert: Exper
       <div className="mt-auto pt-3 border-t border-[var(--hairline)]">
         {status === "sent" ? (
           <p className="text-xs text-emerald-600 flex items-center gap-1.5">
-            <CheckCircle2 size={14} /> Request sent — {expert.name.split(" ")[0]} will reply by email.
+            <CheckCircle2 size={14} /> Request sent. Track it on <Link href="/dashboard" className="underline">your account</Link>.
           </p>
+        ) : !expert.verified ? (
+          <p className="text-[11px] opacity-55">Requests open once an administrator verifies this expert.</p>
         ) : !isSignedIn ? (
           <Link href="/sign-in?redirect_url=%2Fexperts" className="btn-secondary w-full text-sm py-2 inline-flex justify-center">
             Sign in to request a session
@@ -113,6 +118,12 @@ export default function ExpertCard({ expert, attemptId, color }: { expert: Exper
                 {status === "sending" && <Loader2 size={14} className="animate-spin" />} Send request
               </button>
             </div>
+            {attemptId && (
+              <label className="flex items-start gap-2 text-[11px] leading-snug">
+                <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} className="mt-0.5" />
+                Share this result with {expert.name.split(" ")[0]}. You can revoke access from your account page.
+              </label>
+            )}
             {error && <p className="text-[11px] text-red-500">{error}</p>}
           </form>
         )}

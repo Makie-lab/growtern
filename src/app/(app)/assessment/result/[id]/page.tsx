@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, RefreshCw, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, FileText, RefreshCw, RotateCcw } from "lucide-react";
 import AnswerReview, { type ReviewItem } from "@/components/assessment/AnswerReview";
 import CareerPathCard from "@/components/assessment/CareerPathCard";
 import CareerPathFlow from "@/components/assessment/CareerPathFlow";
 import PathwayBreakdown from "@/components/assessment/PathwayBreakdown";
 import ExpertCard from "@/components/experts/ExpertCard";
 import { requireAccount } from "@/lib/account";
-import { getAttempt } from "@/lib/db";
-import { getQuestions } from "@/data/assessment";
+import { getDb } from "@/server/db";
+import { getOwnSubmittedAttempt } from "@/server/assessments";
+import { listExperts, resourcesForCompetencies } from "@/server/guidance";
 import { pathwayById } from "@/data/assessment/pathways";
-import { expertsFor } from "@/data/experts";
 
 function formatDuration(seconds: number | null) {
   if (seconds === null) return "—";
@@ -21,12 +21,24 @@ function formatDuration(seconds: number | null) {
 export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const account = await requireAccount(`/assessment/result/${id}`);
-  const attempt = await getAttempt(account.userId, id);
+  const db = await getDb();
+  // Owner only; another learner's attempt is a 404 (ADD §4.6 Identity and ownership).
+  const attempt = await getOwnSubmittedAttempt(db, account, id);
   if (!attempt) notFound();
 
   const { result } = attempt;
   const primaryPathway = pathwayById[result.careerPath.primary.pathway];
-  const questions = getQuestions(attempt.pathways);
+  const questions = attempt.questions;
+  // Competency gaps → reviewed, tagged learning resources (ADD §4.3 "Gap to learning").
+  const gapCompetencies = result.pathways
+    .flatMap((p) => p.competencies.map((c) => ({ ...c, pathwayName: p.name })))
+    .filter((c) => c.score < 70)
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 4);
+  const [resources, experts] = await Promise.all([
+    resourcesForCompetencies(db, gapCompetencies.map((c) => c.id), 2),
+    listExperts(db, { verifiedOnly: true, pathway: primaryPathway.id }),
+  ]);
   const total = questions.length;
   const correct = result.pathways.reduce((n, p) => n + p.correct, 0);
   const skipped = questions.filter((q) => attempt.answers[q.id] === undefined).length;
@@ -70,7 +82,9 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
               {attempt.pathways.length === 4 ? "Full assessment" : attempt.pathways.map((p) => pathwayById[p].name).join(" + ")}
             </h1>
             <p className="text-xs opacity-55">
-              {new Date(attempt.created_at).toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" })}
+              {new Date(attempt.submittedAt).toLocaleString("en-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" })}
+              {" · "}
+              {attempt.versions.map((v) => `${pathwayById[v.pathwayId].shortName} questions v${v.assessmentVersion} / model v${v.scoringModelVersion}`).join(", ")}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4">
               {[
@@ -78,7 +92,7 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 ["Correct", String(correct), "text-emerald-600"],
                 ["Incorrect", String(incorrect), "text-red-500"],
                 ["Skipped", String(skipped), ""],
-                ["Time", formatDuration(attempt.duration_seconds), ""],
+                ["Time", formatDuration(attempt.durationSeconds), ""],
               ].map(([label, value, cls]) => (
                 <div key={label} className="border border-dashed border-[var(--hairline-strong)] px-3 py-2">
                   <p className={`text-lg font-bold tabular-nums ${cls}`}>{value}</p>
@@ -123,13 +137,57 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
       </section>
 
       <section>
+        <h2 className="text-lg font-bold mb-1 flex items-center gap-2"><BookOpen size={18} /> Close your gaps</h2>
+        <p className="text-sm opacity-60 mb-4">
+          Reviewed learning resources tagged to your lowest competencies. Links open external sites; no assessment data is sent.
+        </p>
+        {gapCompetencies.length === 0 ? (
+          <p className="glass-card p-5 text-sm opacity-70">Every competency is at Proficient or above. Retake later to track your progress.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {gapCompetencies.map((c) => {
+              const list = resources.filter((r) => r.competencyId === c.id);
+              return (
+                <div key={c.id} className="glass-card p-5">
+                  <p className="text-sm font-semibold">{c.name}</p>
+                  <p className="text-[11px] opacity-55 mb-3">{c.pathwayName} · score {c.score}/100</p>
+                  {list.length === 0 ? (
+                    <p className="text-xs opacity-50">No reviewed resource is tagged to this competency yet.</p>
+                  ) : (
+                    <ul className="space-y-2">
+                      {list.map((r) => (
+                        <li key={r.id}>
+                          <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-xs inline-flex items-center gap-1.5 hover:underline">
+                            <ExternalLink size={12} /> {r.title}
+                          </a>
+                          <span className="text-[10px] opacity-50 ml-1">
+                            {r.provider} · {r.category}{r.isFree ? " · Free" : ""}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section>
         <h2 className="text-lg font-bold mb-1">Talk to an expert in {primaryPathway.name}</h2>
-        <p className="text-sm opacity-60 mb-4">Philippines-based practitioners who can review this result with you.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {expertsFor(primaryPathway.id).map((e) => (
-            <ExpertCard key={e.id} expert={e} attemptId={attempt.id} color={primaryPathway.color} />
-          ))}
-        </div>
+        <p className="text-sm opacity-60 mb-4">
+          Verified Philippines-based practitioners. You choose whether they can see this result, and you can revoke access at any time.
+        </p>
+        {experts.length === 0 ? (
+          <p className="glass-card p-5 text-sm opacity-70">No verified expert is available for this pathway yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {experts.map((e) => (
+              <ExpertCard key={e.id} expert={e} attemptId={attempt.id} color={primaryPathway.color} />
+            ))}
+          </div>
+        )}
       </section>
 
       <AnswerReview items={review} />

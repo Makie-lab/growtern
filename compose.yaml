@@ -1,0 +1,93 @@
+# Local hosting with a real PostgreSQL server (ADD §10.1 Phase 1 technology layer).
+#   cp .env.example .env    # then set the passwords
+#   docker compose up --build
+# App: http://localhost:3000 · Mailpit inbox: http://localhost:8025
+# Only the app and Mailpit UI are published, on 127.0.0.1. The database has no public listener.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: growtern
+      POSTGRES_USER: growtern_owner
+      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?set OWNER_DB_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?set WORKER_DB_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/docker/init-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U growtern_owner -d growtern"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # One-shot: ordered migrations and reference data, run as the schema owner.
+  migrate:
+    build: { context: ., target: tools }
+    command: ["npx", "tsx", "scripts/migrate.ts"]
+    environment:
+      DATABASE_URL: postgres://growtern_owner:${OWNER_DB_PASSWORD}@db:5432/growtern
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@growtern.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD in .env}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    build: { context: ., target: app }
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: postgres://growtern_app:${APP_DB_PASSWORD}@db:5432/growtern
+      AUTO_MIGRATE: "false"
+      SEED: "false"
+      WORKER_MODE: separate
+      EMAIL_PROVIDER: smtp
+      SMTP_URL: smtp://mailpit:1025
+      APP_URL: ${APP_URL:-http://localhost:3000}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  # Separately supervised notification worker with its own limited database role.
+  worker:
+    build: { context: ., target: tools }
+    environment:
+      DATABASE_URL: postgres://growtern_worker:${WORKER_DB_PASSWORD}@db:5432/growtern
+      AUTO_MIGRATE: "false"
+      SEED: "false"
+      EMAIL_PROVIDER: smtp
+      SMTP_URL: smtp://mailpit:1025
+      APP_URL: ${APP_URL:-http://localhost:3000}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  # Local email provider stand-in with a web inbox.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+
+  # Daily logical backup (pg_dump custom format). Copy ./backups to encrypted off-host storage when hosted.
+  backup:
+    image: postgres:17-alpine
+    profiles: ["backup"]
+    environment:
+      PGPASSWORD: ${OWNER_DB_PASSWORD}
+    volumes:
+      - ./backups:/backups
+    entrypoint:
+      - sh
+      - -c
+      - 'while true; do pg_dump -h db -U growtern_owner -d growtern -Fc -f /backups/growtern-$$(date +%Y%m%d-%H%M).dump && echo "backup ok"; sleep 86400; done'
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  pgdata:
