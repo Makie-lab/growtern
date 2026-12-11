@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
+  BriefcaseBusiness,
   ClipboardCheck,
+  Inbox,
   Home,
   LogIn,
   LogOut,
@@ -14,6 +16,7 @@ import {
   Sun,
   Target,
   UserPlus,
+  ShieldCheck,
   UserRound,
   Users,
 } from "lucide-react";
@@ -114,6 +117,27 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <span>Free resources</span>
               <span className="ms-leader-fill" aria-hidden />
             </Link>
+            {account?.role === "expert" && (
+              <Link href="/expert" className={`app-nav-link ${isActive(pathname, "/expert") ? "app-nav-link--active" : ""}`}>
+                <BriefcaseBusiness size={14} strokeWidth={2} aria-hidden />
+                <span>Expert desk</span>
+                <span className="ms-leader-fill" aria-hidden />
+              </Link>
+            )}
+            {(account?.role === "admin" || account?.role === "reviewer") && (
+              <Link href="/admin" className={`app-nav-link ${isActive(pathname, "/admin") ? "app-nav-link--active" : ""}`}>
+                <ShieldCheck size={14} strokeWidth={2} aria-hidden />
+                <span>Admin console</span>
+                <span className="ms-leader-fill" aria-hidden />
+              </Link>
+            )}
+            {process.env.NODE_ENV !== "production" && (
+              <Link href="/dev/mailbox" className="app-nav-link">
+                <Inbox size={14} strokeWidth={2} aria-hidden />
+                <span>Local mailbox</span>
+                <span className="ms-leader-fill" aria-hidden />
+              </Link>
+            )}
           </div>
         </nav>
 
@@ -144,7 +168,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </span>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold truncate">{account.name ?? "Personal account"}</p>
-                <p className="text-[10px] opacity-55 truncate">{account.email}</p>
+                <p className="text-[10px] opacity-55 truncate">
+                  {account.role !== "learner" ? `${account.role} · ` : ""}
+                  {account.email}
+                </p>
               </div>
               <button type="button" onClick={handleSignOut} title="Sign out" aria-label="Sign out" className="p-1.5 opacity-50 hover:opacity-100 hover:text-red-500">
                 <LogOut size={15} />
@@ -166,6 +193,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile top bar */}
       <header className="app-topbar lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14">
         <Brand />
+        {isLoaded && account && account.role !== "learner" && (
+          <Link href={account.role === "expert" ? "/expert" : "/admin"} className="btn-secondary text-xs px-3 py-1.5 ml-auto mr-2">
+            {account.role === "expert" ? "Expert desk" : "Admin"}
+          </Link>
+        )}
         {isLoaded &&
           (account ? (
             <Link href="/dashboard" aria-label="My account" className="w-8 h-8 accent-bg accent-text flex items-center justify-center text-[11px]">

@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Career path & AHP — GrowTern" };
 export default async function CareerPathPage({ searchParams }: { searchParams: Promise<{ pathway?: string }> }) {
   const { pathway: requested } = await searchParams;
   const account = await getAccount();
-  const profile = account ? await getCareerProfile(account.userId) : null;
+  const profile = account ? await getCareerProfile(account.id) : null;
   const combined = profile?.combined ?? null;
 
   const activeId =

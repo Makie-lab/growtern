@@ -13,7 +13,8 @@ import BlueprintFigure from "@/components/BlueprintFigure";
 import PathwayIcon from "@/components/assessment/PathwayIcon";
 import { getAccount } from "@/lib/account";
 import { getCareerProfile } from "@/lib/careerProfile";
-import { listAttempts } from "@/lib/db";
+import { getDb } from "@/server/db";
+import { listAttempts } from "@/server/assessments";
 import { ITEMS_PER_PATHWAY, pathwayById, pathways, TOTAL_ITEMS } from "@/data/assessment/pathways";
 import { experts } from "@/data/experts";
 
@@ -53,10 +54,10 @@ const FEATURES = [
 export default async function HomePage() {
   const account = await getAccount();
   const [profile, attempts] = account
-    ? await Promise.all([getCareerProfile(account.userId), listAttempts(account.userId)])
+    ? await Promise.all([getCareerProfile(account.id), getDb().then((db) => listAttempts(db, account.id))])
     : [null, []];
   const career = profile?.combined?.careerPath.primary ?? null;
-  const firstName = account?.name?.split(" ")[0];
+  const firstName = account?.fullName?.split(" ")[0];
 
   return (
     <div className="space-y-16">

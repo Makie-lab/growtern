@@ -1,34 +1,27 @@
 /**
- * PLACEHOLDER AUTH — a personal account identified by email, kept in a cookie.
- *
- * There is no password: anyone who types an email is "signed in" as that
- * account. Good enough for running the app locally. Replace with a real auth
- * provider (e.g. Clerk) before putting the app online.
+ * Page-side session helpers. Sessions are verified against the `sessions` table on every
+ * request (ADD §7.7 Identity and session); see src/server/identity.ts.
  */
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getProfile, type Profile } from "@/lib/db";
+import { currentActor } from "@/server/http";
+import type { Account, Role } from "@/server/identity";
 
-export const SESSION_COOKIE = "growtern_session";
-
-export interface Account {
-  userId: string;
-  email: string;
-  name: string | null;
-  profile: Profile;
-}
+export type { Account } from "@/server/identity";
 
 export async function getAccount(): Promise<Account | null> {
-  const userId = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!userId) return null;
-  const profile = await getProfile(userId);
-  if (!profile) return null;
-  return { userId, email: profile.email, name: profile.full_name, profile };
+  return currentActor();
 }
 
-/** For pages: redirect to sign-in when there is no account. */
+/** For pages: redirect to sign-in when there is no valid session. */
 export async function requireAccount(returnTo: string): Promise<Account> {
   const account = await getAccount();
   if (!account) redirect(`/sign-in?redirect_url=${encodeURIComponent(returnTo)}`);
+  return account;
+}
+
+/** For staff pages: wrong role → home. */
+export async function requirePageRole(roles: Role[], returnTo: string): Promise<Account> {
+  const account = await requireAccount(returnTo);
+  if (!roles.includes(account.role)) redirect("/");
   return account;
 }

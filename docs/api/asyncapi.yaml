@@ -1,0 +1,118 @@
+asyncapi: 3.0.0
+info:
+  title: Growtern domain events (To-Be, implemented on SIA-Branch)
+  version: 1.0.0
+  description: >-
+    Canonical envelope from the ADD, Sections 5.5 and 8.2. Events are written to the PostgreSQL
+    outbox_events table in the same transaction as the state change. The outbox consumer turns
+    each event into notification jobs and one consumer receipt. No message broker is used.
+    Payloads contain no answers, scores, contact details, tokens or consultation messages.
+channels:
+  assessmentCompleted:
+    address: assessment.completed.v1
+    messages:
+      AssessmentCompleted: { $ref: "#/components/messages/AssessmentCompleted" }
+  accountRegistered:
+    address: account.registered.v1
+    messages:
+      AccountRegistered: { $ref: "#/components/messages/AccountRegistered" }
+  consultationRequested:
+    address: consultation.requested.v1
+    messages:
+      ConsultationRequested: { $ref: "#/components/messages/ConsultationRequested" }
+  consultationStateChanged:
+    address: consultation.state-changed.v1
+    messages:
+      ConsultationStateChanged: { $ref: "#/components/messages/ConsultationStateChanged" }
+operations:
+  publishAssessmentCompleted:
+    action: send
+    summary: Written once, on the first successful submission of an attempt.
+    channel: { $ref: "#/channels/assessmentCompleted" }
+  consumeAssessmentCompleted:
+    action: receive
+    summary: One assessment_result job for the learner (link to the authenticated result view).
+    channel: { $ref: "#/channels/assessmentCompleted" }
+  consumeAccountRegistered:
+    action: receive
+    summary: One verify_email job, or claim_account for a migrated prototype account.
+    channel: { $ref: "#/channels/accountRegistered" }
+  consumeConsultationRequested:
+    action: receive
+    summary: One job for the expert and one confirmation for the learner.
+    channel: { $ref: "#/channels/consultationRequested" }
+  consumeConsultationStateChanged:
+    action: receive
+    summary: One job for the learner; for cancellations, one job for the expert.
+    channel: { $ref: "#/channels/consultationStateChanged" }
+components:
+  schemas:
+    Envelope:
+      type: object
+      additionalProperties: false
+      required: [eventId, schemaVersion, eventType, occurredAt, aggregateType, aggregateId, aggregateVersion, correlationId, data]
+      properties:
+        eventId: { type: string, format: uuid, description: Unique; unchanged across retries. }
+        schemaVersion: { type: integer, const: 1 }
+        eventType: { type: string }
+        occurredAt: { type: string, format: date-time, description: "UTC, RFC 3339." }
+        aggregateType: { type: string }
+        aggregateId: { type: string, format: uuid }
+        aggregateVersion: { type: integer, minimum: 1 }
+        correlationId: { type: string, format: uuid }
+        data: { type: object }
+  messages:
+    AssessmentCompleted:
+      contentType: application/json
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/Envelope"
+          - properties:
+              eventType: { const: AssessmentCompleted }
+              aggregateType: { const: AssessmentAttempt }
+              data:
+                type: object
+                additionalProperties: false
+                required: [state]
+                properties: { state: { const: submitted } }
+    AccountRegistered:
+      contentType: application/json
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/Envelope"
+          - properties:
+              eventType: { const: AccountRegistered }
+              aggregateType: { const: Account }
+              data:
+                type: object
+                additionalProperties: false
+                required: [state]
+                properties: { state: { enum: [unverified, unclaimed] } }
+    ConsultationRequested:
+      contentType: application/json
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/Envelope"
+          - properties:
+              eventType: { const: ConsultationRequested }
+              aggregateType: { const: Consultation }
+              data:
+                type: object
+                additionalProperties: false
+                required: [state]
+                properties: { state: { const: pending } }
+    ConsultationStateChanged:
+      contentType: application/json
+      payload:
+        allOf:
+          - $ref: "#/components/schemas/Envelope"
+          - properties:
+              eventType: { const: ConsultationStateChanged }
+              aggregateType: { const: Consultation }
+              data:
+                type: object
+                additionalProperties: false
+                required: [state, previousState]
+                properties:
+                  state: { enum: [accepted, declined, completed, cancelled] }
+                  previousState: { enum: [pending, accepted] }

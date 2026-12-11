@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, Briefcase, GraduationCap, Loader2 } from "lucide-react";
+import { BookOpen, Briefcase, GraduationCap, Laptop, Loader2, Search } from "lucide-react";
 import { getUserPreferences, setUserPreferences } from "@/data/userTypes";
-import type { AccountUserType } from "@/lib/db";
+import type { UserType as AccountUserType } from "@/server/identity";
 
 const TYPES: { value: AccountUserType; label: string; Icon: typeof BookOpen }[] = [
   { value: "student", label: "Student", Icon: BookOpen },
   { value: "graduate", label: "Graduate", Icon: GraduationCap },
   { value: "employee", label: "Employee", Icon: Briefcase },
+  { value: "freelancer", label: "Freelancer", Icon: Laptop },
+  { value: "job_seeker", label: "Job seeker", Icon: Search },
 ];
 
 export default function ProfileForm({
@@ -46,7 +48,9 @@ export default function ProfileForm({
     });
     if (res.ok) {
       // Keep the home page personalisation in sync with the account.
-      setUserPreferences({ userType: form.userType, createdAt: new Date().toISOString() });
+      if (form.userType === "student" || form.userType === "graduate" || form.userType === "employee") {
+        setUserPreferences({ userType: form.userType, createdAt: new Date().toISOString() });
+      }
       setStatus("saved");
     } else {
       setStatus("error");

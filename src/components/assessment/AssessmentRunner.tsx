@@ -1,22 +1,28 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Clock, Flag, Loader2, Send, X } from "lucide-react";
+import { ArrowRight, Check, Clock, CloudOff, Flag, Loader2, RotateCcw, Send, X } from "lucide-react";
 import PathwayIcon from "./PathwayIcon";
-import type { Pathway, PathwayId } from "@/data/assessment/pathways";
+import type { Pathway } from "@/data/assessment/pathways";
 import type { PublicQuestion } from "@/data/assessment/types";
 
 type PathwayMeta = Pick<Pathway, "id" | "name" | "color" | "icon">;
 
-interface SavedProgress {
+export interface RunnerDraft {
+  id: string;
+  revision: number;
   answers: Record<string, number>;
   flagged: string[];
-  startedAt: number;
+  startedAt: string;
+  questions: PublicQuestion[];
 }
 
+type SaveState = "saved" | "dirty" | "saving" | "offline";
+
 const DIFFICULTY = { 1: "Easy", 2: "Medium", 3: "Hard" } as const;
+const AUTOSAVE_MS = 800;
 
 function seededShuffle<T>(items: T[], seed: number): T[] {
   const out = [...items];
@@ -38,50 +44,114 @@ function formatTime(seconds: number) {
   return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** Test-form layout: every question of a part on one page, submit at the end. */
+/**
+ * Test-form layout: every question of a part on one page, submit at the end.
+ * Answers autosave to the account-owned draft on the server with the draft revision, so the
+ * test resumes on any device. Submission sends one stable Idempotency-Key per submit action.
+ */
 export default function AssessmentRunner({
   pathways,
-  questions,
+  draft,
   competencyNames,
   shuffle,
 }: {
   pathways: PathwayMeta[];
-  questions: PublicQuestion[];
+  draft: RunnerDraft;
   competencyNames: Record<string, string>;
   shuffle: boolean;
 }) {
   const router = useRouter();
-  const storageKey = `growtern-test:${pathways.map((p) => p.id).join(",")}`;
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [flagged, setFlagged] = useState<string[]>([]);
-  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const questions = draft.questions;
+  const startedAt = useMemo(() => new Date(draft.startedAt).getTime(), [draft.startedAt]);
+  const [answers, setAnswers] = useState<Record<string, number>>(draft.answers);
+  const [flagged, setFlagged] = useState<string[]>(draft.flagged);
   const [elapsed, setElapsed] = useState(0);
-  const [loaded, setLoaded] = useState(false);
   const [part, setPart] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [saveState, setSaveState] = useState<SaveState>("saved");
+  const [conflict, setConflict] = useState(false);
 
-  // Restore progress saved on this device.
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (raw) {
-        const saved = JSON.parse(raw) as SavedProgress;
-        setAnswers(saved.answers ?? {});
-        setFlagged(saved.flagged ?? []);
-        if (saved.startedAt) setStartedAt(saved.startedAt);
+  const revision = useRef(draft.revision);
+  const latest = useRef({ answers: draft.answers, flagged: draft.flagged });
+  const dirty = useRef(false);
+  const inFlight = useRef<Promise<boolean> | null>(null);
+  const submitKey = useRef<{ key: string; revision: number } | null>(null);
+
+  /** Replace local state with the server copy (after a revision conflict). */
+  const reload = useCallback(async () => {
+    const res = await fetch(`/api/v1/attempts/${draft.id}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const { draft: fresh } = (await res.json()) as { draft: RunnerDraft };
+    revision.current = fresh.revision;
+    latest.current = { answers: fresh.answers, flagged: fresh.flagged };
+    dirty.current = false;
+    setAnswers(fresh.answers);
+    setFlagged(fresh.flagged);
+    setSaveState("saved");
+    setConflict(true);
+  }, [draft.id]);
+
+  /** Saves the latest local state. Resolves true when the server has it. */
+  const save = useCallback(async (): Promise<boolean> => {
+    if (inFlight.current) await inFlight.current;
+    if (!dirty.current) return true;
+    const run = (async () => {
+      dirty.current = false;
+      setSaveState("saving");
+      try {
+        const res = await fetch(`/api/v1/attempts/${draft.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ expectedRevision: revision.current, ...latest.current }),
+        });
+        if (res.status === 409) {
+          await reload();
+          return false;
+        }
+        if (!res.ok) throw new Error(String(res.status));
+        revision.current = (await res.json()).revision;
+        setSaveState(dirty.current ? "dirty" : "saved");
+        return true;
+      } catch {
+        dirty.current = true;
+        setSaveState("offline");
+        return false;
       }
-    } catch {
-      /* ignore corrupt progress */
-    }
-    setLoaded(true);
-  }, [storageKey]);
+    })();
+    inFlight.current = run;
+    const ok = await run;
+    inFlight.current = null;
+    return ok;
+  }, [draft.id, reload]);
 
+  // Debounced autosave whenever answers or flags change.
+  const firstRender = useRef(true);
   useEffect(() => {
-    if (!loaded) return;
-    localStorage.setItem(storageKey, JSON.stringify({ answers, flagged, startedAt } satisfies SavedProgress));
-  }, [answers, flagged, startedAt, loaded, storageKey]);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    latest.current = { answers, flagged };
+    dirty.current = true;
+    setSaveState("dirty");
+    const t = window.setTimeout(() => void save(), AUTOSAVE_MS);
+    return () => window.clearTimeout(t);
+  }, [answers, flagged, save]);
+
+  // Retry offline saves and warn before leaving with unsaved answers.
+  useEffect(() => {
+    const retry = window.setInterval(() => dirty.current && !inFlight.current && void save(), 5000);
+    const beforeUnload = (e: BeforeUnloadEvent) => {
+      if (dirty.current) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", beforeUnload);
+    return () => {
+      window.clearInterval(retry);
+      window.removeEventListener("beforeunload", beforeUnload);
+    };
+  }, [save]);
 
   useEffect(() => {
     const tick = () => setElapsed(Math.max(0, Math.floor((Date.now() - startedAt) / 1000)));
@@ -127,24 +197,43 @@ export default function AssessmentRunner({
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/assessments", {
+      // Make sure the server holds exactly what the learner sees.
+      if (!(await save())) throw new Error(conflict ? "Your draft changed on another device. Review it and submit again." : "Could not save your answers. Check your connection.");
+      // Reuse the same key when retrying the same submission (ADD §8.3).
+      if (!submitKey.current || submitKey.current.revision !== revision.current) {
+        submitKey.current = { key: crypto.randomUUID(), revision: revision.current };
+      }
+      const res = await fetch(`/api/v1/attempts/${draft.id}/submit`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          pathways: pathways.map((p) => p.id) as PathwayId[],
-          answers,
-          durationSeconds: (Date.now() - startedAt) / 1000,
-        }),
+        headers: { "Content-Type": "application/json", "Idempotency-Key": submitKey.current.key },
+        body: JSON.stringify({ expectedRevision: revision.current }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 409 && /Revision/.test(data.error ?? "")) {
+        await reload();
+        throw new Error("Your draft changed on another device. Review it and submit again.");
+      }
       if (!res.ok) throw new Error(data.error ?? "Submission failed");
-      localStorage.removeItem(storageKey);
-      router.push(`/assessment/result/${data.id}`);
+      router.push(`/assessment/result/${data.attemptId}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Submission failed");
       setSubmitting(false);
     }
   }
+
+  async function startOver() {
+    if (!window.confirm("Discard all answers in this draft and start again?")) return;
+    await fetch(`/api/v1/attempts/${draft.id}`, { method: "DELETE" });
+    dirty.current = false;
+    window.location.reload();
+  }
+
+  const saveLabel = {
+    saved: { Icon: Check, text: "Saved", cls: "opacity-55" },
+    dirty: { Icon: Loader2, text: "Saving…", cls: "opacity-55" },
+    saving: { Icon: Loader2, text: "Saving…", cls: "opacity-55" },
+    offline: { Icon: CloudOff, text: "Not saved, retrying", cls: "text-amber-600" },
+  }[saveState];
 
   return (
     <div className="space-y-6">
@@ -162,6 +251,12 @@ export default function AssessmentRunner({
               <span className="text-[11px] tabular-nums opacity-60">{answeredCount}/{total}</span>
             </div>
           </div>
+          <span className={`text-[11px] flex items-center gap-1 ${saveLabel.cls}`} role="status" aria-live="polite">
+            <saveLabel.Icon size={12} className={saveState === "saving" || saveState === "dirty" ? "animate-spin" : ""} /> {saveLabel.text}
+          </span>
+          <button type="button" onClick={startOver} className="text-[11px] opacity-45 hover:opacity-100 flex items-center gap-1" title="Discard this draft">
+            <RotateCcw size={12} /> Start over
+          </button>
           <span className="text-xs tabular-nums opacity-70 flex items-center gap-1" aria-label="Elapsed time">
             <Clock size={13} /> {formatTime(elapsed)}
           </span>
@@ -175,6 +270,15 @@ export default function AssessmentRunner({
           </button>
         </div>
       </div>
+
+      {conflict && (
+        <p className="glass-card px-4 py-3 text-xs text-amber-700 flex items-center justify-between gap-3" role="alert">
+          This test was changed on another device, so we loaded the latest saved answers.
+          <button type="button" onClick={() => setConflict(false)} aria-label="Dismiss" className="opacity-60 hover:opacity-100">
+            <X size={14} />
+          </button>
+        </p>
+      )}
 
       {/* Part tabs */}
       {parts.length > 1 && (

@@ -3,7 +3,8 @@ import PageHeader from "@/components/PageHeader";
 import PathwayPicker from "@/components/assessment/PathwayPicker";
 import TestSessions from "@/components/assessment/TestSessions";
 import { getAccount } from "@/lib/account";
-import { listAttempts } from "@/lib/db";
+import { getDb } from "@/server/db";
+import { listAttempts } from "@/server/assessments";
 import { pathways, TOTAL_ITEMS, ITEMS_PER_PATHWAY } from "@/data/assessment/pathways";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function AssessmentPage() {
   const account = await getAccount();
-  const attempts = account ? await listAttempts(account.userId) : [];
+  const attempts = account ? await listAttempts(await getDb(), account.id) : [];
 
   return (
     <div className="space-y-10">

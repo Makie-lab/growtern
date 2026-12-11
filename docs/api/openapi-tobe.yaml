@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  title: Growtern API (To-Be, implemented on SIA-Branch)
+  version: 1.0.0
+  description: >-
+    Contract from the Architectural Design Document, Sections 6.6.1 and 8.3. All write requests
+    must come from the same origin (403 otherwise), are limited to 256 KB (413) and are rate
+    limited (429). Errors return { error } with no personal data; 500 responses add an errorId.
+servers:
+  - url: http://localhost:3000
+    description: Local hosting (npm run dev, npm start or docker compose up)
+security:
+  - appSession: []
+paths:
+  /api/v1/attempts:
+    get:
+      operationId: listAttempts
+      summary: Submitted attempts (newest 50) and open drafts of the signed-in learner
+      responses:
+        "200": { description: Attempts and drafts }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      operationId: openDraft
+      summary: Open or resume the account-owned draft for a pathway selection
+      description: Pins the currently published question set and AHP model of every selected pathway.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pathways]
+              properties:
+                pathways:
+                  type: array
+                  minItems: 1
+                  maxItems: 4
+                  items: { type: string, enum: [data-analytics, software-development, networking, cybersecurity] }
+      responses:
+        "200": { description: The draft with client-safe questions (no answer keys) }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { description: Not a learner, or email not verified }
+  /api/v1/attempts/{attemptId}:
+    parameters:
+      - $ref: "#/components/parameters/AttemptId"
+    get:
+      operationId: getDraft
+      summary: Current saved state of a draft
+      responses:
+        "200": { description: Draft }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Attempt is already submitted }
+    put:
+      operationId: saveDraft
+      summary: Replace the saved answers and flags of a draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedRevision, answers]
+              properties:
+                expectedRevision: { type: integer, minimum: 0 }
+                answers:
+                  type: object
+                  additionalProperties: { type: integer, minimum: 0 }
+                  description: questionId → selected option index
+                flagged: { type: array, items: { type: string } }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { type: object, required: [revision], properties: { revision: { type: integer } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Revision conflict (draft changed on another device) or already submitted }
+        "422": { description: An answer does not belong to the pinned question sets }
+    delete:
+      operationId: discardDraft
+      summary: Start over (drafts only)
+      responses:
+        "200": { description: Discarded }
+        "409": { description: Submitted attempts cannot be discarded }
+  /api/v1/attempts/{attemptId}/submit:
+    post:
+      operationId: submitAttempt
+      summary: Submit an existing saved draft
+      description: >-
+        Requires at least one valid selected answer, which need not be correct. The result,
+        attempt state, retry record and AssessmentCompleted event are saved in one transaction.
+        A retry with the same Idempotency-Key and body returns the original result.
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Scoped to the account and the submit operation.
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedRevision]
+              properties:
+                expectedRevision: { type: integer, minimum: 0, description: Must match the saved draft revision. }
+      responses:
+        "200":
+          description: Submitted, or the original result of a correct retry (header Idempotent-Replayed true)
+          headers:
+            X-Correlation-Id: { schema: { type: string, format: uuid } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [attemptId, state, overallScore]
+                properties:
+                  attemptId: { type: string, format: uuid }
+                  state: { type: string, const: submitted }
+                  overallScore: { type: number, minimum: 0, maximum: 100 }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { description: Role or request origin not allowed, or email not verified }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Attempt state, revision or retry key conflicts }
+        "422": { description: Draft does not meet submission rules (no answers) }
+  /api/v1/consultations:
+    get:
+      operationId: listConsultations
+      summary: Learner's own requests, or the requests assigned to the signed-in expert
+      responses:
+        "200": { description: Requests }
+    post:
+      operationId: createConsultation
+      summary: Send a request to a verified expert, optionally sharing one submitted attempt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expertId, message]
+              properties:
+                expertId: { type: string }
+                message: { type: string, minLength: 10, maxLength: 2000 }
+                preferredMode: { type: string, enum: [Online, In-person] }
+                shareAttemptId: { type: [string, "null"], format: uuid }
+      responses:
+        "201": { description: Created; shareId is set when a result was shared }
+        "422": { description: Expert not verified, or attempt not owned and submitted }
+  /api/v1/consultations/{requestId}/transition:
+    post:
+      operationId: transitionConsultation
+      summary: "Lifecycle: expert pending→accepted|declined, accepted→completed; learner pending|accepted→cancelled"
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to]
+              properties:
+                to: { type: string, enum: [accepted, declined, completed, cancelled] }
+                expectedRevision: { type: integer }
+                note: { type: string, maxLength: 500 }
+      responses:
+        "200": { description: New state and revision }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Transition not allowed, terminal state or revision conflict }
+  /api/v1/shares/{shareId}/revoke:
+    post:
+      operationId: revokeShare
+      summary: Learner withdraws an expert's access to a shared result
+      parameters:
+        - { name: shareId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        "200": { description: Revoked }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /reports/{attemptId}:
+    get:
+      operationId: getReport
+      summary: Printable HTML report, generated on demand after authorization; every decision is audited
+      description: Owner, or an expert with an active grant. Administrators have no default access (403).
+      parameters:
+        - $ref: "#/components/parameters/AttemptId"
+      responses:
+        "200": { description: HTML report, Cache-Control private, no-store }
+        "303": { description: Not signed in; redirect to sign-in }
+        "403": { description: No active sharing grant, or administrator }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  securitySchemes:
+    appSession:
+      type: apiKey
+      in: cookie
+      name: growtern_app_session
+      description: Random session token issued after password sign-in; only its SHA-256 is stored. 7-day expiry, revoked on sign-out.
+  parameters:
+    AttemptId:
+      name: attemptId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string, description: Message without personal data. }
+        errorId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Invalid request format
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Unauthorized:
+      description: Missing, invalid or expired session
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: Unavailable to the caller (another learner's record looks the same as a missing one)
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }

@@ -68,8 +68,66 @@ export function proficiencyLevel(score: number): ProficiencyLevel {
   return "Beginner";
 }
 
+/** Version tag for the scoring algorithm below (difficulty weighting + AHP aggregation). */
+export const ALGORITHM_VERSION = "ahp-difficulty-v1";
+
+/**
+ * Immutable snapshot of everything scoring needs for one pathway (ADD §4.6, ADR-09).
+ * Stored in `scoring_models.model`, so a result can always be replayed with the
+ * exact weights that produced it.
+ */
+export interface ScoringModel {
+  pathway: PathwayId;
+  name: string;
+  algorithmVersion: string;
+  /** Upper triangle of the pathway-level pairwise matrix. */
+  judgements: number[][];
+  competencies: { id: string; name: string; weight: number }[];
+  consistencyRatio: number;
+  careers: {
+    id: string;
+    title: string;
+    description: string;
+    judgements: number[][];
+    weights: number[];
+    consistencyRatio: number;
+  }[];
+}
+
+const upperTriangle = (matrix: number[][]) => matrix.slice(0, -1).map((row, i) => row.slice(i + 1));
+
+/** Snapshot of the model currently defined in code (used to seed version 1). */
+export function scoringModelFromCode(pathwayId: PathwayId): ScoringModel {
+  const p = pathwayById[pathwayId];
+  return {
+    pathway: p.id,
+    name: p.name,
+    algorithmVersion: ALGORITHM_VERSION,
+    judgements: upperTriangle(p.matrix),
+    competencies: p.competencies.map((c) => ({ id: c.id, name: c.name, weight: c.weight })),
+    consistencyRatio: p.ahp.consistencyRatio,
+    careers: p.careers.map((c) => ({
+      id: c.id,
+      title: c.title,
+      description: c.description,
+      judgements: upperTriangle(c.matrix),
+      weights: c.weights,
+      consistencyRatio: c.ahp.consistencyRatio,
+    })),
+  };
+}
+
+export function maxConsistencyRatio(model: ScoringModel): number {
+  return Math.max(model.consistencyRatio, ...model.careers.map((c) => c.consistencyRatio));
+}
+
 export function scorePathway(pathwayId: PathwayId, questions: Question[], answers: Answers): PathwayResult {
-  const pathway = pathwayById[pathwayId];
+  return scorePathwayWithModel(scoringModelFromCode(pathwayId), questions, answers);
+}
+
+export function scorePathwayWithModel(model: ScoringModel, questions: Question[], answers: Answers): PathwayResult {
+  const pathwayId = model.pathway;
+  const pathway = { ...model, ahp: { weights: model.competencies.map((c) => c.weight), consistencyRatio: model.consistencyRatio } };
   const items = questions.filter((q) => q.pathway === pathwayId);
 
   const competencies: CompetencyResult[] = pathway.competencies.map((c) => {
@@ -154,6 +212,12 @@ function summarise(results: PathwayResult[]): Omit<AssessmentResult, "pathways">
 
 export function scoreAssessment(pathways: PathwayId[], questions: Question[], answers: Answers): AssessmentResult {
   const results = pathways.map((p) => scorePathway(p, questions, answers));
+  return { pathways: results, ...summarise(results) };
+}
+
+/** Score against pinned model snapshots (one per selected pathway, in display order). */
+export function scoreWithModels(models: ScoringModel[], questions: Question[], answers: Answers): AssessmentResult {
+  const results = models.map((m) => scorePathwayWithModel(m, questions, answers));
   return { pathways: results, ...summarise(results) };
 }
 

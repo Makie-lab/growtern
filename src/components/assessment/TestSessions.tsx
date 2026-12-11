@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pathwayById } from "@/data/assessment/pathways";
-import type { AttemptSummary } from "@/lib/db";
+import type { AttemptSummary } from "@/server/assessments";
 
 /** Previous test sessions: score, correct, incorrect, skipped, date. */
 export default function TestSessions({ attempts, title = "Previous test sessions" }: { attempts: AttemptSummary[]; title?: string }) {

@@ -1,11 +1,19 @@
 /**
- * Printable competency report. PLACEHOLDER for file storage: the HTML is built
- * on request from the saved result instead of being uploaded anywhere.
+ * Printable competency report, generated on demand after authorization (ADR-08).
+ * Nothing is stored; the report states the content and model versions it was scored with.
  */
-import { escapeHtml } from "@/lib/email";
+import { escapeHtml } from "@/server/notifications/templates";
 import type { AssessmentResult } from "@/lib/scoring";
 
-export function renderReport(name: string, createdAt: string, result: AssessmentResult): string {
+export function renderReport(
+  name: string,
+  createdAt: string,
+  result: AssessmentResult,
+  versions: { pathwayId: string; assessmentVersion: number; scoringModelVersion: number }[] = []
+): string {
+  const versionNote = versions
+    .map((v) => `${escapeHtml(v.pathwayId)}: questions v${v.assessmentVersion}, AHP model v${v.scoringModelVersion}`)
+    .join(" · ");
   const pathways = result.pathways
     .map((p) => {
       const comps = p.competencies
@@ -34,5 +42,7 @@ h1,h2{color:#1e3a5f}table{border-collapse:collapse;width:100%}td,th{border:1px s
 <p>Overall AHP score: ${result.overallScore}/100</p>
 ${pathways}
 <p style="opacity:.6;font-size:12px">Scores use the Analytic Hierarchy Process: competency weights come from Saaty pairwise comparison matrices (CR &lt; 0.10).</p>
+${versionNote ? `<p style="opacity:.6;font-size:12px">Scored with ${versionNote}.</p>` : ""}
+<p style="opacity:.6;font-size:12px">Career-fit scores guide exploration. They do not promise employment and are not a professional certification.</p>
 </body></html>`;
 }

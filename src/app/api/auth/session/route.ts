@@ -1,40 +1,25 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getAccount, SESSION_COOKIE } from "@/lib/account";
-import { upsertProfileByEmail } from "@/lib/db";
+import { clientKey, handler, rateLimit, readJson, sessionCookie } from "@/server/http";
+import { publicAccount, revokeSession, SESSION_COOKIE, signIn } from "@/server/identity";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Current session (or null). */
+export const GET = handler(async ({ actor }) => NextResponse.json({ account: actor ? publicAccount(actor) : null }));
 
-/** Current placeholder account (or null). */
-export async function GET() {
-  const account = await getAccount();
-  if (!account) return NextResponse.json({ account: null });
-  const { email, name, profile } = account;
-  return NextResponse.json({ account: { email, name, userType: profile.user_type } });
-}
-
-/** Placeholder sign-in / sign-up: name + email, no password. */
-export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as { email?: unknown; name?: unknown } | null;
-  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 80) || null : null;
-  if (!EMAIL.test(email) || email.length > 200) {
-    return NextResponse.json({ error: "Enter a valid email address" }, { status: 400 });
-  }
-
-  const profile = await upsertProfileByEmail(email, name);
-  const res = NextResponse.json({ account: { email: profile.email, name: profile.full_name, userType: profile.user_type } });
-  res.cookies.set(SESSION_COOKIE, profile.user_id, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+/** Sign in with email and password. */
+export const POST = handler(async ({ request, db }) => {
+  rateLimit(`signin:${clientKey(request)}`, 10);
+  const body = (await readJson(request)) as { email?: unknown; password?: unknown } | null;
+  const { account, token } = await signIn(db, body?.email, body?.password);
+  const res = NextResponse.json({ account: publicAccount(account) });
+  res.cookies.set(sessionCookie(token));
   return res;
-}
+});
 
-/** Sign out. */
-export async function DELETE() {
+/** Sign out: revokes the session server-side and clears the cookie. */
+export const DELETE = handler(async ({ db }) => {
+  await revokeSession(db, (await cookies()).get(SESSION_COOKIE)?.value);
   const res = NextResponse.json({ ok: true });
   res.cookies.delete(SESSION_COOKIE);
   return res;
-}
+});
